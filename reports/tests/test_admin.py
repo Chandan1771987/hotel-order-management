@@ -17,7 +17,7 @@ class AdminTests(TestCase):
     def test_dashboard(self):
         order = make_order(quantity=2, paid=True)
         response = self.client.get('/admin')
-        self.assertContains(response, '₹120.00', count=4)
+        self.assertContains(response, '$120.00', count=4)
         self.assertContains(response, 'Nothing to compare with yesterday')
         self.assertContains(response, f'/orders/{order.pk}/status')
 

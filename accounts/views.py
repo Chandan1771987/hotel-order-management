@@ -8,12 +8,19 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.http import require_POST
 
 from .forms import AccountForm, LoginForm, SignUpForm
+from .models import User
 
 
+@method_decorator(login_not_required, name='dispatch')
 class LoginView(auth_views.LoginView):
     form_class = LoginForm
     template_name = 'accounts/login.html'
     redirect_authenticated_user = True
+
+    def dispatch(self, request, *args, **kwargs):
+        if not User.objects.exists():
+            return redirect('setup')
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         response = super().form_valid(form)
@@ -26,6 +33,8 @@ class LoginView(auth_views.LoginView):
 def sign_up(request):
     if request.user.is_authenticated:
         return redirect('home')
+    if not User.objects.exists():
+        return redirect('setup')
     form = SignUpForm(request.POST or None)
     if form.is_valid():
         form.save()

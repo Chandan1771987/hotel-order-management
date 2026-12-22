@@ -1,5 +1,11 @@
+from decimal import Decimal
+
 from django import forms
 from django.db.models import Q
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
+
+from hotels.models import Hotel
 
 from .models import Customer, Delivery, MenuItem, Order, Payment
 
@@ -9,6 +15,23 @@ class MenuItemForm(forms.ModelForm):
         model = MenuItem
         fields = ['name', 'description', 'price', 'category', 'available', 'photo']
         widgets = {'category': forms.TextInput(attrs={'list': 'categories'})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.hotel = Hotel.current()
+        self.fields['price'].label = _('Price (%(currency)s)') % {'currency': self.hotel.currency}
+        self.fields['price'].widget.attrs['step'] = str(Decimal(1).scaleb(-self.hotel.precision))
+        if self.instance.pk:
+            self.initial['price'] = self.hotel.round(self.instance.price)
+
+    def clean_price(self):
+        price = self.cleaned_data['price']
+        if price != self.hotel.round(price):
+            raise forms.ValidationError(ngettext(
+                '%(currency)s prices can have at most %(count)s decimal place.',
+                '%(currency)s prices can have at most %(count)s decimal places.', self.hotel.precision,
+            ) % {'currency': self.hotel.currency, 'count': self.hotel.precision})
+        return price
 
 
 class CustomerForm(forms.ModelForm):

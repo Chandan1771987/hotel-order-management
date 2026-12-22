@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>{% block title %}Hotel Order Management{% endblock %}</title>
+    <title>{% block title %}{{ hotel.name }}{% endblock %}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
@@ -15,6 +15,7 @@
   </head>
   <body>
     <div class="ui secondary menu">
+      <a class="header item" href="/">{{ hotel.name }}</a>
       <div class="right menu">
         {% if user.is_authenticated %}
           <a class="item" href="{% url 'account' %}">My account</a>
@@ -46,7 +47,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"
             integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
-    <script>$('#id_menu_item').select2({ placeholder: 'Search for a menu item', width: '100%' });</script>
+    <script>
+      $('#id_menu_item').select2({ placeholder: 'Search for a menu item', width: '100%' });
+      $('select.searchable').select2({ width: '100%' });
+    </script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

@@ -22,7 +22,7 @@
           <td><a href="{% url 'menu_detail' item.pk %}">{{ item.name }}</a></td>
           <td>{{ item.category }}</td>
           <td>{{ item.description }}</td>
-          <td>{{ item.price|rupees }}</td>
+          <td>{{ item.price|money }}</td>
           <td>{{ item.available|yesno:'Yes,No' }}</td>
           <td>{% if item.photo %}<img class="ui small image" src="{{ item.photo.url }}" alt="{{ item.name }}">{% endif %}</td>
           <td>{% url 'menu_edit' item.pk as edit_url %}{% url 'menu_delete' item.pk as delete_url %}{% include '_actions.html' %}</td>

@@ -1,15 +1,19 @@
 import csv
 import json
+from datetime import time
 
+from babel.dates import format_time
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Count
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.formats import date_format
 from django.views.decorators.http import require_POST
 
 from accounts.models import User
+from hotels.models import Hotel
 from orders.models import MenuItem, Order
 
 from .access import admin_required
@@ -44,8 +48,10 @@ def render_report(request, template, report, **context):
 
 
 def chart(title, labels, values, kind='bar', label='Sales', currency=False, horizontal=False):
+    hotel = Hotel.current()
     spec = {
-        'type': kind, 'label': label, 'currency': currency, 'horizontal': horizontal,
+        'type': kind, 'label': label, 'horizontal': horizontal,
+        'locale': str(hotel.locale).replace('_', '-'), 'currency': hotel.currency if currency else None,
         'labels': labels, 'values': [float(value) for value in values],
     }
     return {'title': title, 'height': 60 + len(labels) * 36 if horizontal else 260, 'spec': json.dumps(spec)}
@@ -62,10 +68,11 @@ def earnings_csv(request):
     report = report_from(request)
     response = HttpResponse(content_type='text/csv')
     response['Content-Disposition'] = f'attachment; filename="earnings-{report.start}-to-{report.end}.csv"'
+    hotel = Hotel.current()
     writer = csv.writer(response)
     writer.writerow(['Date', 'Orders', 'Items sold', 'Sales', 'Collected', 'Outstanding'])
     for date, day in report.daily():
-        amounts = [f'{amount:.2f}' for amount in (day.sales, day.collected, day.outstanding)]
+        amounts = [hotel.round(amount) for amount in (day.sales, day.collected, day.outstanding)]
         writer.writerow([date, day.orders, day.items, *amounts])
     return response
 
@@ -76,8 +83,9 @@ def analytics(request):
     if not report.summary.orders:
         return render_report(request, 'reports/analytics.html', report)
 
+    locale = Hotel.current().locale
     days = report.daily()
-    hours = [(f'{hour % 12 or 12} {"AM" if hour < 12 else "PM"}', row) for hour, row in report.by_hour()]
+    hours = [(format_time(time(hour), 'short', locale=locale), row) for hour, row in report.by_hour()]
     categories = report.by_category()
     return render_report(
         request, 'reports/analytics.html', report,
@@ -87,7 +95,7 @@ def analytics(request):
         categories=categories,
         order_types=report.by_order_type(),
         day_chart=chart(
-            'Sales by day', [f'{date.day} {date:%b}' for date, _ in days], [day.sales for _, day in days],
+            'Sales by day', [date_format(date, 'j M') for date, _ in days], [day.sales for _, day in days],
             kind='line', currency=True,
         ),
         hour_chart=chart('Orders by hour of day', [name for name, _ in hours], [row.orders for _, row in hours], label='Orders'),

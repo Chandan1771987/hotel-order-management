@@ -1,7 +1,7 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
 
-MAX_QUANTITY = 2**31 - 1
+MAX_QUANTITY = 100_000
 
 
 class MenuItem(models.Model):
@@ -10,7 +10,7 @@ class MenuItem(models.Model):
     name = models.CharField(max_length=255)
     description = models.CharField(max_length=255, blank=True, default='')
     category = models.CharField(max_length=255, blank=True, default=UNCATEGORISED)
-    price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    price = models.DecimalField(max_digits=12, decimal_places=3, validators=[MinValueValidator(0)])
     available = models.BooleanField(default=True, help_text='Can be ordered')
     photo = models.ImageField(blank=True, default='', max_length=255, upload_to='menu')
     created_at = models.DateTimeField(auto_now_add=True)
@@ -34,15 +34,15 @@ class MenuItem(models.Model):
 class Customer(models.Model):
     name = models.CharField(max_length=255, blank=True, default='')
     last_name = models.CharField(max_length=255, blank=True, default='')
-    house_no = models.CharField(max_length=255, blank=True, default='')
+    house_no = models.CharField('building', max_length=255, blank=True, default='')
     street = models.CharField(max_length=255, blank=True, default='')
     area = models.CharField(max_length=255, blank=True, default='')
     city = models.CharField(max_length=255, blank=True, default='')
-    state = models.CharField(max_length=255, blank=True, default='')
-    pincode = models.CharField(max_length=255, blank=True, default='')
+    state = models.CharField('state or region', max_length=255, blank=True, default='')
+    pincode = models.CharField('postal code', max_length=255, blank=True, default='')
     landmark = models.CharField(max_length=255, blank=True, default='')
     email = models.CharField(max_length=255, blank=True, default='')
-    phone_no = models.CharField(max_length=255, blank=True, default='')
+    phone_no = models.CharField('phone', max_length=255, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -79,7 +79,7 @@ class Order(models.Model):
     menu_item = models.ForeignKey(MenuItem, models.PROTECT, related_name='orders')
     customer = models.ForeignKey(Customer, models.PROTECT, related_name='orders')
     quantity = models.IntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(MAX_QUANTITY)])
-    unit_price = models.DecimalField(max_digits=10, decimal_places=2, default=0, editable=False)
+    unit_price = models.DecimalField(max_digits=12, decimal_places=3, default=0, editable=False)
     order_type = models.CharField(max_length=255, choices=Type.choices, default=Type.IN_PERSON)
     status = models.CharField(
         max_length=255, choices=Status.choices, default=Status.RECEIVED, editable=False, db_index=True,

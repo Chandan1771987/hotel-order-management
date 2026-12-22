@@ -5,9 +5,10 @@
     var spec = JSON.parse(canvas.dataset.chart);
     var line = spec.type === 'line';
     var horizontal = !!spec.horizontal;
-    var format = function (value) {
-      return spec.currency ? '₹' + Number(value).toLocaleString('en-IN') : Number(value).toLocaleString('en-IN');
-    };
+    var options = { numberingSystem: 'latn' };
+    if (spec.currency) Object.assign(options, { style: 'currency', currency: spec.currency, minimumFractionDigits: 0 });
+    var number = new Intl.NumberFormat(spec.locale, options);
+    var format = function (value) { return number.format(value); };
     var valueAxis = {
       beginAtZero: true,
       border: { display: false },

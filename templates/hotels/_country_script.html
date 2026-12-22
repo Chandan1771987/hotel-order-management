@@ -1,0 +1,24 @@
+{{ countries|json_script:'countries' }}
+<script>
+  (function () {
+    var countries = JSON.parse(document.getElementById('countries').textContent);
+    var here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    var set = function (name, value) { $('#id_' + name).val(value).trigger('change.select2'); };
+    var suggest = function () {
+      var country = countries[$('#id_country').val()];
+      if (!country) return;
+      set('currency', country.currency);
+      set('time_zone', country.zones.indexOf(here) >= 0 ? here : country.zone);
+      set('language', country.language);
+    };
+    $('#id_country').on('change', suggest);
+    if (!$('#id_country').val()) {
+      Object.keys(countries).some(function (code) {
+        if (countries[code].zones.indexOf(here) < 0) return false;
+        set('country', code);
+        suggest();
+        return true;
+      });
+    }
+  })();
+</script>

@@ -9,9 +9,9 @@
     <div class="ui four column stackable grid">
       {% change_label total.sales previous.sales period as sales_note %}
       {% change_label total.orders previous.orders period as orders_note %}
-      {% tile 'Sales' total.sales|rupees sales_note %}
+      {% tile 'Sales' total.sales|money sales_note %}
       {% tile 'Orders' total.orders orders_note %}
-      {% tile 'Best day' best_day.0|date:'j M' best_day.1.sales|rupees %}
+      {% tile 'Best day' best_day.0|date:'j M' best_day.1.sales|money %}
       {% with orders=busiest_hour.1.orders|stringformat:'d' %}{% tile 'Busiest hour' busiest_hour.0 orders|add:' orders' %}{% endwith %}
     </div>
 

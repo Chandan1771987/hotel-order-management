@@ -11,13 +11,13 @@
   <div class="ui four column stackable grid">
     {% change_label today.sales yesterday.sales 'yesterday' as sales_note %}
     {% change_label today.orders yesterday.orders 'yesterday' as orders_note %}
-    {% with outstanding=today.outstanding|rupees %}
-      {% tile 'Sales' today.sales|rupees sales_note %}
-      {% tile 'Collected' today.collected|rupees outstanding|add:' still to collect' %}
+    {% with outstanding=today.outstanding|money %}
+      {% tile 'Sales' today.sales|money sales_note %}
+      {% tile 'Collected' today.collected|money outstanding|add:' still to collect' %}
     {% endwith %}
     {% tile 'Orders' today.orders orders_note %}
     {% with items=today.items|stringformat:'d' %}
-      {% tile 'Average order' today.average_order|rupees items|add:' items sold' %}
+      {% tile 'Average order' today.average_order|money items|add:' items sold' %}
     {% endwith %}
   </div>
 
@@ -38,7 +38,7 @@
             <td>{{ order.menu_item }}</td>
             <td>{{ order.quantity }}</td>
             <td>{{ order.customer }}</td>
-            <td>{{ order.total|rupees }}</td>
+            <td>{{ order.total|money }}</td>
             <td>{% include 'orders/_status.html' %}</td>
           </tr>
         {% endfor %}

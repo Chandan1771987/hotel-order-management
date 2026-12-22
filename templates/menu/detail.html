@@ -6,7 +6,7 @@
     {% if item.photo %}<img class="ui large image" src="{{ item.photo.url }}" alt="{{ item.name }}">{% endif %}
     <table class="ui definition table">
       <tr><td>Description</td><td>{{ item.description }}</td></tr>
-      <tr><td>Price</td><td>{{ item.price|rupees }}</td></tr>
+      <tr><td>Price</td><td>{{ item.price|money }}</td></tr>
       <tr><td>Category</td><td>{{ item.category }}</td></tr>
       <tr><td>Available</td><td>{{ item.available|yesno:'Yes,No' }}</td></tr>
     </table>

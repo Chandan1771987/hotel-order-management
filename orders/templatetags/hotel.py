@@ -2,12 +2,14 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from django import template
 
+from hotels.models import Hotel
+
 register = template.Library()
 
 
 @register.filter
-def rupees(amount):
-    return f'₹{Decimal(amount).quantize(Decimal("0.01"), ROUND_HALF_UP):,}'
+def money(amount):
+    return Hotel.current().money(amount)
 
 
 @register.filter

@@ -6,7 +6,7 @@
       <tr>
         <td>{{ name }}</td>
         <td class="right aligned">{{ row.orders }}</td>
-        <td class="right aligned">{{ row.sales|rupees }}</td>
+        <td class="right aligned">{{ row.sales|money }}</td>
         <td class="right aligned">{{ row.sales|share_of:total.sales }}</td>
       </tr>
     {% endfor %}

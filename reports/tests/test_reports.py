@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from orders.models import Order
 from orders.tests.factories import make_item, make_order, make_user
-from orders.templatetags.hotel import percent_change, rupees, share_of
+from orders.templatetags.hotel import percent_change, share_of
 from reports.popular_items import PopularItemsReport
 from reports.sales import SalesReport
 
@@ -54,7 +54,7 @@ class ReportPageTests(TestCase):
         response = self.client.get('/admin/analytics?from=2026-03-09&to=2026-03-10')
         spec = json.loads(response.context['day_chart']['spec'])
         self.assertEqual((spec['labels'], spec['values']), (['9 Mar', '10 Mar'], [0, 120]))
-        self.assertEqual(response.context['busiest_hour'][0], '1 PM')
+        self.assertEqual(response.context['busiest_hour'][0], '1:00\u202fPM')
         self.assertContains(response, 'data-chart=', count=3)
 
     def test_a_menu_name_cannot_inject_html(self):
@@ -113,4 +113,3 @@ class FormattingTests(TestCase):
     def test_halves_round_up(self):
         self.assertEqual((percent_change(9, 8), share_of(1, 8), share_of(0, 0)), (13, '13%', '–'))
         self.assertEqual((percent_change(7, 8), percent_change(1, 0)), (-13, None))
-        self.assertEqual((rupees('1234567.005'), rupees(0)), ('₹1,234,567.01', '₹0.00'))

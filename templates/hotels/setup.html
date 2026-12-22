@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+  <div class="ui text container">
+    <h1 class="ui header">{% translate 'Set up your hotel' %}
+      <div class="sub header">{% translate 'Pick your country first. The currency, time zone and language are filled in for you, and you can change all of them.' %}</div>
+    </h1>
+    <form class="ui form" method="post">
+      {% csrf_token %}
+      {% for form in forms %}
+        {% if forloop.counter == 2 %}<h3>{% translate 'Your admin account' %}</h3>{% endif %}
+        {% include '_fields.html' %}
+      {% endfor %}
+      <button class="ui primary button">{% translate 'Finish setup' %}</button>
+    </form>
+  </div>
+{% endblock %}
+{% block scripts %}{% include 'hotels/_country_script.html' %}{% endblock %}

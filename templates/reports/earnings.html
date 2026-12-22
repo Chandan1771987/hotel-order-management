@@ -7,9 +7,9 @@
   {% include 'reports/_date_range.html' %}
   <div class="ui three column stackable grid">
     {% change_label total.sales previous.sales period as sales_note %}
-    {% tile 'Sales' total.sales|rupees sales_note %}
-    {% tile 'Collected' total.collected|rupees 'Orders marked paid' %}
-    {% tile 'Outstanding' total.outstanding|rupees 'Orders not marked paid' %}
+    {% tile 'Sales' total.sales|money sales_note %}
+    {% tile 'Collected' total.collected|money 'Orders marked paid' %}
+    {% tile 'Outstanding' total.outstanding|money 'Orders not marked paid' %}
   </div>
   <p style="margin-top: 1em">
     <a class="ui button" href="{% url 'earnings_csv' %}?from={{ report.start|date:'Y-m-d' }}&amp;to={{ report.end|date:'Y-m-d' }}">Download CSV</a>
@@ -27,9 +27,9 @@
           <td>{{ date|date:'D j M Y' }}</td>
           <td class="right aligned">{{ day.orders }}</td>
           <td class="right aligned">{{ day.items }}</td>
-          <td class="right aligned">{{ day.sales|rupees }}</td>
-          <td class="right aligned">{{ day.collected|rupees }}</td>
-          <td class="right aligned">{{ day.outstanding|rupees }}</td>
+          <td class="right aligned">{{ day.sales|money }}</td>
+          <td class="right aligned">{{ day.collected|money }}</td>
+          <td class="right aligned">{{ day.outstanding|money }}</td>
         </tr>
       {% endfor %}
     </tbody>

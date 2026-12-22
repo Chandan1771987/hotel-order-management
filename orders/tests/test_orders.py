@@ -141,5 +141,5 @@ class PageTests(TestCase):
             make_order(item)
         for query, size in {'': 10, '?page=2': 2, '?page=99': 2, '?page=x': 10, '?per_page=5': 5, '?per_page=-1': 10}.items():
             self.assertEqual(len(self.client.get(f'/orders{query}').context['page']), size, query)
-        with self.assertNumQueries(6):
+        with self.assertNumQueries(7):
             self.client.get('/orders')

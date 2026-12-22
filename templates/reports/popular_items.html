@@ -40,7 +40,7 @@
             <td class="right aligned">{{ row.quantity }}</td>
             <td class="right aligned">{{ row.change_text }}</td>
             <td class="right aligned">{{ row.orders }}</td>
-            <td class="right aligned">{{ row.sales|rupees }}</td>
+            <td class="right aligned">{{ row.sales|money }}</td>
             <td class="right aligned">{{ row.sales|share_of:sold_total }}</td>
           </tr>
         {% endfor %}

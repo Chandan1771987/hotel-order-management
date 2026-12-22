@@ -28,9 +28,11 @@ class AccountTests(TestCase):
         return self.client.post('/users/sign_up', data, follow=True)
 
     def test_pages_need_a_login(self):
+        make_user()
         self.assertRedirects(self.client.get('/'), '/users/sign_in?next=/')
 
     def test_new_accounts_wait_for_approval(self):
+        make_user()
         self.assertContains(self.sign_up(role='admin', approved_at='2026-01-01'), 'once an admin approves')
         user = User.objects.get(email='new@example.com')
         self.assertEqual((user.role, user.is_approved), ('staff', False))

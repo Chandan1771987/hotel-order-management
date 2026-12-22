@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'accounts',
+    'hotels',
     'orders',
     'reports',
 ]
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'hotels.middleware.HotelMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -62,6 +64,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'hotels.middleware.hotel',
             ],
         },
     },
@@ -95,8 +98,9 @@ PASSWORD_RESET_TIMEOUT = 6 * 60 * 60
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = '/'
 
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = os.environ.get('APP_TIME_ZONE', 'Asia/Kolkata')
+LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', 'English')]
+TIME_ZONE = 'UTC'
 USE_TZ = True
 
 MEDIA_URL = '/media/'

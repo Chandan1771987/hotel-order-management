@@ -9,6 +9,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from accounts.models import User
+from hotels.models import Hotel
 from orders.models import Customer, Delivery, MenuItem, Order, Payment
 
 MENU = [
@@ -30,6 +31,10 @@ class Command(BaseCommand):
         if not (settings.DEBUG or settings.TESTING):
             raise CommandError('Demo data is only for development. Set DJANGO_DEBUG=1.')
         self.add_admin()
+        with timezone.override(self.add_hotel().zone):
+            self.add_sales()
+
+    def add_sales(self):
         if Order.objects.exists() or MenuItem.objects.exists():
             self.stdout.write('There is already a menu or orders, so no demo orders were added.')
             return
@@ -45,6 +50,13 @@ class Command(BaseCommand):
             password = secrets.token_urlsafe(12)
             self.stdout.write(f'Password for {email}: {password}')
         User.objects.create_user(email, password, role=User.Role.ADMIN, approved_at=timezone.now())
+
+    def add_hotel(self):
+        hotel = Hotel.load()
+        if hotel.pk is None:
+            hotel = Hotel(name='Demo Hotel', country='IN', currency='INR', time_zone='Asia/Kolkata')
+            hotel.save()
+        return hotel
 
     def add_orders(self, rng):
         now = timezone.now()

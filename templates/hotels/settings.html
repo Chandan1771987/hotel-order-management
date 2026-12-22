@@ -1,0 +1,13 @@
+{% extends 'reports/base.html' %}
+{% load i18n %}
+{% block report %}
+  <h1 class="ui header">{% translate 'Hotel settings' %}
+    <div class="sub header">{% translate 'A new tax rate applies to new orders. Past orders keep the tax they were sold with.' %}</div>
+  </h1>
+  <form class="ui form" method="post">
+    {% csrf_token %}
+    {% include '_fields.html' %}
+    <button class="ui primary button">{% translate 'Save' %}</button>
+  </form>
+{% endblock %}
+{% block scripts %}{% include 'hotels/_country_script.html' %}{% endblock %}

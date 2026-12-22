@@ -20,11 +20,11 @@
         <tr>
           <td><a href="{% url 'order_detail' order.pk %}">{{ order.pk }}</a></td>
           <td>{{ order.menu_item }}</td>
-          <td>{{ order.unit_price|rupees }}</td>
+          <td>{{ order.unit_price|money }}</td>
           <td>{{ order.quantity }}</td>
-          <td>{{ order.total|rupees }}</td>
+          <td>{{ order.total|money }}</td>
           <td><a href="{% url 'customer_detail' order.customer_id %}">{{ order.customer_id }}</a></td>
-          <td>{{ order.created_at|date:'d-m-Y' }}</td>
+          <td>{{ order.created_at|date:'j M Y' }}</td>
           <td>{% include 'orders/_status.html' %}</td>
           <td>{% with payment=order.payment %}{% if payment %}<a href="{% url 'payment_detail' payment.pk %}">{{ payment.get_status_display }}</a>{% endif %}{% endwith %}</td>
           <td>{% with delivery=order.delivery %}{% if delivery %}<a href="{% url 'delivery_detail' delivery.pk %}">{{ delivery.get_status_display }}</a>{% endif %}{% endwith %}</td>
