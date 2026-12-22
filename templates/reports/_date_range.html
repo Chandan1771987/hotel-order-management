@@ -1,0 +1,12 @@
+<form class="ui form" method="get">
+  <div class="inline fields">
+    <div class="field"><label for="from">From</label><input type="date" id="from" name="from" value="{{ report.start|date:'Y-m-d' }}"></div>
+    <div class="field"><label for="to">To</label><input type="date" id="to" name="to" value="{{ report.end|date:'Y-m-d' }}"></div>
+    <button class="ui button">Show</button>
+  </div>
+</form>
+<p>
+  {% for label, start, end in quick_ranges %}
+    <a class="ui label" href="?from={{ start|date:'Y-m-d' }}&amp;to={{ end|date:'Y-m-d' }}">{{ label }}</a>
+  {% endfor %}
+</p>

@@ -1,0 +1,51 @@
+{% extends 'reports/base.html' %}
+{% load hotel %}
+{% block report %}
+  <h1 class="ui header">Popular items
+    <div class="sub header">Change compares with the {{ period }}. Cancelled orders are left out.</div>
+  </h1>
+  {% include 'reports/_date_range.html' %}
+  {% if not sold %}
+    <div class="ui message">No orders in these dates.</div>
+  {% else %}
+    <h2 class="ui header">Best sellers by quantity</h2>
+    {% include 'reports/_chart.html' with chart=top_chart %}
+
+    <h2 class="ui header">What to work on</h2>
+    <div class="ui three column stackable grid">
+      {% include 'reports/_suggestion.html' with title='Growing' advice='Promote these and try variations.' rows=popular.growing %}
+      {% include 'reports/_suggestion.html' with title='Slipping' advice='Check the recipe and price.' rows=popular.slipping %}
+      {% include 'reports/_suggestion.html' with title='Not selling' advice='Rework these or take them off the menu.' rows=popular.not_selling %}
+    </div>
+    {% with hidden=popular.growing_but_unavailable %}
+      {% if hidden %}
+        <div class="ui warning message">Growing but not available to order: {% for row in hidden %}{{ row.item.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</div>
+      {% endif %}
+    {% endwith %}
+
+    <h2 class="ui header">All items sold</h2>
+    <table class="ui celled table">
+      <thead>
+        <tr>
+          <th>Rank</th><th>Item</th><th>Category</th><th class="right aligned">Sold</th><th class="right aligned">Change</th>
+          <th class="right aligned">Orders</th><th class="right aligned">Sales</th><th class="right aligned">Share of sales</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in sold %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><a href="{% url 'menu_detail' row.item.pk %}">{{ row.item.name }}</a></td>
+            <td>{{ row.item.category }}</td>
+            <td class="right aligned">{{ row.quantity }}</td>
+            <td class="right aligned">{{ row.change_text }}</td>
+            <td class="right aligned">{{ row.orders }}</td>
+            <td class="right aligned">{{ row.sales|rupees }}</td>
+            <td class="right aligned">{{ row.sales|share_of:sold_total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}
+{% block scripts %}{% if sold %}{% include 'reports/_charts_script.html' %}{% endif %}{% endblock %}

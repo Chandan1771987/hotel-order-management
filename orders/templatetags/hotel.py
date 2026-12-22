@@ -43,3 +43,8 @@ def change_label(current, previous, period):
 @register.inclusion_tag('reports/_tile.html')
 def tile(label, value, note):
     return {'label': label, 'value': value, 'note': note}
+
+
+@register.filter
+def share_of(part, total):
+    return f'{round_half_up(Decimal(part) * 100 / Decimal(total))}%' if total else '–'

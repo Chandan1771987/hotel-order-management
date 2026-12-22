@@ -1,0 +1,37 @@
+{% extends 'reports/base.html' %}
+{% load hotel %}
+{% block report %}
+  <h1 class="ui header">Sales analytics<div class="sub header">Cancelled orders are left out.</div></h1>
+  {% include 'reports/_date_range.html' %}
+  {% if not total.orders %}
+    <div class="ui message">No orders in these dates.</div>
+  {% else %}
+    <div class="ui four column stackable grid">
+      {% change_label total.sales previous.sales period as sales_note %}
+      {% change_label total.orders previous.orders period as orders_note %}
+      {% tile 'Sales' total.sales|rupees sales_note %}
+      {% tile 'Orders' total.orders orders_note %}
+      {% tile 'Best day' best_day.0|date:'j M' best_day.1.sales|rupees %}
+      {% with orders=busiest_hour.1.orders|stringformat:'d' %}{% tile 'Busiest hour' busiest_hour.0 orders|add:' orders' %}{% endwith %}
+    </div>
+
+    <h2 class="ui header">Sales by day</h2>
+    {% include 'reports/_chart.html' with chart=day_chart %}
+    <p><a href="{% url 'earnings' %}?from={{ report.start|date:'Y-m-d' }}&amp;to={{ report.end|date:'Y-m-d' }}">See the daily figures</a></p>
+
+    <h2 class="ui header">Orders by hour of day</h2>
+    {% include 'reports/_chart.html' with chart=hour_chart %}
+    <details>
+      <summary>Show as a table</summary>
+      {% include 'reports/_breakdown.html' with heading='Hour' rows=hours %}
+    </details>
+
+    <h2 class="ui header">Sales by category</h2>
+    {% include 'reports/_chart.html' with chart=category_chart %}
+    {% include 'reports/_breakdown.html' with heading='Category' rows=categories %}
+
+    <h2 class="ui header">In person or online</h2>
+    {% include 'reports/_breakdown.html' with heading='Order type' rows=order_types %}
+  {% endif %}
+{% endblock %}
+{% block scripts %}{% if total.orders %}{% include 'reports/_charts_script.html' %}{% endif %}{% endblock %}

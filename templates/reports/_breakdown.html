@@ -1,0 +1,14 @@
+{% load hotel %}
+<table class="ui very basic table">
+  <thead><tr><th>{{ heading }}</th><th class="right aligned">Orders</th><th class="right aligned">Sales</th><th class="right aligned">Share</th></tr></thead>
+  <tbody>
+    {% for name, row in rows %}
+      <tr>
+        <td>{{ name }}</td>
+        <td class="right aligned">{{ row.orders }}</td>
+        <td class="right aligned">{{ row.sales|rupees }}</td>
+        <td class="right aligned">{{ row.sales|share_of:total.sales }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

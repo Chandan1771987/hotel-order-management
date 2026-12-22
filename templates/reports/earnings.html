@@ -1,0 +1,37 @@
+{% extends 'reports/base.html' %}
+{% load hotel %}
+{% block report %}
+  <h1 class="ui header">Daily earnings
+    <div class="sub header">Counted on the day the order was placed. Cancelled orders are left out.</div>
+  </h1>
+  {% include 'reports/_date_range.html' %}
+  <div class="ui three column stackable grid">
+    {% change_label total.sales previous.sales period as sales_note %}
+    {% tile 'Sales' total.sales|rupees sales_note %}
+    {% tile 'Collected' total.collected|rupees 'Orders marked paid' %}
+    {% tile 'Outstanding' total.outstanding|rupees 'Orders not marked paid' %}
+  </div>
+  <p style="margin-top: 1em">
+    <a class="ui button" href="{% url 'earnings_csv' %}?from={{ report.start|date:'Y-m-d' }}&amp;to={{ report.end|date:'Y-m-d' }}">Download CSV</a>
+  </p>
+  <table class="ui celled table">
+    <thead>
+      <tr>
+        <th>Date</th><th class="right aligned">Orders</th><th class="right aligned">Items sold</th>
+        <th class="right aligned">Sales</th><th class="right aligned">Collected</th><th class="right aligned">Outstanding</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for date, day in days %}
+        <tr>
+          <td>{{ date|date:'D j M Y' }}</td>
+          <td class="right aligned">{{ day.orders }}</td>
+          <td class="right aligned">{{ day.items }}</td>
+          <td class="right aligned">{{ day.sales|rupees }}</td>
+          <td class="right aligned">{{ day.collected|rupees }}</td>
+          <td class="right aligned">{{ day.outstanding|rupees }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

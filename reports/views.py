@@ -1,6 +1,10 @@
+import csv
+import json
+
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Count
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -9,6 +13,8 @@ from accounts.models import User
 from orders.models import MenuItem, Order
 
 from .access import admin_required
+from .dates import quick_ranges, report_from
+from .popular_items import PopularItemsReport
 from .sales import SalesReport
 
 
@@ -27,6 +33,87 @@ def dashboard(request):
         'waiting_users': User.objects.awaiting_approval().count(),
         'unavailable_items': MenuItem.objects.filter(available=False).order_by('name'),
     })
+
+
+def render_report(request, template, report, **context):
+    return render(request, template, {
+        'report': report, 'total': report.summary, 'previous': report.previous.summary,
+        'period': f'previous {report.days} day{"" if report.days == 1 else "s"}',
+        'quick_ranges': quick_ranges(), **context,
+    })
+
+
+def chart(title, labels, values, kind='bar', label='Sales', currency=False, horizontal=False):
+    spec = {
+        'type': kind, 'label': label, 'currency': currency, 'horizontal': horizontal,
+        'labels': labels, 'values': [float(value) for value in values],
+    }
+    return {'title': title, 'height': 60 + len(labels) * 36 if horizontal else 260, 'spec': json.dumps(spec)}
+
+
+@admin_required
+def earnings(request):
+    report = report_from(request)
+    return render_report(request, 'reports/earnings.html', report, days=report.daily()[::-1])
+
+
+@admin_required
+def earnings_csv(request):
+    report = report_from(request)
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = f'attachment; filename="earnings-{report.start}-to-{report.end}.csv"'
+    writer = csv.writer(response)
+    writer.writerow(['Date', 'Orders', 'Items sold', 'Sales', 'Collected', 'Outstanding'])
+    for date, day in report.daily():
+        amounts = [f'{amount:.2f}' for amount in (day.sales, day.collected, day.outstanding)]
+        writer.writerow([date, day.orders, day.items, *amounts])
+    return response
+
+
+@admin_required
+def analytics(request):
+    report = report_from(request)
+    if not report.summary.orders:
+        return render_report(request, 'reports/analytics.html', report)
+
+    days = report.daily()
+    hours = [(f'{hour % 12 or 12} {"AM" if hour < 12 else "PM"}', row) for hour, row in report.by_hour()]
+    categories = report.by_category()
+    return render_report(
+        request, 'reports/analytics.html', report,
+        best_day=max(days, key=lambda day: day[1].sales),
+        busiest_hour=max(hours, key=lambda hour: hour[1].orders),
+        hours=[hour for hour in hours if hour[1].orders],
+        categories=categories,
+        order_types=report.by_order_type(),
+        day_chart=chart(
+            'Sales by day', [f'{date.day} {date:%b}' for date, _ in days], [day.sales for _, day in days],
+            kind='line', currency=True,
+        ),
+        hour_chart=chart('Orders by hour of day', [name for name, _ in hours], [row.orders for _, row in hours], label='Orders'),
+        category_chart=chart(
+            'Sales by category', [name for name, _ in categories], [row.sales for _, row in categories],
+            currency=True, horizontal=True,
+        ),
+    )
+
+
+@admin_required
+def popular_items(request):
+    report = report_from(request)
+    popular = PopularItemsReport(report)
+    sold = popular.sold
+    top = sold[:10]
+    return render_report(
+        request, 'reports/popular_items.html', report,
+        popular=popular,
+        sold=sold,
+        sold_total=sum(row.sales for row in sold),
+        top_chart=chart(
+            'Best sellers by quantity', [row.item.name for row in top], [row.quantity for row in top],
+            label='Sold', horizontal=True,
+        ),
+    )
 
 
 @admin_required
