@@ -43,16 +43,6 @@ New accounts can't log in until an admin approves them. For the first admin, sig
 python manage.py grant_admin user@example.com
 ```
 
-## Moving from the Rails version
-
-The app was first written in Rails and uses the same database tables, so existing orders, customers, logins and menu photos carry over.
-
-1. Back up the database.
-2. On the last Rails version (commit `87453eb`), run `rails db:migrate`.
-3. Point the settings below at that database and run `python manage.py migrate --fake-initial`.
-
-Photos stored on disk must stay in the `storage` folder. Photos on S3 are read from the same bucket. Everyone has to log in again once.
-
 ## Configuration
 
 Settings come from environment variables. `.env.example` lists them; the app does not load `.env` files by itself. Never commit real values.
