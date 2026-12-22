@@ -46,3 +46,11 @@ tmp/*
 .elasticbeanstalk/*
 !.elasticbeanstalk/*.cfg.yml
 !.elasticbeanstalk/*.global.yml
+
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/config/credentials.yml.enc
