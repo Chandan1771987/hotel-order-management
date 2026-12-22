@@ -1,15 +1,16 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block content %}
   <div class="ui text container">
-    <h2>My account</h2>
+    <h2>{% translate 'My account' %}</h2>
     <form class="ui form" method="post">
       {% csrf_token %}
       {% include '_fields.html' %}
-      <button class="ui primary button">Update</button>
+      <button class="ui primary button">{% translate 'Update' %}</button>
     </form>
-    <h3>Cancel my account</h3>
-    <form method="post" action="{% url 'delete_account' %}" onsubmit="return confirm('Are you sure?')">
-      {% csrf_token %}<button class="ui button">Cancel my account</button>
+    <h3>{% translate 'Cancel my account' %}</h3>
+    <form method="post" action="{% url 'delete_account' %}" onsubmit="return confirm('{% translate "Are you sure?" as sure_label %}{{ sure_label|escapejs }}')">
+      {% csrf_token %}<button class="ui button">{% translate 'Cancel my account' %}</button>
     </form>
   </div>
 {% endblock %}

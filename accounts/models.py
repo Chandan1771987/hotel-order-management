@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class UserManager(BaseUserManager):
@@ -16,10 +17,10 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser):
     class Role(models.TextChoices):
-        STAFF = 'staff', 'Staff'
-        ADMIN = 'admin', 'Admin'
+        STAFF = 'staff', _('Staff')
+        ADMIN = 'admin', _('Admin')
 
-    email = models.EmailField(max_length=255, unique=True, error_messages={'unique': 'That email is already registered.'})
+    email = models.EmailField(_('email'), max_length=255, unique=True, error_messages={'unique': _('That email is already registered.')})
     last_login = None
     role = models.CharField(max_length=255, choices=Role.choices, default=Role.STAFF)
     is_active = models.BooleanField(default=True)

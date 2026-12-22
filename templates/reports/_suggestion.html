@@ -1,3 +1,4 @@
+{% load i18n %}
 <div class="column">
   <h3 class="ui header">{{ title }}<div class="sub header">{{ advice }}</div></h3>
   {% if rows %}
@@ -5,9 +6,9 @@
       {% for row in rows|slice:':8' %}
         <li><a href="{% url 'menu_detail' row.item.pk %}">{{ row.item.name }}</a>{% if row.quantity or row.previous_quantity %} ({{ row.change_text }}){% endif %}</li>
       {% endfor %}
-      {% if rows|length > 8 %}<li>and {{ rows|length|add:'-8' }} more</li>{% endif %}
+      {% if rows|length > 8 %}<li>{% blocktranslate with more=rows|length|add:'-8' %}and {{ more }} more{% endblocktranslate %}</li>{% endif %}
     </ul>
   {% else %}
-    <p>None in these dates.</p>
+    <p>{% translate 'None in these dates.' %}</p>
   {% endif %}
 </div>

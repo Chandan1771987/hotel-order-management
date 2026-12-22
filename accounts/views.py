@@ -5,6 +5,8 @@ from django.contrib.auth.decorators import login_not_required
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
 
 from .forms import AccountForm, LoginForm, SignUpForm
@@ -38,9 +40,9 @@ def sign_up(request):
     form = SignUpForm(request.POST or None)
     if form.is_valid():
         form.save()
-        messages.success(request, 'Thanks for signing up. You can log in once an admin approves your account.')
+        messages.success(request, _('Thanks for signing up. You can log in once an admin approves your account.'))
         return redirect('login')
-    return render(request, 'accounts/form.html', {'form': form, 'title': 'Sign up', 'submit': 'Sign up'})
+    return render(request, 'accounts/form.html', {'form': form, 'title': _('Sign up'), 'submit': _('Sign up')})
 
 
 def edit_account(request):
@@ -48,7 +50,7 @@ def edit_account(request):
     if form.is_valid():
         user = form.save()
         update_session_auth_hash(request, user)
-        messages.success(request, 'Your account was updated.')
+        messages.success(request, _('Your account was updated.'))
         return redirect('account')
     if form.is_bound:
         request.user.refresh_from_db()
@@ -60,7 +62,7 @@ def delete_account(request):
     user = request.user
     logout(request)
     user.delete()
-    messages.success(request, 'Your account was cancelled.')
+    messages.success(request, _('Your account was cancelled.'))
     return redirect('login')
 
 
@@ -70,10 +72,10 @@ class PasswordResetView(auth_views.PasswordResetView):
     email_template_name = 'accounts/password_reset_email.txt'
     subject_template_name = 'accounts/password_reset_subject.txt'
     success_url = reverse_lazy('login')
-    extra_context = {'title': 'Forgot your password?', 'submit': 'Send reset link'}
+    extra_context = {'title': gettext_lazy('Forgot your password?'), 'submit': gettext_lazy('Send reset link')}
 
     def form_valid(self, form):
-        messages.success(self.request, 'If that email has an account, a link to reset the password is on its way.')
+        messages.success(self.request, _('If that email has an account, a link to reset the password is on its way.'))
         return super().form_valid(form)
 
 
@@ -83,5 +85,5 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
     success_url = reverse_lazy('login')
 
     def form_valid(self, form):
-        messages.success(self.request, 'Your password was changed. You can log in now.')
+        messages.success(self.request, _('Your password was changed. You can log in now.'))
         return super().form_valid(form)

@@ -10,6 +10,8 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.formats import date_format
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views.decorators.http import require_POST
 
 from accounts.models import User
@@ -42,14 +44,14 @@ def dashboard(request):
 def render_report(request, template, report, **context):
     return render(request, template, {
         'report': report, 'total': report.summary, 'previous': report.previous.summary,
-        'period': f'previous {report.days} day{"" if report.days == 1 else "s"}',
+        'period': ngettext('previous %(days)s day', 'previous %(days)s days', report.days) % {'days': report.days},
         'quick_ranges': quick_ranges(), **context,
     })
 
 
-def chart(title, labels, values=(), kind='bar', label='Sales', currency=False, horizontal=False, series=None):
+def chart(title, labels, values=(), kind='bar', label=None, currency=False, horizontal=False, series=None):
     hotel = Hotel.current()
-    series = series or [(label, [float(value) for value in values])]
+    series = series or [(label or _('Sales'), [float(value) for value in values])]
     spec = {
         'type': kind, 'horizontal': horizontal,
         'locale': str(hotel.locale).replace('_', '-'), 'currency': hotel.currency if currency else None,
@@ -71,7 +73,7 @@ def earnings_csv(request):
     response['Content-Disposition'] = f'attachment; filename="earnings-{report.start}-to-{report.end}.csv"'
     hotel = Hotel.current()
     writer = csv.writer(response)
-    writer.writerow(['Date', 'Orders', 'Items sold', 'Sales', 'Tax', 'Collected', 'Outstanding'])
+    writer.writerow([_('Date'), _('Orders'), _('Items sold'), _('Sales'), _('Tax'), _('Collected'), _('Outstanding')])
     for date, day in report.daily():
         amounts = [hotel.round(amount) for amount in (day.sales, day.tax, day.collected, day.outstanding)]
         writer.writerow([date, day.orders, day.items, *amounts])
@@ -96,12 +98,12 @@ def analytics(request):
         categories=categories,
         order_types=report.by_order_type(),
         day_chart=chart(
-            'Sales by day', [date_format(date, 'j M') for date, _ in days], [day.sales for _, day in days],
+            _('Sales by day'), [date_format(date, 'j M') for date, _ in days], [day.sales for _, day in days],
             kind='line', currency=True,
         ),
-        hour_chart=chart('Orders by hour of day', [name for name, _ in hours], [row.orders for _, row in hours], label='Orders'),
+        hour_chart=chart(_('Orders by hour of day'), [name for name, _ in hours], [row.orders for _, row in hours], label=_('Orders')),
         category_chart=chart(
-            'Sales by category', [name for name, _ in categories], [row.sales for _, row in categories],
+            _('Sales by category'), [name for name, _ in categories], [row.sales for _, row in categories],
             currency=True, horizontal=True,
         ),
     )
@@ -119,8 +121,8 @@ def popular_items(request):
         sold=sold,
         sold_total=sum(row.sales for row in sold),
         top_chart=chart(
-            'Best sellers by quantity', [row.item.name for row in top], [row.quantity for row in top],
-            label='Sold', horizontal=True,
+            _('Best sellers by quantity'), [row.item.name for row in top], [row.quantity for row in top],
+            label=_('Sold'), horizontal=True,
         ),
     )
 
@@ -137,12 +139,12 @@ def staff_update(request, pk):
     user = get_object_or_404(User, pk=pk)
     action = request.POST.get('action')
     if user == request.user:
-        messages.error(request, "You can't change your own access.")
+        messages.error(request, _("You can't change your own access."))
         return redirect('staff')
 
     if action == 'approve':
         user.approve()
-        messages.success(request, f'{user.email} can now log in.')
+        messages.success(request, _('%(email)s can now log in.') % {'email': user.email})
         return redirect('staff')
 
     changes = {
@@ -154,7 +156,7 @@ def staff_update(request, pk):
     if action in changes:
         setattr(user, *changes[action])
         user.save()
-        messages.success(request, f'{user.email} was updated.')
+        messages.success(request, _('%(email)s was updated.') % {'email': user.email})
     else:
-        messages.error(request, 'That change is not available.')
+        messages.error(request, _('That change is not available.'))
     return redirect('staff')

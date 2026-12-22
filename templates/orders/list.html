@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% load hotel %}
+{% load hotel i18n %}
 {% block content %}
-  <a class="ui primary button" href="{% url 'order_new' %}">New order</a>
+  <a class="ui primary button" href="{% url 'order_new' %}">{% translate 'New order' %}</a>
   <div class="ui secondary stackable menu">
-    <a class="item{% if not request.GET.status %} active{% endif %}" href="{% url 'order_list' %}">All</a>
+    <a class="item{% if not request.GET.status %} active{% endif %}" href="{% url 'order_list' %}">{% translate 'All' %}</a>
     {% for value, label in statuses %}
       <a class="item{% if request.GET.status == value %} active{% endif %}" href="{% url 'order_list' %}?status={{ value }}">{{ label }}</a>
     {% endfor %}
@@ -11,8 +11,8 @@
   <table class="ui celled table">
     <thead>
       <tr>
-        <th>ID</th><th>Item</th><th>Item price</th><th>Quantity</th><th>Total</th><th>Customer ID</th>
-        <th>Date</th><th>Status</th><th>Payment</th><th>Delivery</th><th></th>
+        <th>{% translate 'ID' %}</th><th>{% translate 'Item' %}</th><th>{% translate 'Item price' %}</th><th>{% translate 'Quantity' %}</th><th>{% translate 'Total' %}</th><th>{% translate 'Customer ID' %}</th>
+        <th>{% translate 'Date' %}</th><th>{% translate 'Status' %}</th><th>{% translate 'Payment' %}</th><th>{% translate 'Delivery' %}</th><th></th>
       </tr>
     </thead>
     <tbody>
@@ -31,7 +31,7 @@
           <td>{% url 'order_edit' order.pk as edit_url %}{% url 'order_delete' order.pk as delete_url %}{% include '_actions.html' %}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="11">No orders here yet.</td></tr>
+        <tr><td colspan="11">{% translate 'No orders here yet.' %}</td></tr>
       {% endfor %}
     </tbody>
   </table>

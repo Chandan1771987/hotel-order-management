@@ -1,16 +1,17 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block content %}
   <div class="ui text container">
-    <h2>Log in</h2>
+    <h2>{% translate 'Log in' %}</h2>
     <form class="ui form" method="post">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
       {% include '_fields.html' %}
-      <button class="ui primary button">Log in</button>
+      <button class="ui primary button">{% translate 'Log in' %}</button>
     </form>
     <p>
-      <a href="{% url 'sign_up' %}">Sign up</a><br>
-      <a href="{% url 'password_reset' %}">Forgot your password?</a>
+      <a href="{% url 'sign_up' %}">{% translate 'Sign up' %}</a><br>
+      <a href="{% url 'password_reset' %}">{% translate 'Forgot your password?' %}</a>
     </p>
   </div>
 {% endblock %}

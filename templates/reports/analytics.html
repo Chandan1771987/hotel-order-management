@@ -1,37 +1,38 @@
 {% extends 'reports/base.html' %}
-{% load hotel %}
+{% load hotel i18n %}
 {% block report %}
-  <h1 class="ui header">Sales analytics<div class="sub header">Cancelled orders are left out.</div></h1>
+  <h1 class="ui header">{% translate 'Sales analytics' %}<div class="sub header">{% translate 'Cancelled orders are left out.' %}</div></h1>
   {% include 'reports/_date_range.html' %}
   {% if not total.orders %}
-    <div class="ui message">No orders in these dates.</div>
+    <div class="ui message">{% translate 'No orders in these dates.' %}</div>
   {% else %}
     <div class="ui four column stackable grid">
       {% change_label total.sales previous.sales period as sales_note %}
       {% change_label total.orders previous.orders period as orders_note %}
-      {% tile 'Sales' total.sales|money sales_note %}
-      {% tile 'Orders' total.orders orders_note %}
-      {% tile 'Best day' best_day.0|date:'j M' best_day.1.sales|money %}
-      {% with orders=busiest_hour.1.orders|stringformat:'d' %}{% tile 'Busiest hour' busiest_hour.0 orders|add:' orders' %}{% endwith %}
+      {% translate 'Sales' as text_sales %}{% tile text_sales total.sales|money sales_note %}
+      {% translate 'Orders' as text_orders %}{% tile text_orders total.orders orders_note %}
+      {% translate 'Best day' as text_best_day %}{% tile text_best_day best_day.0|date:'j M' best_day.1.sales|money %}
+      {% blocktranslate asvar busy_note count total=busiest_hour.1.orders %}{{ total }} order{% plural %}{{ total }} orders{% endblocktranslate %}
+      {% translate 'Busiest hour' as text_busiest_hour %}{% tile text_busiest_hour busiest_hour.0 busy_note %}
     </div>
 
-    <h2 class="ui header">Sales by day</h2>
+    <h2 class="ui header">{% translate 'Sales by day' %}</h2>
     {% include 'reports/_chart.html' with chart=day_chart %}
-    <p><a href="{% url 'earnings' %}?from={{ report.start|date:'Y-m-d' }}&amp;to={{ report.end|date:'Y-m-d' }}">See the daily figures</a></p>
+    <p><a href="{% url 'earnings' %}?from={{ report.start|date:'Y-m-d' }}&amp;to={{ report.end|date:'Y-m-d' }}">{% translate 'See the daily figures' %}</a></p>
 
-    <h2 class="ui header">Orders by hour of day</h2>
+    <h2 class="ui header">{% translate 'Orders by hour of day' %}</h2>
     {% include 'reports/_chart.html' with chart=hour_chart %}
     <details>
-      <summary>Show as a table</summary>
-      {% include 'reports/_breakdown.html' with heading='Hour' rows=hours %}
+      <summary>{% translate 'Show as a table' %}</summary>
+      {% translate 'Hour' as heading_text %}{% include 'reports/_breakdown.html' with heading=heading_text rows=hours %}
     </details>
 
-    <h2 class="ui header">Sales by category</h2>
+    <h2 class="ui header">{% translate 'Sales by category' %}</h2>
     {% include 'reports/_chart.html' with chart=category_chart %}
-    {% include 'reports/_breakdown.html' with heading='Category' rows=categories %}
+    {% translate 'Category' as heading_text %}{% include 'reports/_breakdown.html' with heading=heading_text rows=categories %}
 
-    <h2 class="ui header">In person or online</h2>
-    {% include 'reports/_breakdown.html' with heading='Order type' rows=order_types %}
+    <h2 class="ui header">{% translate 'In person or online' %}</h2>
+    {% translate 'Order type' as heading_text %}{% include 'reports/_breakdown.html' with heading=heading_text rows=order_types %}
   {% endif %}
 {% endblock %}
 {% block scripts %}{% if total.orders %}{% include 'reports/_charts_script.html' %}{% endif %}{% endblock %}

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block content %}
   <div class="ui text container">
     <h1>{{ title }}</h1>
@@ -8,7 +9,7 @@
       <datalist id="categories">
         {% for category in categories %}<option value="{{ category }}"></option>{% endfor %}
       </datalist>
-      <button class="ui primary button">Save</button>
+      <button class="ui primary button">{% translate 'Save' %}</button>
     </form>
   </div>
 {% endblock %}

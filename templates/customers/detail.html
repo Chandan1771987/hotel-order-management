@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block content %}
   <div class="ui text container">
     <h1>{{ customer }}</h1>
@@ -6,6 +7,6 @@
       {% for label, value in details %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% endfor %}
     </table>
     {% url 'customer_edit' customer.pk as edit_url %}{% url 'customer_delete' customer.pk as delete_url %}{% include '_actions.html' %}
-    <a href="{% url 'customer_list' %}">Back</a>
+    <a href="{% url 'customer_list' %}">{% translate 'Back' %}</a>
   </div>
 {% endblock %}

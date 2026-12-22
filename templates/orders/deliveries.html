@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% load hotel %}
+{% load hotel i18n %}
 {% block content %}
-  <a class="ui primary button" href="{% url 'delivery_new' %}">New delivery</a>
+  <a class="ui primary button" href="{% url 'delivery_new' %}">{% translate 'New delivery' %}</a>
   <table class="ui celled table">
-    <thead><tr><th>Order ID</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>{% translate 'Order ID' %}</th><th>{% translate 'Status' %}</th><th></th></tr></thead>
     <tbody>
       {% for delivery in page %}
         <tr>

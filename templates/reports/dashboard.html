@@ -1,27 +1,26 @@
 {% extends 'reports/base.html' %}
-{% load hotel %}
+{% load hotel i18n %}
 {% block report %}
   {% if waiting_users %}
     <div class="ui info message">
-      <a href="{% url 'staff' %}">{{ waiting_users }} new account{{ waiting_users|pluralize }} waiting for approval</a>
+      <a href="{% url 'staff' %}">{% blocktranslate count total=waiting_users %}{{ total }} new account waiting for approval{% plural %}{{ total }} new accounts waiting for approval{% endblocktranslate %}</a>
     </div>
   {% endif %}
 
-  <h1 class="ui header">Today<div class="sub header">{{ date|date:'l, j F Y' }}</div></h1>
+  <h1 class="ui header">{% translate 'Today' %}<div class="sub header">{{ date|date:'l, j F Y' }}</div></h1>
   <div class="ui four column stackable grid">
-    {% change_label today.sales yesterday.sales 'yesterday' as sales_note %}
-    {% change_label today.orders yesterday.orders 'yesterday' as orders_note %}
-    {% with outstanding=today.outstanding|money %}
-      {% tile 'Sales' today.sales|money sales_note %}
-      {% tile 'Collected' today.collected|money outstanding|add:' still to collect' %}
-    {% endwith %}
-    {% tile 'Orders' today.orders orders_note %}
-    {% with items=today.items|stringformat:'d' %}
-      {% tile 'Average order' today.average_order|money items|add:' items sold' %}
-    {% endwith %}
+    {% translate 'yesterday' as yesterday_label %}
+    {% change_label today.sales yesterday.sales yesterday_label as sales_note %}
+    {% change_label today.orders yesterday.orders yesterday_label as orders_note %}
+    {% blocktranslate asvar outstanding_note with amount=today.outstanding|money %}{{ amount }} still to collect{% endblocktranslate %}
+    {% blocktranslate asvar items_note count total=today.items %}{{ total }} item sold{% plural %}{{ total }} items sold{% endblocktranslate %}
+    {% translate 'Sales' as text_sales %}{% tile text_sales today.sales|money sales_note %}
+    {% translate 'Collected' as text_collected %}{% tile text_collected today.collected|money outstanding_note %}
+    {% translate 'Orders' as text_orders %}{% tile text_orders today.orders orders_note %}
+    {% translate 'Average order' as text_average_order %}{% tile text_average_order today.average_order|money items_note %}
   </div>
 
-  <h2 class="ui header">Open orders</h2>
+  <h2 class="ui header">{% translate 'Open orders' %}</h2>
   <p>
     {% for status, label, count in open_counts %}
       <a class="ui label" href="{% url 'order_list' %}?status={{ status }}">{{ label }}: {{ count }}</a>
@@ -29,12 +28,12 @@
   </p>
   {% if open_orders %}
     <table class="ui celled table">
-      <thead><tr><th>Order</th><th>Placed</th><th>Item</th><th>Quantity</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+      <thead><tr><th>{% translate 'Order' %}</th><th>{% translate 'Placed' %}</th><th>{% translate 'Item' %}</th><th>{% translate 'Quantity' %}</th><th>{% translate 'Customer' %}</th><th>{% translate 'Amount' %}</th><th>{% translate 'Status' %}</th></tr></thead>
       <tbody>
         {% for order in open_orders %}
           <tr>
             <td><a href="{% url 'order_detail' order.pk %}">{{ order.pk }}</a></td>
-            <td>{{ order.created_at|timesince }} ago</td>
+            <td>{% blocktranslate with age=order.created_at|timesince %}{{ age }} ago{% endblocktranslate %}</td>
             <td>{{ order.menu_item }}</td>
             <td>{{ order.quantity }}</td>
             <td>{{ order.customer }}</td>
@@ -45,19 +44,19 @@
       </tbody>
     </table>
   {% else %}
-    <p>No orders are waiting.</p>
+    <p>{% translate 'No orders are waiting.' %}</p>
   {% endif %}
 
-  <h2 class="ui header">Manage</h2>
-  <a class="ui button" href="{% url 'order_new' %}">New order</a>
-  <a class="ui button" href="{% url 'order_list' %}">Orders</a>
-  <a class="ui button" href="{% url 'menu_list' %}">Menu</a>
-  <a class="ui button" href="{% url 'customer_list' %}">Customers</a>
-  <a class="ui button" href="{% url 'payment_list' %}">Payments</a>
-  <a class="ui button" href="{% url 'delivery_list' %}">Deliveries</a>
+  <h2 class="ui header">{% translate 'Manage' %}</h2>
+  <a class="ui button" href="{% url 'order_new' %}">{% translate 'New order' %}</a>
+  <a class="ui button" href="{% url 'order_list' %}">{% translate 'Orders' %}</a>
+  <a class="ui button" href="{% url 'menu_list' %}">{% translate 'Menu' %}</a>
+  <a class="ui button" href="{% url 'customer_list' %}">{% translate 'Customers' %}</a>
+  <a class="ui button" href="{% url 'payment_list' %}">{% translate 'Payments' %}</a>
+  <a class="ui button" href="{% url 'delivery_list' %}">{% translate 'Deliveries' %}</a>
 
   {% if unavailable_items %}
-    <h2 class="ui header">Off the menu</h2>
+    <h2 class="ui header">{% translate 'Off the menu' %}</h2>
     <p>{% for item in unavailable_items %}<a class="ui label" href="{% url 'menu_edit' item.pk %}">{{ item.name }}</a>{% endfor %}</p>
   {% endif %}
 {% endblock %}

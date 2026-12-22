@@ -13,9 +13,12 @@ HISTORY_DAYS = 365
 
 def public_holidays(country, years, language='en'):
     """Nationwide public holidays by date. Empty for the few places the calendar does not cover."""
-    codes = {'en': 'en_US'}
+    calendar = getattr(holidays, country, None)
+    supported = getattr(calendar, 'supported_languages', ())
+    match = next((code for code in supported if code.split('_')[0] == language), None)
+    match = match or next((code for code in supported if code.startswith('en')), None)
     try:
-        return dict(holidays.country_holidays(country, years=years, language=codes.get(language, language)))
+        return dict(holidays.country_holidays(country, years=years, language=match))
     except NotImplementedError:
         return {}
 

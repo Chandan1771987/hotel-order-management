@@ -1,0 +1,1017 @@
+# Hotel Order Management translations. MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: Hotel Order Management \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 17:29+0000\n"
+"PO-Revision-Date: 2026-12-22 17:32+0000\n"
+"Last-Translator: \n"
+"Language: ar\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Remember me"
+msgstr "تذكّرني"
+
+msgid "Your account has been deactivated. Ask an admin for help."
+msgstr "تم تعطيل حسابك. اطلب المساعدة من أحد المسؤولين."
+
+msgid "An admin needs to approve your account before you can log in."
+msgstr "يجب أن يوافق أحد المسؤولين على حسابك قبل أن تتمكن من تسجيل الدخول."
+
+msgid "Invalid email or password."
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+
+msgid "New password"
+msgstr "كلمة المرور الجديدة"
+
+msgid "Leave blank if you don't want to change it."
+msgstr "اتركه فارغًا إذا كنت لا تريد تغييرها."
+
+msgid "Confirm the new password"
+msgstr "تأكيد كلمة المرور الجديدة"
+
+msgid "Current password"
+msgstr "كلمة المرور الحالية"
+
+msgid "Needed to confirm your changes."
+msgstr "مطلوبة لتأكيد تغييراتك."
+
+msgid "That is not your current password."
+msgstr "هذه ليست كلمة مرورك الحالية."
+
+msgid "The two passwords don't match."
+msgstr "كلمتا المرور غير متطابقتين."
+
+msgid "Staff"
+msgstr "الموظفون"
+
+msgid "Admin"
+msgstr "الإدارة"
+
+msgid "email"
+msgstr "البريد الإلكتروني"
+
+msgid "That email is already registered."
+msgstr "هذا البريد الإلكتروني مسجّل بالفعل."
+
+msgid "Thanks for signing up. You can log in once an admin approves your account."
+msgstr "شكرًا لتسجيلك. يمكنك تسجيل الدخول بعد أن يوافق أحد المسؤولين على حسابك."
+
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+msgid "Your account was updated."
+msgstr "تم تحديث حسابك."
+
+msgid "Your account was cancelled."
+msgstr "تم إلغاء حسابك."
+
+msgid "Forgot your password?"
+msgstr "هل نسيت كلمة المرور؟"
+
+msgid "Send reset link"
+msgstr "إرسال الرابط"
+
+msgid "If that email has an account, a link to reset the password is on its way."
+msgstr "إذا كان لهذا البريد حساب، فسيصل إليه رابط لإعادة تعيين كلمة المرور."
+
+msgid "Your password was changed. You can log in now."
+msgstr "تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن."
+
+msgid "The currency can't change once orders have been taken."
+msgstr "لا يمكن تغيير العملة بعد استلام الطلبات."
+
+msgid "Setup code"
+msgstr "رمز الإعداد"
+
+msgid "Shown in the server's log, so that only the owner can finish the setup."
+msgstr "يظهر في سجل الخادم، حتى يتمكن المالك وحده من إنهاء الإعداد."
+
+msgid "That is not the setup code."
+msgstr "هذا ليس رمز الإعداد."
+
+msgid "hotel name"
+msgstr "اسم الفندق"
+
+msgid "country"
+msgstr "البلد"
+
+msgid "currency"
+msgstr "العملة"
+
+msgid "time zone"
+msgstr "المنطقة الزمنية"
+
+msgid "language"
+msgstr "اللغة"
+
+msgid "tax name"
+msgstr "اسم الضريبة"
+
+msgid "For example VAT or GST."
+msgstr "مثل VAT أو GST."
+
+msgid "tax rate (%)"
+msgstr "نسبة الضريبة (%)"
+
+msgid "Use 0 if you do not charge tax."
+msgstr "استخدم 0 إذا كنت لا تفرض ضريبة."
+
+msgid "menu prices already include tax"
+msgstr "أسعار القائمة تشمل الضريبة"
+
+msgid "Your hotel is ready. Start by adding your menu."
+msgstr "فندقك جاهز. ابدأ بإضافة قائمة الطعام."
+
+msgid "The hotel settings were saved."
+msgstr "تم حفظ إعدادات الفندق."
+
+#, python-format
+msgid "Price (%(currency)s)"
+msgstr "السعر (%(currency)s)"
+
+#, python-format
+msgid "%(currency)s prices can have at most %(count)s decimal place."
+msgid_plural "%(currency)s prices can have at most %(count)s decimal places."
+msgstr[0] "لا يمكن أن تحتوي أسعار %(currency)s على منازل عشرية (%(count)s)."
+msgstr[1] "يمكن أن تحتوي أسعار %(currency)s على منزلة عشرية واحدة كحد أقصى (%(count)s)."
+msgstr[2] "يمكن أن تحتوي أسعار %(currency)s على منزلتين عشريتين كحد أقصى (%(count)s)."
+msgstr[3] "يمكن أن تحتوي أسعار %(currency)s على %(count)s منازل عشرية كحد أقصى."
+msgstr[4] "يمكن أن تحتوي أسعار %(currency)s على %(count)s منزلة عشرية كحد أقصى."
+msgstr[5] "يمكن أن تحتوي أسعار %(currency)s على %(count)s منزلة عشرية كحد أقصى."
+
+msgid "Customer ID"
+msgstr "رقم العميل"
+
+msgid "That order already has one."
+msgstr "هذا الطلب لديه واحد بالفعل."
+
+msgid "Order ID"
+msgstr "رقم الطلب"
+
+msgid "name"
+msgstr "الاسم"
+
+msgid "description"
+msgstr "الوصف"
+
+msgid "category"
+msgstr "الفئة"
+
+msgid "price"
+msgstr "السعر"
+
+msgid "available"
+msgstr "متاح"
+
+msgid "Can be ordered"
+msgstr "يمكن طلبه"
+
+msgid "photo"
+msgstr "الصورة"
+
+msgid "menu item"
+msgstr "صنف القائمة"
+
+msgid "last name"
+msgstr "اسم العائلة"
+
+msgid "building"
+msgstr "المبنى"
+
+msgid "street"
+msgstr "الشارع"
+
+msgid "area"
+msgstr "المنطقة"
+
+msgid "city"
+msgstr "المدينة"
+
+msgid "state or region"
+msgstr "الولاية أو المنطقة"
+
+msgid "postal code"
+msgstr "الرمز البريدي"
+
+msgid "landmark"
+msgstr "علامة مميزة"
+
+msgid "phone"
+msgstr "الهاتف"
+
+msgid "customer"
+msgstr "العميل"
+
+#, python-format
+msgid "Customer %(number)s"
+msgstr "العميل %(number)s"
+
+msgid "Received"
+msgstr "مستلم"
+
+msgid "Preparing"
+msgstr "قيد التحضير"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "In person"
+msgstr "حضوريًا"
+
+msgid "Online"
+msgstr "عبر الإنترنت"
+
+msgid "quantity"
+msgstr "الكمية"
+
+msgid "order type"
+msgstr "نوع الطلب"
+
+msgid "status"
+msgstr "الحالة"
+
+msgid "order"
+msgstr "الطلب"
+
+msgid "Pending"
+msgstr "معلّق"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "payment type"
+msgstr "نوع الدفع"
+
+msgid "transaction ID"
+msgstr "رقم المعاملة"
+
+msgid "payment"
+msgstr "الدفع"
+
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+msgid "Delivery failed"
+msgstr "فشل التوصيل"
+
+msgid "delivery"
+msgstr "التوصيل"
+
+#, python-format
+msgid "Nothing to compare with: %(period)s"
+msgstr "لا يوجد ما يقارن به: %(period)s"
+
+#, python-format
+msgid "Same as: %(period)s"
+msgstr "مماثل لـ: %(period)s"
+
+#, python-format
+msgid "%(change)s compared with: %(period)s"
+msgstr "%(change)s مقارنة بـ: %(period)s"
+
+#, python-format
+msgid "%(record)s was deleted."
+msgstr "تم الحذف: %(record)s."
+
+#, python-format
+msgid "%(record)s can't be deleted because it has orders."
+msgstr "لا يمكن الحذف لوجود طلبات: %(record)s."
+
+msgid "New menu item"
+msgstr "صنف جديد"
+
+msgid "Edit menu item"
+msgstr "تعديل الصنف"
+
+msgid "New customer"
+msgstr "عميل جديد"
+
+msgid "Edit customer"
+msgstr "تعديل العميل"
+
+msgid "Edit order"
+msgstr "تعديل الطلب"
+
+#, python-format
+msgid "Order %(number)s is now: %(status)s."
+msgstr "حالة الطلب %(number)s الآن: %(status)s."
+
+#, python-format
+msgid "Order %(number)s is: %(status)s. It can't be changed to that status."
+msgstr "حالة الطلب %(number)s: %(status)s. لا يمكن تغييره إلى تلك الحالة."
+
+msgid "New payment"
+msgstr "دفعة جديدة"
+
+msgid "Edit payment"
+msgstr "تعديل الدفعة"
+
+msgid "New delivery"
+msgstr "توصيل جديد"
+
+msgid "Edit delivery"
+msgstr "تعديل التوصيل"
+
+msgid "Same day last week"
+msgstr "اليوم نفسه من الأسبوع الماضي"
+
+msgid "Average for the weekday"
+msgstr "متوسط ذلك اليوم من الأسبوع"
+
+msgid "Recent average"
+msgstr "المتوسط الأخير"
+
+msgid "Trend and weekday"
+msgstr "الاتجاه ويوم الأسبوع"
+
+msgid "Waste less"
+msgstr "هدر أقل"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "Avoid running out"
+msgstr "تجنّب النفاد"
+
+msgid "Planned and actual sales"
+msgstr "المبيعات المخططة والفعلية"
+
+msgid "Sold"
+msgstr "المباع"
+
+msgid "Planned"
+msgstr "المخطط"
+
+msgid "Dish"
+msgstr "الطبق"
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "Prepare"
+msgstr "حضّر"
+
+msgid "Expected"
+msgstr "المتوقع"
+
+msgid "Low"
+msgstr "الأدنى"
+
+msgid "High"
+msgstr "الأعلى"
+
+msgid "Only admins can open that page."
+msgstr "يمكن للمسؤولين فقط فتح تلك الصفحة."
+
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+msgid "This month"
+msgstr "هذا الشهر"
+
+msgid "Last month"
+msgstr "الشهر الماضي"
+
+msgid "New sales"
+msgstr "مبيعات جديدة"
+
+msgid "Same"
+msgstr "بلا تغيير"
+
+#, python-format
+msgid "previous %(days)s day"
+msgid_plural "previous %(days)s days"
+msgstr[0] "%(days)s يوم سابق"
+msgstr[1] "اليوم السابق (%(days)s)"
+msgstr[2] "اليومان السابقان (%(days)s)"
+msgstr[3] "%(days)s أيام سابقة"
+msgstr[4] "%(days)s يومًا سابقًا"
+msgstr[5] "%(days)s يوم سابق"
+
+msgid "Sales"
+msgstr "المبيعات"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Items sold"
+msgstr "الأصناف المباعة"
+
+msgid "Tax"
+msgstr "الضريبة"
+
+msgid "Collected"
+msgstr "المحصّل"
+
+msgid "Outstanding"
+msgstr "المستحق"
+
+msgid "Sales by day"
+msgstr "المبيعات حسب اليوم"
+
+msgid "Orders by hour of day"
+msgstr "الطلبات حسب الساعة"
+
+msgid "Sales by category"
+msgstr "المبيعات حسب الفئة"
+
+msgid "Best sellers by quantity"
+msgstr "الأكثر مبيعًا من حيث الكمية"
+
+msgid "You can't change your own access."
+msgstr "لا يمكنك تغيير صلاحياتك بنفسك."
+
+#, python-format
+msgid "%(email)s can now log in."
+msgstr "يمكن لـ %(email)s تسجيل الدخول الآن."
+
+#, python-format
+msgid "%(email)s was updated."
+msgstr "تم تحديث %(email)s."
+
+msgid "That change is not available."
+msgstr "هذا التغيير غير متاح."
+
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+msgid "Check the address, or go back to the orders."
+msgstr "تحقق من العنوان أو ارجع إلى الطلبات."
+
+msgid "Something went wrong"
+msgstr "حدث خطأ ما"
+
+msgid "Please try again in a moment."
+msgstr "حاول مرة أخرى بعد لحظات."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Are you sure?"
+msgstr "هل أنت متأكد؟"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "My account"
+msgstr "حسابي"
+
+msgid "Update"
+msgstr "تحديث"
+
+msgid "Cancel my account"
+msgstr "إلغاء حسابي"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Change your password"
+msgstr "غيّر كلمة المرور"
+
+msgid "Change my password"
+msgstr "تغيير كلمة مروري"
+
+msgid "This link has expired or was already used."
+msgstr "انتهت صلاحية هذا الرابط أو استُخدم من قبل."
+
+msgid "Ask for a new one."
+msgstr "اطلب رابطًا جديدًا."
+
+#, python-format
+msgid "Hello %(email)s!"
+msgstr "مرحبًا %(email)s!"
+
+msgid "Someone asked for a link to change your password. Use this link within 6 hours:"
+msgstr "طلب شخص ما رابطًا لتغيير كلمة مرورك. استخدم هذا الرابط خلال 6 ساعات:"
+
+msgid "If it wasn't you, ignore this email and your password stays the same."
+msgstr "إذا لم تكن أنت، فتجاهل هذه الرسالة وستبقى كلمة مرورك كما هي."
+
+#, python-format
+msgid "Reset your password for %(name)s"
+msgstr "إعادة تعيين كلمة مرورك في %(name)s"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Change language"
+msgstr "تغيير اللغة"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Register"
+msgstr "التسجيل"
+
+msgid "Menu items"
+msgstr "أصناف القائمة"
+
+msgid "Customers"
+msgstr "العملاء"
+
+msgid "Search for a menu item"
+msgstr "ابحث عن صنف"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "ID"
+msgstr "الرقم"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Last name"
+msgstr "اسم العائلة"
+
+msgid "Building"
+msgstr "المبنى"
+
+msgid "Street"
+msgstr "الشارع"
+
+msgid "Area"
+msgstr "المنطقة"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "State or region"
+msgstr "الولاية أو المنطقة"
+
+msgid "Postal code"
+msgstr "الرمز البريدي"
+
+msgid "Landmark"
+msgstr "علامة مميزة"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Hotel settings"
+msgstr "إعدادات الفندق"
+
+msgid "A new tax rate applies to new orders. Past orders keep the tax they were sold with."
+msgstr "تُطبّق نسبة الضريبة الجديدة على الطلبات الجديدة. تحتفظ الطلبات السابقة بالضريبة التي بيعت بها."
+
+msgid "Set up your hotel"
+msgstr "إعداد فندقك"
+
+msgid "Pick your country first. The currency, time zone and language are filled in for you, and you can change all of them."
+msgstr "اختر بلدك أولًا. ستُملأ العملة والمنطقة الزمنية واللغة تلقائيًا، ويمكنك تغييرها كلها."
+
+msgid "Your admin account"
+msgstr "حساب المسؤول الخاص بك"
+
+msgid "Finish setup"
+msgstr "إنهاء الإعداد"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Available"
+msgstr "متاح"
+
+msgid "Yes,No"
+msgstr "نعم,لا"
+
+msgid "Search by name"
+msgstr "البحث بالاسم"
+
+msgid "All categories"
+msgstr "كل الفئات"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Photo"
+msgstr "الصورة"
+
+msgid "No menu items match."
+msgstr "لا توجد أصناف مطابقة."
+
+msgid "Cancel order"
+msgstr "إلغاء الطلب"
+
+#, python-format
+msgid "Mark as %(status)s"
+msgstr "تحديد كـ: %(status)s"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Delivery"
+msgstr "التوصيل"
+
+msgid "Order"
+msgstr "الطلب"
+
+#, python-format
+msgid "Order %(number)s"
+msgstr "الطلب %(number)s"
+
+msgid "Item"
+msgstr "الصنف"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Before tax"
+msgstr "قبل الضريبة"
+
+msgid "Payable amount"
+msgstr "المبلغ المستحق"
+
+msgid "Order type"
+msgstr "نوع الطلب"
+
+msgid "Customer"
+msgstr "العميل"
+
+msgid "Placed"
+msgstr "وقت الطلب"
+
+msgid "New order"
+msgstr "طلب جديد"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Item price"
+msgstr "سعر الصنف"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Payment"
+msgstr "الدفع"
+
+msgid "No orders here yet."
+msgstr "لا توجد طلبات هنا بعد."
+
+msgid "Customer details"
+msgstr "بيانات العميل"
+
+msgid "Create order"
+msgstr "إنشاء الطلب"
+
+msgid "Payment type"
+msgstr "نوع الدفع"
+
+msgid "Transaction ID"
+msgstr "رقم المعاملة"
+
+msgid "Prep planner"
+msgstr "مخطط التحضير"
+
+msgid "How much of each dish to prepare, learned from your own sales."
+msgstr "الكمية التي يجب تحضيرها من كل طبق، استنادًا إلى مبيعاتك."
+
+msgid "Day"
+msgstr "اليوم"
+
+msgid "Aim"
+msgstr "الهدف"
+
+msgid "Show"
+msgstr "عرض"
+
+#, python-format
+msgid "Public holiday: %(holiday)s."
+msgstr "عطلة رسمية: %(holiday)s."
+
+#, python-format
+msgid "Your past holidays were busier, so this plan is %(change)s higher."
+msgstr "كانت عطلاتك السابقة أكثر ازدحامًا، لذا هذه الخطة أعلى بنسبة %(change)s."
+
+#, python-format
+msgid "Your past holidays were quieter, so this plan is %(change)s lower."
+msgstr "كانت عطلاتك السابقة أهدأ، لذا هذه الخطة أقل بنسبة %(change)s."
+
+msgid "You are usually closed on this day. Use this plan only if you open."
+msgstr "عادةً ما تكون مغلقًا في هذا اليوم. استخدم هذه الخطة فقط إذا فتحت."
+
+#, python-format
+msgid "The planner needs %(days)s day of sales for a dish before it can plan it."
+msgid_plural "The planner needs %(days)s days of sales for a dish before it can plan it."
+msgstr[0] "يحتاج المخطط إلى %(days)s يوم من مبيعات الطبق قبل أن يتمكن من التخطيط له."
+msgstr[1] "يحتاج المخطط إلى %(days)s يوم من مبيعات الطبق قبل أن يتمكن من التخطيط له."
+msgstr[2] "يحتاج المخطط إلى %(days)s يوم من مبيعات الطبق قبل أن يتمكن من التخطيط له."
+msgstr[3] "يحتاج المخطط إلى %(days)s أيام من مبيعات الطبق قبل أن يتمكن من التخطيط له."
+msgstr[4] "يحتاج المخطط إلى %(days)s يومًا من مبيعات الطبق قبل أن يتمكن من التخطيط له."
+msgstr[5] "يحتاج المخطط إلى %(days)s يوم من مبيعات الطبق قبل أن يتمكن من التخطيط له."
+
+msgid "Expected sales"
+msgstr "المبيعات المتوقعة"
+
+msgid "Likely range"
+msgstr "النطاق المرجّح"
+
+msgid "Usually off by"
+msgstr "الفارق المعتاد"
+
+msgid "Best method for this dish"
+msgstr "أفضل طريقة لهذا الطبق"
+
+msgid "Download CSV"
+msgstr "تنزيل CSV"
+
+msgid "Too new to plan:"
+msgstr "جديدة جدًا على التخطيط:"
+
+msgid "How well this would have worked"
+msgstr "ما مدى نجاح هذه الخطة سابقًا"
+
+#, python-format
+msgid "Tested on the last %(days)s open day, predicting each day before looking at its sales."
+msgid_plural "Tested on the last %(days)s open days, predicting each day before looking at its sales."
+msgstr[0] "تم الاختبار على آخر %(days)s يوم عمل، مع توقّع كل يوم قبل الاطلاع على مبيعاته."
+msgstr[1] "تم الاختبار على آخر %(days)s يوم عمل، مع توقّع كل يوم قبل الاطلاع على مبيعاته."
+msgstr[2] "تم الاختبار على آخر %(days)s يوم عمل، مع توقّع كل يوم قبل الاطلاع على مبيعاته."
+msgstr[3] "تم الاختبار على آخر %(days)s أيام عمل، مع توقّع كل يوم قبل الاطلاع على مبيعاته."
+msgstr[4] "تم الاختبار على آخر %(days)s يوم عمل، مع توقّع كل يوم قبل الاطلاع على مبيعاته."
+msgstr[5] "تم الاختبار على آخر %(days)s يوم عمل، مع توقّع كل يوم قبل الاطلاع على مبيعاته."
+
+msgid "Difference from what each dish sold"
+msgstr "الفرق عما بيع من كل طبق"
+
+msgid "Making the same as that weekday last week"
+msgstr "تحضير كمية اليوم نفسه من الأسبوع الماضي"
+
+msgid "Share of times a dish sold more than prepared"
+msgstr "نسبة المرات التي تجاوز فيها البيع ما تم تحضيره"
+
+msgid "Portions left over per day, all dishes"
+msgstr "الحصص المتبقية يوميًا، لكل الأطباق"
+
+msgid "Plan was off by"
+msgstr "فارق الخطة"
+
+msgid "Copying last week was off by"
+msgstr "فارق نسخ الأسبوع الماضي"
+
+msgid "Would have run out"
+msgstr "كان سينفد"
+
+msgid "Left over"
+msgstr "المتبقي"
+
+msgid "Share"
+msgstr "الحصة"
+
+msgid "From"
+msgstr "من"
+
+msgid "To"
+msgstr "إلى"
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "و%(more)s أخرى"
+
+msgid "None in these dates."
+msgstr "لا شيء في هذه التواريخ."
+
+msgid "Sales analytics"
+msgstr "تحليل المبيعات"
+
+msgid "Cancelled orders are left out."
+msgstr "لا تشمل الطلبات الملغاة."
+
+msgid "No orders in these dates."
+msgstr "لا توجد طلبات في هذه التواريخ."
+
+msgid "Best day"
+msgstr "أفضل يوم"
+
+#, python-format
+msgid "%(total)s order"
+msgid_plural "%(total)s orders"
+msgstr[0] "%(total)s طلب"
+msgstr[1] "%(total)s طلب"
+msgstr[2] "%(total)s طلب"
+msgstr[3] "%(total)s طلبات"
+msgstr[4] "%(total)s طلبًا"
+msgstr[5] "%(total)s طلب"
+
+msgid "Busiest hour"
+msgstr "الساعة الأكثر ازدحامًا"
+
+msgid "See the daily figures"
+msgstr "عرض الأرقام اليومية"
+
+msgid "Show as a table"
+msgstr "عرض كجدول"
+
+msgid "Hour"
+msgstr "الساعة"
+
+msgid "In person or online"
+msgstr "حضوريًا أو عبر الإنترنت"
+
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+msgid "Daily earnings"
+msgstr "الإيرادات اليومية"
+
+msgid "Analytics"
+msgstr "التحليلات"
+
+msgid "Popular items"
+msgstr "الأصناف الرائجة"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+#, python-format
+msgid "%(total)s new account waiting for approval"
+msgid_plural "%(total)s new accounts waiting for approval"
+msgstr[0] "%(total)s حساب جديد بانتظار الموافقة"
+msgstr[1] "%(total)s حساب جديد بانتظار الموافقة"
+msgstr[2] "%(total)s حساب جديد بانتظار الموافقة"
+msgstr[3] "%(total)s حسابات جديدة بانتظار الموافقة"
+msgstr[4] "%(total)s حسابًا جديدًا بانتظار الموافقة"
+msgstr[5] "%(total)s حساب جديد بانتظار الموافقة"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "yesterday"
+msgstr "أمس"
+
+#, python-format
+msgid "%(amount)s still to collect"
+msgstr "%(amount)s لم يُحصّل بعد"
+
+#, python-format
+msgid "%(total)s item sold"
+msgid_plural "%(total)s items sold"
+msgstr[0] "%(total)s صنف مباع"
+msgstr[1] "%(total)s صنف مباع"
+msgstr[2] "%(total)s صنف مباع"
+msgstr[3] "%(total)s أصناف مباعة"
+msgstr[4] "%(total)s صنفًا مباعًا"
+msgstr[5] "%(total)s صنف مباع"
+
+msgid "Average order"
+msgstr "متوسط الطلب"
+
+msgid "Open orders"
+msgstr "الطلبات المفتوحة"
+
+msgid "Amount"
+msgstr "المبلغ"
+
+#, python-format
+msgid "%(age)s ago"
+msgstr "منذ %(age)s"
+
+msgid "No orders are waiting."
+msgstr "لا توجد طلبات في الانتظار."
+
+msgid "Manage"
+msgstr "الإدارة"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Payments"
+msgstr "المدفوعات"
+
+msgid "Deliveries"
+msgstr "عمليات التوصيل"
+
+msgid "Off the menu"
+msgstr "خارج القائمة"
+
+msgid "Counted on the day the order was placed. Cancelled orders are left out."
+msgstr "تُحتسب في يوم تقديم الطلب. لا تشمل الطلبات الملغاة."
+
+msgid "Included in sales"
+msgstr "مشمولة في المبيعات"
+
+msgid "Orders marked paid"
+msgstr "الطلبات المدفوعة"
+
+msgid "Orders not marked paid"
+msgstr "الطلبات غير المدفوعة"
+
+#, python-format
+msgid "Change compares with the %(period)s. Cancelled orders are left out."
+msgstr "التغيير مقارنة بـ: %(period)s. لا تشمل الطلبات الملغاة."
+
+msgid "What to work on"
+msgstr "ما يجب العمل عليه"
+
+msgid "Growing"
+msgstr "في ازدياد"
+
+msgid "Promote these and try variations."
+msgstr "روّج لها وجرّب تنويعات منها."
+
+msgid "Slipping"
+msgstr "في تراجع"
+
+msgid "Check the recipe and price."
+msgstr "راجع الوصفة والسعر."
+
+msgid "Not selling"
+msgstr "لا تُباع"
+
+msgid "Rework these or take them off the menu."
+msgstr "حسّنها أو أزلها من القائمة."
+
+msgid "Growing but not available to order:"
+msgstr "في ازدياد لكنها غير متاحة للطلب:"
+
+msgid "All items sold"
+msgstr "كل الأصناف المباعة"
+
+msgid "Rank"
+msgstr "الترتيب"
+
+msgid "Change"
+msgstr "التغيير"
+
+msgid "Share of sales"
+msgstr "الحصة من المبيعات"
+
+msgid "Admins can see earnings and manage staff. New accounts need approval before they can log in."
+msgstr "يمكن للمسؤولين رؤية الإيرادات وإدارة الموظفين. تحتاج الحسابات الجديدة إلى موافقة قبل تسجيل الدخول."
+
+msgid "Role"
+msgstr "الدور"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Deactivated"
+msgstr "معطّل"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
+msgid "This is you"
+msgstr "هذا أنت"
+
+msgid "Approve"
+msgstr "موافقة"
+
+msgid "Make staff"
+msgstr "جعله موظفًا"
+
+msgid "Make admin"
+msgstr "جعله مسؤولًا"
+
+msgid "Deactivate"
+msgstr "تعطيل"
+
+msgid "Activate"
+msgstr "تفعيل"
+

@@ -1,7 +1,7 @@
-{% load hotel %}
+{% load hotel i18n %}
 {% if page.has_other_pages %}
   <div class="ui pagination menu">
-    {% if page.has_previous %}<a class="item" href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+    {% if page.has_previous %}<a class="item" href="{% querystring page=page.previous_page_number %}">{% translate 'Previous' %}</a>{% endif %}
     {% for number in page.paginator|page_numbers:page.number %}
       {% if number == page.number %}
         <span class="active item">{{ number }}</span>
@@ -11,6 +11,6 @@
         <a class="item" href="{% querystring page=number %}">{{ number }}</a>
       {% endif %}
     {% endfor %}
-    {% if page.has_next %}<a class="item" href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
+    {% if page.has_next %}<a class="item" href="{% querystring page=page.next_page_number %}">{% translate 'Next' %}</a>{% endif %}
   </div>
 {% endif %}

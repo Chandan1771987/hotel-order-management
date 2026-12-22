@@ -1,6 +1,6 @@
-{% load hotel %}
+{% load hotel i18n %}
 <table class="ui very basic table">
-  <thead><tr><th>{{ heading }}</th><th class="right aligned">Orders</th><th class="right aligned">Sales</th><th class="right aligned">Share</th></tr></thead>
+  <thead><tr><th>{{ heading }}</th><th class="right aligned">{% translate 'Orders' %}</th><th class="right aligned">{% translate 'Sales' %}</th><th class="right aligned">{% translate 'Share' %}</th></tr></thead>
   <tbody>
     {% for name, row in rows %}
       <tr>

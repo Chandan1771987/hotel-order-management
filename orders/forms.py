@@ -3,7 +3,7 @@ from decimal import Decimal
 from django import forms
 from django.db.models import Q
 from django.utils.translation import gettext as _
-from django.utils.translation import ngettext
+from django.utils.translation import gettext_lazy, ngettext
 
 from hotels.models import Hotel
 
@@ -56,14 +56,14 @@ class OrderEditForm(OrderForm):
     class Meta(OrderForm.Meta):
         fields = ['menu_item', 'quantity', 'order_type', 'customer']
         widgets = {'customer': forms.NumberInput}
-        labels = {'customer': 'Customer ID'}
+        labels = {'customer': gettext_lazy('Customer ID')}
 
 
 class OneRecordPerOrderForm(forms.ModelForm):
     def clean_order(self):
         order = self.cleaned_data['order']
         if self.instance.pk is None and self._meta.model.objects.filter(order=order).exists():
-            raise forms.ValidationError('That order already has one.')
+            raise forms.ValidationError(_('That order already has one.'))
         return order
 
 
@@ -72,7 +72,7 @@ class PaymentForm(OneRecordPerOrderForm):
         model = Payment
         fields = ['order', 'status', 'payment_type', 'transaction_id']
         widgets = {'order': forms.NumberInput}
-        labels = {'order': 'Order ID'}
+        labels = {'order': gettext_lazy('Order ID')}
 
 
 class DeliveryForm(OneRecordPerOrderForm):
@@ -80,4 +80,4 @@ class DeliveryForm(OneRecordPerOrderForm):
         model = Delivery
         fields = ['order', 'status']
         widgets = {'order': forms.NumberInput}
-        labels = {'order': 'Order ID'}
+        labels = {'order': gettext_lazy('Order ID')}

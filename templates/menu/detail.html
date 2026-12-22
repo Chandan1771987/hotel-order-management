@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
-{% load hotel %}
+{% load hotel i18n %}
 {% block content %}
   <div class="ui text container">
     <h1>{{ item.name }}</h1>
     {% if item.photo %}<img class="ui large image" src="{{ item.photo.url }}" alt="{{ item.name }}">{% endif %}
     <table class="ui definition table">
-      <tr><td>Description</td><td>{{ item.description }}</td></tr>
-      <tr><td>Price</td><td>{{ item.price|money }}</td></tr>
-      <tr><td>Category</td><td>{{ item.category }}</td></tr>
-      <tr><td>Available</td><td>{{ item.available|yesno:'Yes,No' }}</td></tr>
+      <tr><td>{% translate 'Description' %}</td><td>{{ item.description }}</td></tr>
+      <tr><td>{% translate 'Price' %}</td><td>{{ item.price|money }}</td></tr>
+      <tr><td>{% translate 'Category' %}</td><td>{{ item.category }}</td></tr>
+      <tr><td>{% translate 'Available' %}</td><td>{{ item.available|yesno:_("Yes,No") }}</td></tr>
     </table>
     {% url 'menu_edit' item.pk as edit_url %}{% url 'menu_delete' item.pk as delete_url %}{% include '_actions.html' %}
-    <a href="{% url 'menu_list' %}">Back</a>
+    <a href="{% url 'menu_list' %}">{% translate 'Back' %}</a>
   </div>
 {% endblock %}

@@ -4,6 +4,7 @@ from functools import cached_property
 
 from django.db.models import Count, Sum
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from orders.models import MenuItem
 from orders.templatetags.hotel import percent_change
@@ -27,9 +28,9 @@ class Row:
     @property
     def change_text(self):
         if not self.previous_quantity:
-            return 'New sales' if self.quantity else '–'
+            return _('New sales') if self.quantity else '–'
         if self.change == 0:
-            return 'Same'
+            return _('Same')
         return f'{"▲" if self.change > 0 else "▼"} {abs(self.change)}%'
 
     @property

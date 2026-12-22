@@ -2,6 +2,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from babel.numbers import format_percent
 from django import template
+from django.utils.translation import gettext as _
 
 from hotels.models import Hotel
 
@@ -26,7 +27,8 @@ def share(fraction):
 
 @register.filter
 def humanize_value(value):
-    return str(value or '').replace('_', ' ').capitalize()
+    text = str(value or '').replace('_', ' ').capitalize()
+    return _(text) if text else ''
 
 
 @register.filter
@@ -48,10 +50,11 @@ def percent_change(current, previous):
 def change_label(current, previous, period):
     change = percent_change(current, previous)
     if change is None:
-        return f'Nothing to compare with {period}'
+        return _('Nothing to compare with: %(period)s') % {'period': period}
     if change == 0:
-        return f'Same as {period}'
-    return f'{"▲" if change > 0 else "▼"} {abs(change)}% vs {period}'
+        return _('Same as: %(period)s') % {'period': period}
+    arrow = '▲' if change > 0 else '▼'
+    return _('%(change)s compared with: %(period)s') % {'change': f'{arrow} {share(Decimal(change) / 100)}', 'period': period}
 
 
 @register.inclusion_tag('reports/_tile.html')
@@ -61,4 +64,4 @@ def tile(label, value, note):
 
 @register.filter
 def share_of(part, total):
-    return f'{round_half_up(Decimal(part) * 100 / Decimal(total))}%' if total else '–'
+    return share(Decimal(round_half_up(Decimal(part) * 100 / Decimal(total))) / 100 if total else None)

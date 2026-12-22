@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+{% load i18n %}{% get_current_language as language %}{% get_current_language_bidi as rtl %}
+<html lang="{{ language }}"{% if rtl %} dir="rtl"{% endif %}>
   <head>
     <title>{% block title %}{{ hotel.name }}{% endblock %}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic{% if rtl %}.rtl{% endif %}.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css">
     <style>
       main { padding: 1em; }
@@ -17,24 +18,32 @@
     <div class="ui secondary menu">
       <a class="header item" href="/">{{ hotel.name }}</a>
       <div class="right menu">
+        <form class="item" method="post" action="{% url 'set_language' %}">
+          {% csrf_token %}
+          {% get_available_languages as languages %}{% get_language_info_list for languages as names %}
+          <select name="language" aria-label="{% translate 'Language' %}" onchange="this.form.submit()">
+            {% for name in names %}<option value="{{ name.code }}"{% if name.code == language %} selected{% endif %}>{{ name.name_local }}</option>{% endfor %}
+          </select>
+          <noscript><button>{% translate 'Change language' %}</button></noscript>
+        </form>
         {% if user.is_authenticated %}
-          <a class="item" href="{% url 'account' %}">My account</a>
+          <a class="item" href="{% url 'account' %}">{% translate 'My account' %}</a>
           <form class="inline-action" method="post" action="{% url 'logout' %}">
-            {% csrf_token %}<button class="item">Log out</button>
+            {% csrf_token %}<button class="item">{% translate 'Log out' %}</button>
           </form>
         {% else %}
-          <a class="item" href="{% url 'sign_up' %}">Register</a>
-          <a class="item" href="{% url 'login' %}">Log in</a>
+          <a class="item" href="{% url 'sign_up' %}">{% translate 'Register' %}</a>
+          <a class="item" href="{% url 'login' %}">{% translate 'Log in' %}</a>
         {% endif %}
       </div>
     </div>
 
     {% if user.is_authenticated %}
       <div class="ui celled {% if user.is_admin %}four{% else %}three{% endif %} item menu">
-        <a class="item" href="{% url 'order_list' %}">Orders</a>
-        <a class="item" href="{% url 'menu_list' %}">Menu items</a>
-        <a class="item" href="{% url 'customer_list' %}">Customers</a>
-        {% if user.is_admin %}<a class="item" href="{% url 'dashboard' %}">Admin</a>{% endif %}
+        <a class="item" href="{% url 'order_list' %}">{% translate 'Orders' %}</a>
+        <a class="item" href="{% url 'menu_list' %}">{% translate 'Menu items' %}</a>
+        <a class="item" href="{% url 'customer_list' %}">{% translate 'Customers' %}</a>
+        {% if user.is_admin %}<a class="item" href="{% url 'dashboard' %}">{% translate 'Admin' %}</a>{% endif %}
       </div>
     {% endif %}
 
@@ -48,7 +57,7 @@
             integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
     <script>
-      $('#id_menu_item').select2({ placeholder: 'Search for a menu item', width: '100%' });
+      $('#id_menu_item').select2({ placeholder: '{% translate "Search for a menu item" as search_label %}{{ search_label|escapejs }}', width: '100%' });
       $('select.searchable').select2({ width: '100%' });
     </script>
     {% block scripts %}{% endblock %}

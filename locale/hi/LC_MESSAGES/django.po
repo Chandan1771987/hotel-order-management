@@ -1,0 +1,989 @@
+# Hotel Order Management translations. MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: Hotel Order Management \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 17:29+0000\n"
+"PO-Revision-Date: 2026-12-22 17:32+0000\n"
+"Last-Translator: \n"
+"Language: hi\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Remember me"
+msgstr "मुझे याद रखें"
+
+msgid "Your account has been deactivated. Ask an admin for help."
+msgstr "आपका खाता बंद कर दिया गया है। किसी एडमिन से मदद लें।"
+
+msgid "An admin needs to approve your account before you can log in."
+msgstr "लॉग इन करने से पहले किसी एडमिन को आपका खाता मंज़ूर करना होगा।"
+
+msgid "Invalid email or password."
+msgstr "ईमेल या पासवर्ड ग़लत है।"
+
+msgid "New password"
+msgstr "नया पासवर्ड"
+
+msgid "Leave blank if you don't want to change it."
+msgstr "अगर इसे बदलना नहीं है तो खाली छोड़ दें।"
+
+msgid "Confirm the new password"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+msgid "Current password"
+msgstr "मौजूदा पासवर्ड"
+
+msgid "Needed to confirm your changes."
+msgstr "आपके बदलावों की पुष्टि के लिए ज़रूरी है।"
+
+msgid "That is not your current password."
+msgstr "यह आपका मौजूदा पासवर्ड नहीं है।"
+
+msgid "The two passwords don't match."
+msgstr "दोनों पासवर्ड मेल नहीं खाते।"
+
+msgid "Staff"
+msgstr "स्टाफ़"
+
+msgid "Admin"
+msgstr "एडमिन"
+
+msgid "email"
+msgstr "ईमेल"
+
+msgid "That email is already registered."
+msgstr "यह ईमेल पहले से दर्ज है।"
+
+msgid "Thanks for signing up. You can log in once an admin approves your account."
+msgstr "साइन अप करने के लिए धन्यवाद। एडमिन के मंज़ूरी देने पर आप लॉग इन कर सकेंगे।"
+
+msgid "Sign up"
+msgstr "साइन अप करें"
+
+msgid "Your account was updated."
+msgstr "आपका खाता अपडेट हो गया।"
+
+msgid "Your account was cancelled."
+msgstr "आपका खाता रद्द कर दिया गया।"
+
+msgid "Forgot your password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Send reset link"
+msgstr "रीसेट लिंक भेजें"
+
+msgid "If that email has an account, a link to reset the password is on its way."
+msgstr "अगर इस ईमेल का खाता है, तो पासवर्ड बदलने का लिंक भेजा जा रहा है।"
+
+msgid "Your password was changed. You can log in now."
+msgstr "आपका पासवर्ड बदल गया। अब आप लॉग इन कर सकते हैं।"
+
+msgid "The currency can't change once orders have been taken."
+msgstr "ऑर्डर लेने के बाद मुद्रा नहीं बदली जा सकती।"
+
+msgid "Setup code"
+msgstr "सेटअप कोड"
+
+msgid "Shown in the server's log, so that only the owner can finish the setup."
+msgstr "यह सर्वर के लॉग में दिखता है, ताकि सिर्फ़ मालिक ही सेटअप पूरा कर सके।"
+
+msgid "That is not the setup code."
+msgstr "यह सेटअप कोड नहीं है।"
+
+msgid "hotel name"
+msgstr "होटल का नाम"
+
+msgid "country"
+msgstr "देश"
+
+msgid "currency"
+msgstr "मुद्रा"
+
+msgid "time zone"
+msgstr "समय क्षेत्र"
+
+msgid "language"
+msgstr "भाषा"
+
+msgid "tax name"
+msgstr "टैक्स का नाम"
+
+msgid "For example VAT or GST."
+msgstr "जैसे VAT या GST।"
+
+msgid "tax rate (%)"
+msgstr "टैक्स दर (%)"
+
+msgid "Use 0 if you do not charge tax."
+msgstr "अगर आप टैक्स नहीं लेते तो 0 रखें।"
+
+msgid "menu prices already include tax"
+msgstr "मेन्यू की कीमतों में टैक्स शामिल है"
+
+msgid "Your hotel is ready. Start by adding your menu."
+msgstr "आपका होटल तैयार है। अपना मेन्यू जोड़ने से शुरू करें।"
+
+msgid "The hotel settings were saved."
+msgstr "होटल की सेटिंग सेव हो गईं।"
+
+#, python-format
+msgid "Price (%(currency)s)"
+msgstr "कीमत (%(currency)s)"
+
+#, python-format
+msgid "%(currency)s prices can have at most %(count)s decimal place."
+msgid_plural "%(currency)s prices can have at most %(count)s decimal places."
+msgstr[0] "%(currency)s की कीमतों में ज़्यादा से ज़्यादा %(count)s दशमलव अंक हो सकता है।"
+msgstr[1] "%(currency)s की कीमतों में ज़्यादा से ज़्यादा %(count)s दशमलव अंक हो सकते हैं।"
+
+msgid "Customer ID"
+msgstr "ग्राहक आईडी"
+
+msgid "That order already has one."
+msgstr "इस ऑर्डर में यह पहले से है।"
+
+msgid "Order ID"
+msgstr "ऑर्डर आईडी"
+
+msgid "name"
+msgstr "नाम"
+
+msgid "description"
+msgstr "विवरण"
+
+msgid "category"
+msgstr "श्रेणी"
+
+msgid "price"
+msgstr "कीमत"
+
+msgid "available"
+msgstr "उपलब्ध"
+
+msgid "Can be ordered"
+msgstr "ऑर्डर किया जा सकता है"
+
+msgid "photo"
+msgstr "फ़ोटो"
+
+msgid "menu item"
+msgstr "मेन्यू आइटम"
+
+msgid "last name"
+msgstr "उपनाम"
+
+msgid "building"
+msgstr "इमारत"
+
+msgid "street"
+msgstr "सड़क"
+
+msgid "area"
+msgstr "इलाका"
+
+msgid "city"
+msgstr "शहर"
+
+msgid "state or region"
+msgstr "राज्य या क्षेत्र"
+
+msgid "postal code"
+msgstr "पिन कोड"
+
+msgid "landmark"
+msgstr "पहचान की जगह"
+
+msgid "phone"
+msgstr "फ़ोन"
+
+msgid "customer"
+msgstr "ग्राहक"
+
+#, python-format
+msgid "Customer %(number)s"
+msgstr "ग्राहक %(number)s"
+
+msgid "Received"
+msgstr "प्राप्त"
+
+msgid "Preparing"
+msgstr "तैयार हो रहा है"
+
+msgid "Ready"
+msgstr "तैयार"
+
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+msgid "Cancelled"
+msgstr "रद्द"
+
+msgid "In person"
+msgstr "होटल में"
+
+msgid "Online"
+msgstr "ऑनलाइन"
+
+msgid "quantity"
+msgstr "मात्रा"
+
+msgid "order type"
+msgstr "ऑर्डर का प्रकार"
+
+msgid "status"
+msgstr "स्थिति"
+
+msgid "order"
+msgstr "ऑर्डर"
+
+msgid "Pending"
+msgstr "बाकी"
+
+msgid "Paid"
+msgstr "भुगतान हुआ"
+
+msgid "Failed"
+msgstr "विफल"
+
+msgid "payment type"
+msgstr "भुगतान का प्रकार"
+
+msgid "transaction ID"
+msgstr "लेन-देन आईडी"
+
+msgid "payment"
+msgstr "भुगतान"
+
+msgid "Delivered"
+msgstr "पहुँचा दिया"
+
+msgid "Delivery failed"
+msgstr "डिलीवरी विफल"
+
+msgid "delivery"
+msgstr "डिलीवरी"
+
+#, python-format
+msgid "Nothing to compare with: %(period)s"
+msgstr "तुलना के लिए कुछ नहीं: %(period)s"
+
+#, python-format
+msgid "Same as: %(period)s"
+msgstr "इसके बराबर: %(period)s"
+
+#, python-format
+msgid "%(change)s compared with: %(period)s"
+msgstr "%(change)s, तुलना: %(period)s"
+
+#, python-format
+msgid "%(record)s was deleted."
+msgstr "हटाया गया: %(record)s।"
+
+#, python-format
+msgid "%(record)s can't be deleted because it has orders."
+msgstr "इसे हटाया नहीं जा सकता क्योंकि इसके ऑर्डर हैं: %(record)s।"
+
+msgid "New menu item"
+msgstr "नया मेन्यू आइटम"
+
+msgid "Edit menu item"
+msgstr "मेन्यू आइटम बदलें"
+
+msgid "New customer"
+msgstr "नया ग्राहक"
+
+msgid "Edit customer"
+msgstr "ग्राहक बदलें"
+
+msgid "Edit order"
+msgstr "ऑर्डर बदलें"
+
+#, python-format
+msgid "Order %(number)s is now: %(status)s."
+msgstr "ऑर्डर %(number)s की नई स्थिति: %(status)s।"
+
+#, python-format
+msgid "Order %(number)s is: %(status)s. It can't be changed to that status."
+msgstr "ऑर्डर %(number)s की स्थिति: %(status)s। इसे उस स्थिति में नहीं बदला जा सकता।"
+
+msgid "New payment"
+msgstr "नया भुगतान"
+
+msgid "Edit payment"
+msgstr "भुगतान बदलें"
+
+msgid "New delivery"
+msgstr "नई डिलीवरी"
+
+msgid "Edit delivery"
+msgstr "डिलीवरी बदलें"
+
+msgid "Same day last week"
+msgstr "पिछले हफ़्ते का वही दिन"
+
+msgid "Average for the weekday"
+msgstr "हफ़्ते के उस दिन का औसत"
+
+msgid "Recent average"
+msgstr "हाल का औसत"
+
+msgid "Trend and weekday"
+msgstr "रुझान और हफ़्ते का दिन"
+
+msgid "Waste less"
+msgstr "कम बर्बादी"
+
+msgid "Balanced"
+msgstr "संतुलित"
+
+msgid "Avoid running out"
+msgstr "कम न पड़े"
+
+msgid "Planned and actual sales"
+msgstr "अनुमानित और असली बिक्री"
+
+msgid "Sold"
+msgstr "बिका"
+
+msgid "Planned"
+msgstr "अनुमानित"
+
+msgid "Dish"
+msgstr "डिश"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Prepare"
+msgstr "तैयार करें"
+
+msgid "Expected"
+msgstr "अनुमान"
+
+msgid "Low"
+msgstr "कम से कम"
+
+msgid "High"
+msgstr "ज़्यादा से ज़्यादा"
+
+msgid "Only admins can open that page."
+msgstr "वह पेज सिर्फ़ एडमिन खोल सकते हैं।"
+
+msgid "Last 7 days"
+msgstr "पिछले 7 दिन"
+
+msgid "Last 30 days"
+msgstr "पिछले 30 दिन"
+
+msgid "This month"
+msgstr "इस महीने"
+
+msgid "Last month"
+msgstr "पिछले महीने"
+
+msgid "New sales"
+msgstr "नई बिक्री"
+
+msgid "Same"
+msgstr "बराबर"
+
+#, python-format
+msgid "previous %(days)s day"
+msgid_plural "previous %(days)s days"
+msgstr[0] "पिछला %(days)s दिन"
+msgstr[1] "पिछले %(days)s दिन"
+
+msgid "Sales"
+msgstr "बिक्री"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Orders"
+msgstr "ऑर्डर"
+
+msgid "Items sold"
+msgstr "बिके आइटम"
+
+msgid "Tax"
+msgstr "टैक्स"
+
+msgid "Collected"
+msgstr "मिला"
+
+msgid "Outstanding"
+msgstr "बकाया"
+
+msgid "Sales by day"
+msgstr "दिन के हिसाब से बिक्री"
+
+msgid "Orders by hour of day"
+msgstr "घंटे के हिसाब से ऑर्डर"
+
+msgid "Sales by category"
+msgstr "श्रेणी के हिसाब से बिक्री"
+
+msgid "Best sellers by quantity"
+msgstr "मात्रा के हिसाब से सबसे ज़्यादा बिके"
+
+msgid "You can't change your own access."
+msgstr "आप अपनी पहुँच खुद नहीं बदल सकते।"
+
+#, python-format
+msgid "%(email)s can now log in."
+msgstr "%(email)s अब लॉग इन कर सकते हैं।"
+
+#, python-format
+msgid "%(email)s was updated."
+msgstr "%(email)s अपडेट हो गया।"
+
+msgid "That change is not available."
+msgstr "यह बदलाव उपलब्ध नहीं है।"
+
+msgid "Page not found"
+msgstr "पेज नहीं मिला"
+
+msgid "Check the address, or go back to the orders."
+msgstr "पता जाँचें या ऑर्डर पर वापस जाएँ।"
+
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हो गई"
+
+msgid "Please try again in a moment."
+msgstr "थोड़ी देर में फिर कोशिश करें।"
+
+msgid "Edit"
+msgstr "बदलें"
+
+msgid "Are you sure?"
+msgstr "क्या आप पक्का करना चाहते हैं?"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "My account"
+msgstr "मेरा खाता"
+
+msgid "Update"
+msgstr "अपडेट करें"
+
+msgid "Cancel my account"
+msgstr "मेरा खाता रद्द करें"
+
+msgid "Log in"
+msgstr "लॉग इन करें"
+
+msgid "Change your password"
+msgstr "अपना पासवर्ड बदलें"
+
+msgid "Change my password"
+msgstr "मेरा पासवर्ड बदलें"
+
+msgid "This link has expired or was already used."
+msgstr "यह लिंक पुराना हो गया है या इस्तेमाल हो चुका है।"
+
+msgid "Ask for a new one."
+msgstr "नया लिंक माँगें।"
+
+#, python-format
+msgid "Hello %(email)s!"
+msgstr "नमस्ते %(email)s!"
+
+msgid "Someone asked for a link to change your password. Use this link within 6 hours:"
+msgstr "किसी ने आपका पासवर्ड बदलने का लिंक माँगा है। इस लिंक का इस्तेमाल 6 घंटे के अंदर करें:"
+
+msgid "If it wasn't you, ignore this email and your password stays the same."
+msgstr "अगर यह आपने नहीं माँगा, तो इस ईमेल को अनदेखा करें। आपका पासवर्ड वही रहेगा।"
+
+#, python-format
+msgid "Reset your password for %(name)s"
+msgstr "%(name)s के लिए अपना पासवर्ड बदलें"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Change language"
+msgstr "भाषा बदलें"
+
+msgid "Log out"
+msgstr "लॉग आउट करें"
+
+msgid "Register"
+msgstr "रजिस्टर करें"
+
+msgid "Menu items"
+msgstr "मेन्यू आइटम"
+
+msgid "Customers"
+msgstr "ग्राहक"
+
+msgid "Search for a menu item"
+msgstr "मेन्यू आइटम खोजें"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "ID"
+msgstr "आईडी"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Last name"
+msgstr "उपनाम"
+
+msgid "Building"
+msgstr "इमारत"
+
+msgid "Street"
+msgstr "सड़क"
+
+msgid "Area"
+msgstr "इलाका"
+
+msgid "City"
+msgstr "शहर"
+
+msgid "State or region"
+msgstr "राज्य या क्षेत्र"
+
+msgid "Postal code"
+msgstr "पिन कोड"
+
+msgid "Landmark"
+msgstr "पहचान की जगह"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Phone"
+msgstr "फ़ोन"
+
+msgid "Save"
+msgstr "सेव करें"
+
+msgid "Hotel settings"
+msgstr "होटल की सेटिंग"
+
+msgid "A new tax rate applies to new orders. Past orders keep the tax they were sold with."
+msgstr "नई टैक्स दर नए ऑर्डर पर लागू होती है। पुराने ऑर्डर में वही टैक्स रहता है जिस पर वे बिके थे।"
+
+msgid "Set up your hotel"
+msgstr "अपना होटल सेट करें"
+
+msgid "Pick your country first. The currency, time zone and language are filled in for you, and you can change all of them."
+msgstr "पहले अपना देश चुनें। मुद्रा, समय क्षेत्र और भाषा अपने आप भर जाएँगे, और आप इन सबको बदल सकते हैं।"
+
+msgid "Your admin account"
+msgstr "आपका एडमिन खाता"
+
+msgid "Finish setup"
+msgstr "सेटअप पूरा करें"
+
+msgid "Description"
+msgstr "विवरण"
+
+msgid "Price"
+msgstr "कीमत"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Yes,No"
+msgstr "हाँ,नहीं"
+
+msgid "Search by name"
+msgstr "नाम से खोजें"
+
+msgid "All categories"
+msgstr "सभी श्रेणियाँ"
+
+msgid "Filter"
+msgstr "फ़िल्टर करें"
+
+msgid "Photo"
+msgstr "फ़ोटो"
+
+msgid "No menu items match."
+msgstr "कोई मेन्यू आइटम नहीं मिला।"
+
+msgid "Cancel order"
+msgstr "ऑर्डर रद्द करें"
+
+#, python-format
+msgid "Mark as %(status)s"
+msgstr "स्थिति बदलें: %(status)s"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Delivery"
+msgstr "डिलीवरी"
+
+msgid "Order"
+msgstr "ऑर्डर"
+
+#, python-format
+msgid "Order %(number)s"
+msgstr "ऑर्डर %(number)s"
+
+msgid "Item"
+msgstr "आइटम"
+
+msgid "Quantity"
+msgstr "मात्रा"
+
+msgid "Before tax"
+msgstr "टैक्स से पहले"
+
+msgid "Payable amount"
+msgstr "देय राशि"
+
+msgid "Order type"
+msgstr "ऑर्डर का प्रकार"
+
+msgid "Customer"
+msgstr "ग्राहक"
+
+msgid "Placed"
+msgstr "ऑर्डर का समय"
+
+msgid "New order"
+msgstr "नया ऑर्डर"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Item price"
+msgstr "आइटम की कीमत"
+
+msgid "Total"
+msgstr "कुल"
+
+msgid "Payment"
+msgstr "भुगतान"
+
+msgid "No orders here yet."
+msgstr "यहाँ अभी कोई ऑर्डर नहीं है।"
+
+msgid "Customer details"
+msgstr "ग्राहक की जानकारी"
+
+msgid "Create order"
+msgstr "ऑर्डर बनाएँ"
+
+msgid "Payment type"
+msgstr "भुगतान का प्रकार"
+
+msgid "Transaction ID"
+msgstr "लेन-देन आईडी"
+
+msgid "Prep planner"
+msgstr "रसोई की योजना"
+
+msgid "How much of each dish to prepare, learned from your own sales."
+msgstr "हर डिश कितनी बनानी है, आपकी अपनी बिक्री से सीखा हुआ।"
+
+msgid "Day"
+msgstr "दिन"
+
+msgid "Aim"
+msgstr "लक्ष्य"
+
+msgid "Show"
+msgstr "दिखाएँ"
+
+#, python-format
+msgid "Public holiday: %(holiday)s."
+msgstr "सार्वजनिक छुट्टी: %(holiday)s।"
+
+#, python-format
+msgid "Your past holidays were busier, so this plan is %(change)s higher."
+msgstr "पिछली छुट्टियों में ज़्यादा बिक्री हुई थी, इसलिए यह योजना %(change)s ज़्यादा है।"
+
+#, python-format
+msgid "Your past holidays were quieter, so this plan is %(change)s lower."
+msgstr "पिछली छुट्टियों में कम बिक्री हुई थी, इसलिए यह योजना %(change)s कम है।"
+
+msgid "You are usually closed on this day. Use this plan only if you open."
+msgstr "आम तौर पर इस दिन होटल बंद रहता है। यह योजना तभी काम की है जब आप खोलें।"
+
+#, python-format
+msgid "The planner needs %(days)s day of sales for a dish before it can plan it."
+msgid_plural "The planner needs %(days)s days of sales for a dish before it can plan it."
+msgstr[0] "किसी डिश की योजना बनाने से पहले %(days)s दिन की बिक्री चाहिए।"
+msgstr[1] "किसी डिश की योजना बनाने से पहले %(days)s दिन की बिक्री चाहिए।"
+
+msgid "Expected sales"
+msgstr "अनुमानित बिक्री"
+
+msgid "Likely range"
+msgstr "संभावित दायरा"
+
+msgid "Usually off by"
+msgstr "आम तौर पर अंतर"
+
+msgid "Best method for this dish"
+msgstr "इस डिश के लिए सबसे अच्छा तरीका"
+
+msgid "Download CSV"
+msgstr "CSV डाउनलोड करें"
+
+msgid "Too new to plan:"
+msgstr "योजना के लिए अभी बहुत नए:"
+
+msgid "How well this would have worked"
+msgstr "यह कितना सही रहता"
+
+#, python-format
+msgid "Tested on the last %(days)s open day, predicting each day before looking at its sales."
+msgid_plural "Tested on the last %(days)s open days, predicting each day before looking at its sales."
+msgstr[0] "पिछले %(days)s खुले दिन पर जाँचा गया, हर दिन का अनुमान उसकी बिक्री देखने से पहले लगाया गया।"
+msgstr[1] "पिछले %(days)s खुले दिनों पर जाँचा गया, हर दिन का अनुमान उसकी बिक्री देखने से पहले लगाया गया।"
+
+msgid "Difference from what each dish sold"
+msgstr "हर डिश की असली बिक्री से अंतर"
+
+msgid "Making the same as that weekday last week"
+msgstr "पिछले हफ़्ते उसी दिन जितना बनाना"
+
+msgid "Share of times a dish sold more than prepared"
+msgstr "कितनी बार डिश तैयार मात्रा से ज़्यादा बिकी"
+
+msgid "Portions left over per day, all dishes"
+msgstr "रोज़ बची प्लेटें, सभी डिश मिलाकर"
+
+msgid "Plan was off by"
+msgstr "योजना का अंतर"
+
+msgid "Copying last week was off by"
+msgstr "पिछले हफ़्ते की नकल का अंतर"
+
+msgid "Would have run out"
+msgstr "कम पड़ जाता"
+
+msgid "Left over"
+msgstr "बचा हुआ"
+
+msgid "Share"
+msgstr "हिस्सा"
+
+msgid "From"
+msgstr "से"
+
+msgid "To"
+msgstr "तक"
+
+#, python-format
+msgid "and %(more)s more"
+msgstr "और %(more)s"
+
+msgid "None in these dates."
+msgstr "इन तारीखों में कोई नहीं।"
+
+msgid "Sales analytics"
+msgstr "बिक्री का विश्लेषण"
+
+msgid "Cancelled orders are left out."
+msgstr "रद्द ऑर्डर शामिल नहीं हैं।"
+
+msgid "No orders in these dates."
+msgstr "इन तारीखों में कोई ऑर्डर नहीं।"
+
+msgid "Best day"
+msgstr "सबसे अच्छा दिन"
+
+#, python-format
+msgid "%(total)s order"
+msgid_plural "%(total)s orders"
+msgstr[0] "%(total)s ऑर्डर"
+msgstr[1] "%(total)s ऑर्डर"
+
+msgid "Busiest hour"
+msgstr "सबसे व्यस्त घंटा"
+
+msgid "See the daily figures"
+msgstr "रोज़ के आँकड़े देखें"
+
+msgid "Show as a table"
+msgstr "तालिका में दिखाएँ"
+
+msgid "Hour"
+msgstr "घंटा"
+
+msgid "In person or online"
+msgstr "होटल में या ऑनलाइन"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Daily earnings"
+msgstr "रोज़ की कमाई"
+
+msgid "Analytics"
+msgstr "विश्लेषण"
+
+msgid "Popular items"
+msgstr "लोकप्रिय आइटम"
+
+msgid "Settings"
+msgstr "सेटिंग"
+
+#, python-format
+msgid "%(total)s new account waiting for approval"
+msgid_plural "%(total)s new accounts waiting for approval"
+msgstr[0] "%(total)s नया खाता मंज़ूरी के इंतज़ार में"
+msgstr[1] "%(total)s नए खाते मंज़ूरी के इंतज़ार में"
+
+msgid "Today"
+msgstr "आज"
+
+msgid "yesterday"
+msgstr "कल"
+
+#, python-format
+msgid "%(amount)s still to collect"
+msgstr "%(amount)s लेना बाकी"
+
+#, python-format
+msgid "%(total)s item sold"
+msgid_plural "%(total)s items sold"
+msgstr[0] "%(total)s आइटम बिका"
+msgstr[1] "%(total)s आइटम बिके"
+
+msgid "Average order"
+msgstr "औसत ऑर्डर"
+
+msgid "Open orders"
+msgstr "चालू ऑर्डर"
+
+msgid "Amount"
+msgstr "राशि"
+
+#, python-format
+msgid "%(age)s ago"
+msgstr "%(age)s पहले"
+
+msgid "No orders are waiting."
+msgstr "कोई ऑर्डर बाकी नहीं है।"
+
+msgid "Manage"
+msgstr "प्रबंधन"
+
+msgid "Menu"
+msgstr "मेन्यू"
+
+msgid "Payments"
+msgstr "भुगतान"
+
+msgid "Deliveries"
+msgstr "डिलीवरी"
+
+msgid "Off the menu"
+msgstr "मेन्यू से बाहर"
+
+msgid "Counted on the day the order was placed. Cancelled orders are left out."
+msgstr "जिस दिन ऑर्डर दिया गया, उसी दिन गिना गया। रद्द ऑर्डर शामिल नहीं हैं।"
+
+msgid "Included in sales"
+msgstr "बिक्री में शामिल"
+
+msgid "Orders marked paid"
+msgstr "भुगतान हो चुके ऑर्डर"
+
+msgid "Orders not marked paid"
+msgstr "जिन ऑर्डर का भुगतान बाकी है"
+
+#, python-format
+msgid "Change compares with the %(period)s. Cancelled orders are left out."
+msgstr "बदलाव की तुलना: %(period)s। रद्द ऑर्डर शामिल नहीं हैं।"
+
+msgid "What to work on"
+msgstr "किन पर काम करें"
+
+msgid "Growing"
+msgstr "बढ़ रहे हैं"
+
+msgid "Promote these and try variations."
+msgstr "इनका प्रचार करें और नए रूप आज़माएँ।"
+
+msgid "Slipping"
+msgstr "घट रहे हैं"
+
+msgid "Check the recipe and price."
+msgstr "रेसिपी और कीमत जाँचें।"
+
+msgid "Not selling"
+msgstr "नहीं बिक रहे"
+
+msgid "Rework these or take them off the menu."
+msgstr "इन्हें सुधारें या मेन्यू से हटाएँ।"
+
+msgid "Growing but not available to order:"
+msgstr "बढ़ रहे हैं पर ऑर्डर के लिए उपलब्ध नहीं:"
+
+msgid "All items sold"
+msgstr "सभी बिके आइटम"
+
+msgid "Rank"
+msgstr "क्रम"
+
+msgid "Change"
+msgstr "बदलाव"
+
+msgid "Share of sales"
+msgstr "बिक्री में हिस्सा"
+
+msgid "Admins can see earnings and manage staff. New accounts need approval before they can log in."
+msgstr "एडमिन कमाई देख सकते हैं और स्टाफ़ संभाल सकते हैं। नए खातों को लॉग इन से पहले मंज़ूरी चाहिए।"
+
+msgid "Role"
+msgstr "भूमिका"
+
+msgid "Account"
+msgstr "खाता"
+
+msgid "Joined"
+msgstr "शामिल हुए"
+
+msgid "Actions"
+msgstr "कार्रवाई"
+
+msgid "Deactivated"
+msgstr "बंद"
+
+msgid "Active"
+msgstr "चालू"
+
+msgid "Waiting for approval"
+msgstr "मंज़ूरी बाकी"
+
+msgid "This is you"
+msgstr "यह आप हैं"
+
+msgid "Approve"
+msgstr "मंज़ूर करें"
+
+msgid "Make staff"
+msgstr "स्टाफ़ बनाएँ"
+
+msgid "Make admin"
+msgstr "एडमिन बनाएँ"
+
+msgid "Deactivate"
+msgstr "बंद करें"
+
+msgid "Activate"
+msgstr "चालू करें"
+

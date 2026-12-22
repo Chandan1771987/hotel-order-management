@@ -1,4 +1,5 @@
-<a href="{{ edit_url }}">Edit</a>
-<form class="inline-action" method="post" action="{{ delete_url }}" onsubmit="return confirm('Are you sure?')">
-  {% csrf_token %}<button class="link">Delete</button>
+{% load i18n %}
+<a href="{{ edit_url }}">{% translate 'Edit' %}</a>
+<form class="inline-action" method="post" action="{{ delete_url }}" onsubmit="return confirm('{% translate "Are you sure?" as sure_label %}{{ sure_label|escapejs }}')">
+  {% csrf_token %}<button class="link">{% translate 'Delete' %}</button>
 </form>

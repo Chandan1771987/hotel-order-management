@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block content %}
-  <a class="ui primary button" href="{% url 'customer_new' %}">New customer</a>
+  <a class="ui primary button" href="{% url 'customer_new' %}">{% translate 'New customer' %}</a>
   <table class="ui celled table">
     <thead>
       <tr>
-        <th>ID</th><th>Name</th><th>Last name</th><th>Building</th><th>Street</th><th>Area</th><th>City</th><th>State or region</th>
-        <th>Postal code</th><th>Landmark</th><th>Email</th><th>Phone</th><th></th>
+        <th>{% translate 'ID' %}</th><th>{% translate 'Name' %}</th><th>{% translate 'Last name' %}</th><th>{% translate 'Building' %}</th><th>{% translate 'Street' %}</th><th>{% translate 'Area' %}</th><th>{% translate 'City' %}</th><th>{% translate 'State or region' %}</th>
+        <th>{% translate 'Postal code' %}</th><th>{% translate 'Landmark' %}</th><th>{% translate 'Email' %}</th><th>{% translate 'Phone' %}</th><th></th>
       </tr>
     </thead>
     <tbody>

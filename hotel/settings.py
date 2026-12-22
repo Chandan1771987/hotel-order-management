@@ -100,7 +100,8 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = '/'
 
 LANGUAGE_CODE = 'en'
-LANGUAGES = [('en', 'English')]
+LANGUAGES = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('hi', 'हिन्दी'), ('ar', 'العربية')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'UTC'
 USE_TZ = True
 

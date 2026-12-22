@@ -5,6 +5,8 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.text import capfirst
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import CustomerForm, DeliveryForm, MenuItemForm, OrderEditForm, OrderForm, PaymentForm
@@ -32,12 +34,12 @@ def save_form(request, form_class, title, url_name, instance=None):
 
 
 def delete_and_return(request, record, list_url):
-    label = f'{record._meta.verbose_name.capitalize()} {record.pk}'
+    label = f'{capfirst(record._meta.verbose_name)} {record.pk}'
     try:
         record.delete()
-        messages.success(request, f'{label} was deleted.')
+        messages.success(request, _('%(record)s was deleted.') % {'record': label})
     except ProtectedError:
-        messages.error(request, f"{label} can't be deleted because it has orders.")
+        messages.error(request, _("%(record)s can't be deleted because it has orders.") % {'record': label})
     return redirect(list_url)
 
 
@@ -67,11 +69,11 @@ def menu_detail(request, pk):
 
 
 def menu_new(request):
-    return save_form(request, MenuItemForm, 'New menu item', 'menu_detail')
+    return save_form(request, MenuItemForm, _('New menu item'), 'menu_detail')
 
 
 def menu_edit(request, pk):
-    return save_form(request, MenuItemForm, 'Edit menu item', 'menu_detail', get_object_or_404(MenuItem, pk=pk))
+    return save_form(request, MenuItemForm, _('Edit menu item'), 'menu_detail', get_object_or_404(MenuItem, pk=pk))
 
 
 @require_POST
@@ -85,16 +87,16 @@ def customer_list(request):
 
 def customer_detail(request, pk):
     customer = get_object_or_404(Customer, pk=pk)
-    details = [(Customer._meta.get_field(name).verbose_name.capitalize(), getattr(customer, name)) for name in Customer.DETAILS]
+    details = [(capfirst(Customer._meta.get_field(name).verbose_name), getattr(customer, name)) for name in Customer.DETAILS]
     return render(request, 'customers/detail.html', {'customer': customer, 'details': details})
 
 
 def customer_new(request):
-    return save_form(request, CustomerForm, 'New customer', 'customer_detail')
+    return save_form(request, CustomerForm, _('New customer'), 'customer_detail')
 
 
 def customer_edit(request, pk):
-    return save_form(request, CustomerForm, 'Edit customer', 'customer_detail', get_object_or_404(Customer, pk=pk))
+    return save_form(request, CustomerForm, _('Edit customer'), 'customer_detail', get_object_or_404(Customer, pk=pk))
 
 
 @require_POST
@@ -125,7 +127,7 @@ def order_new(request):
 
 
 def order_edit(request, pk):
-    return save_form(request, OrderEditForm, 'Edit order', 'order_detail', get_object_or_404(Order, pk=pk))
+    return save_form(request, OrderEditForm, _('Edit order'), 'order_detail', get_object_or_404(Order, pk=pk))
 
 
 @require_POST
@@ -136,10 +138,12 @@ def order_delete(request, pk):
 @require_POST
 def order_status(request, pk):
     order = get_object_or_404(Order, pk=pk)
-    if order.move_to(request.POST.get('status')):
-        messages.success(request, f'Order {order.pk} is now {order.status}.')
+    moved = order.move_to(request.POST.get('status'))
+    details = {'number': order.pk, 'status': order.get_status_display()}
+    if moved:
+        messages.success(request, _('Order %(number)s is now: %(status)s.') % details)
     else:
-        messages.error(request, f"Order {order.pk} is {order.status} and can't be changed to that status.")
+        messages.error(request, _("Order %(number)s is: %(status)s. It can't be changed to that status.") % details)
     back = request.META.get('HTTP_REFERER', '')
     if not url_has_allowed_host_and_scheme(back, {request.get_host()}, request.is_secure()):
         back = reverse('order_list')
@@ -155,11 +159,11 @@ def payment_detail(request, pk):
 
 
 def payment_new(request):
-    return save_form(request, PaymentForm, 'New payment', 'payment_detail')
+    return save_form(request, PaymentForm, _('New payment'), 'payment_detail')
 
 
 def payment_edit(request, pk):
-    return save_form(request, PaymentForm, 'Edit payment', 'payment_detail', get_object_or_404(Payment, pk=pk))
+    return save_form(request, PaymentForm, _('Edit payment'), 'payment_detail', get_object_or_404(Payment, pk=pk))
 
 
 @require_POST
@@ -176,11 +180,11 @@ def delivery_detail(request, pk):
 
 
 def delivery_new(request):
-    return save_form(request, DeliveryForm, 'New delivery', 'delivery_detail')
+    return save_form(request, DeliveryForm, _('New delivery'), 'delivery_detail')
 
 
 def delivery_edit(request, pk):
-    return save_form(request, DeliveryForm, 'Edit delivery', 'delivery_detail', get_object_or_404(Delivery, pk=pk))
+    return save_form(request, DeliveryForm, _('Edit delivery'), 'delivery_detail', get_object_or_404(Delivery, pk=pk))
 
 
 @require_POST

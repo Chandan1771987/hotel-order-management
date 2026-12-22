@@ -92,7 +92,7 @@ class PageTests(TestCase):
     def test_changing_status_and_filtering(self):
         order = make_order()
         response = self.client.post(f'/orders/{order.pk}/status', {'status': 'preparing'}, follow=True)
-        self.assertContains(response, f'Order {order.pk} is now preparing')
+        self.assertContains(response, f'Order {order.pk} is now: Preparing')
         self.assertEqual(len(self.client.get('/orders?status=preparing').context['page']), 1)
         self.assertEqual(len(self.client.get('/orders?status=ready').context['page']), 0)
         response = self.client.post(f'/orders/{order.pk}/status', {'status': 'completed'}, follow=True)
