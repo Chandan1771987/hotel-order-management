@@ -1,6 +1,6 @@
 <h1>New Menu Item</h1>
 
-<%= form_with scope: :order_payment_info, class: "ui form", url: order_payment_infos_path, local: true do |form| %>
+<%= form_with scope: :order_payment_info, class: "ui form", url: order_payment_info_index_path, local: true do |form| %>
   <p>
     <%= form.label :order_id %><br>
     <%= form.text_field :order_id %>

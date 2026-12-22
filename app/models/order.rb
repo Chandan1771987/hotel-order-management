@@ -1,8 +1,8 @@
 class Order < ApplicationRecord
   belongs_to :menu_item
   belongs_to :customer_info, foreign_key: :customer_id
-  has_one :order_payment_info
-  has_one :order_delivery_info
+  has_one :order_payment_info, dependent: :destroy
+  has_one :order_delivery_info, dependent: :destroy
 
   after_create :create_order_payment_info
   after_create :create_order_delivery_info

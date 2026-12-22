@@ -1,29 +1,21 @@
 require 'test_helper'
 
 class OrderDeliveryInfoControllerTest < ActionDispatch::IntegrationTest
-  test "should get index" do
-    get order_delivery_info_index_url
-    assert_response :success
+  setup do
+    sign_in create_user
+    @delivery = create_order.delivery_info
   end
 
-  test "should get show" do
-    get order_delivery_info_show_url
-    assert_response :success
+  test 'updates the delivery status' do
+    patch order_delivery_info_path(@delivery), params: { order_delivery_info: { status: OrderDeliveryInfo::DELIVERED } }
+    assert_redirected_to order_delivery_info_path(@delivery)
+    assert_equal OrderDeliveryInfo::DELIVERED, @delivery.reload.status
   end
 
-  test "should get create" do
-    get order_delivery_info_create_url
+  test 'orders still list after a delivery record is destroyed' do
+    delete order_delivery_info_path(@delivery)
+    assert_redirected_to order_delivery_info_index_path
+    get orders_path
     assert_response :success
   end
-
-  test "should get destroy" do
-    get order_delivery_info_destroy_url
-    assert_response :success
-  end
-
-  test "should get update" do
-    get order_delivery_info_update_url
-    assert_response :success
-  end
-
 end

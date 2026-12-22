@@ -19,7 +19,7 @@ class OrderPaymentInfoController < ApplicationController
   def destroy
     @item = OrderPaymentInfo.find(params[:id])
     @item.destroy
-    redirect_to order_payment_infos_path
+    redirect_to order_payment_info_index_path
   end
 
   def update
@@ -40,6 +40,6 @@ class OrderPaymentInfoController < ApplicationController
 
   private
   def order_payment_info_params
-    params.require(:order_payment_info).permit(:order_id, :payment, :status, :transaction_id)
+    params.require(:order_payment_info).permit(:order_id, :payment_type, :status, :transaction_id)
   end
 end

@@ -40,6 +40,6 @@ class CustomerInfosController < ApplicationController
 
   private
   def customer_infos_params
-    params.require(:customer_info).permit(:CustomerInfo::KEYS)
+    params.require(:customer_info).permit(CustomerInfo::KEYS)
   end
 end

@@ -33,8 +33,8 @@
                         data: { confirm: 'Are you sure?' } %>
       </div></td>
       <td><%= order.created_at.strftime('%d-%m-%Y') %></td>
-      <td><%= link_to 'Payment', order_payment_info_path(order.payment_info) %></td>
-      <td><%= link_to 'Delivery', order_delivery_info_path(order.delivery_info) %></td>
+      <td><%= link_to 'Payment', order_payment_info_path(order.payment_info) if order.payment_info %></td>
+      <td><%= link_to 'Delivery', order_delivery_info_path(order.delivery_info) if order.delivery_info %></td>
     </tr>
   <% end %>
 </table>

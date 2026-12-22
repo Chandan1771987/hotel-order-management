@@ -1,29 +1,21 @@
 require 'test_helper'
 
 class OrderPaymentInfoControllerTest < ActionDispatch::IntegrationTest
-  test "should get index" do
-    get order_payment_info_index_url
-    assert_response :success
+  setup do
+    sign_in create_user
+    @payment = create_order.payment_info
   end
 
-  test "should get show" do
-    get order_payment_info_show_url
-    assert_response :success
+  test 'updates the payment status and type' do
+    patch order_payment_info_path(@payment), params: { order_payment_info: { status: OrderPaymentInfo::PAID, payment_type: 'online' } }
+    assert_redirected_to order_payment_info_path(@payment)
+    assert_equal [OrderPaymentInfo::PAID, 'online'], [@payment.reload.status, @payment.payment_type]
   end
 
-  test "should get create" do
-    get order_payment_info_create_url
+  test 'orders still list after a payment record is destroyed' do
+    delete order_payment_info_path(@payment)
+    assert_redirected_to order_payment_info_index_path
+    get orders_path
     assert_response :success
   end
-
-  test "should get destroy" do
-    get order_payment_info_destroy_url
-    assert_response :success
-  end
-
-  test "should get update" do
-    get order_payment_info_update_url
-    assert_response :success
-  end
-
 end

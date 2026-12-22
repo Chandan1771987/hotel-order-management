@@ -19,7 +19,7 @@ class OrderDeliveryInfoController < ApplicationController
   def destroy
     @item = OrderDeliveryInfo.find(params[:id])
     @item.destroy
-    redirect_to order_delivery_infos_path
+    redirect_to order_delivery_info_index_path
   end
 
   def update
@@ -40,6 +40,6 @@ class OrderDeliveryInfoController < ApplicationController
 
   private
   def order_delivery_info_params
-    order_delivery_info_params.require(:order_delivery_info).permit(:order_id, :status)
+    params.require(:order_delivery_info).permit(:order_id, :status)
   end
 end
