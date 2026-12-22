@@ -8,6 +8,10 @@
       <tr><td>Item</td><td>{{ order.menu_item }}</td></tr>
       <tr><td>Price</td><td>{{ order.unit_price|money }}</td></tr>
       <tr><td>Quantity</td><td>{{ order.quantity }}</td></tr>
+      {% if order.tax_rate %}
+        <tr><td>Before tax</td><td>{{ order.subtotal|money }}</td></tr>
+        <tr><td>{{ hotel.tax_name|default:'Tax' }} ({{ order.tax_rate|percent }})</td><td>{{ order.tax|money }}</td></tr>
+      {% endif %}
       <tr><td>Payable amount</td><td>{{ order.total|money }}</td></tr>
       <tr><td>Order type</td><td>{{ order.get_order_type_display }}</td></tr>
       <tr><td>Customer</td><td><a href="{% url 'customer_detail' order.customer_id %}">{{ order.customer }}</a></td></tr>

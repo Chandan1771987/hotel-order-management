@@ -35,9 +35,9 @@ class ReportPageTests(TestCase):
         self.assertEqual([day.orders for _, day in self.client.get(f'/admin/earnings{query}').context['days']], [1, 0, 1])
         rows = list(csv.reader(io.StringIO(self.client.get(f'/admin/earnings.csv{query}').content.decode())))
         self.assertEqual(rows[1:], [
-            ['2026-03-10', '1', '2', '120.00', '120.00', '0.00'],
-            ['2026-03-11', '0', '0', '0.00', '0.00', '0.00'],
-            ['2026-03-12', '1', '1', '60.00', '0.00', '60.00'],
+            ['2026-03-10', '1', '2', '120.00', '0.00', '120.00', '0.00'],
+            ['2026-03-11', '0', '0', '0.00', '0.00', '0.00', '0.00'],
+            ['2026-03-12', '1', '1', '60.00', '0.00', '0.00', '60.00'],
         ])
 
     def test_odd_date_ranges(self):

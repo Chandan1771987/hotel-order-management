@@ -5,9 +5,10 @@
     <div class="sub header">Counted on the day the order was placed. Cancelled orders are left out.</div>
   </h1>
   {% include 'reports/_date_range.html' %}
-  <div class="ui three column stackable grid">
+  <div class="ui four column stackable grid">
     {% change_label total.sales previous.sales period as sales_note %}
     {% tile 'Sales' total.sales|money sales_note %}
+    {% tile 'Tax' total.tax|money 'Included in sales' %}
     {% tile 'Collected' total.collected|money 'Orders marked paid' %}
     {% tile 'Outstanding' total.outstanding|money 'Orders not marked paid' %}
   </div>
@@ -18,7 +19,7 @@
     <thead>
       <tr>
         <th>Date</th><th class="right aligned">Orders</th><th class="right aligned">Items sold</th>
-        <th class="right aligned">Sales</th><th class="right aligned">Collected</th><th class="right aligned">Outstanding</th>
+        <th class="right aligned">Sales</th><th class="right aligned">Tax</th><th class="right aligned">Collected</th><th class="right aligned">Outstanding</th>
       </tr>
     </thead>
     <tbody>
@@ -28,6 +29,7 @@
           <td class="right aligned">{{ day.orders }}</td>
           <td class="right aligned">{{ day.items }}</td>
           <td class="right aligned">{{ day.sales|money }}</td>
+          <td class="right aligned">{{ day.tax|money }}</td>
           <td class="right aligned">{{ day.collected|money }}</td>
           <td class="right aligned">{{ day.outstanding|money }}</td>
         </tr>

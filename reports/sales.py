@@ -14,14 +14,11 @@ from orders.models import Order, Payment
 class Sale:
     placed_at: datetime
     quantity: int
-    unit_price: Decimal
+    amount: Decimal
+    tax: Decimal
     order_type: str
     category: str
     paid: bool
-
-    @property
-    def amount(self):
-        return self.unit_price * self.quantity
 
 
 @dataclass
@@ -32,6 +29,7 @@ class Summary:
         self.orders = len(self.sales_list)
         self.items = sum(sale.quantity for sale in self.sales_list)
         self.sales = sum((sale.amount for sale in self.sales_list), Decimal(0))
+        self.tax = sum((sale.tax for sale in self.sales_list), Decimal(0))
         self.collected = sum((sale.amount for sale in self.sales_list if sale.paid), Decimal(0))
         self.outstanding = self.sales - self.collected
         self.average_order = self.sales / self.orders if self.orders else Decimal(0)
@@ -80,7 +78,7 @@ class SalesReport:
     def _sales(self):
         paid = Payment.objects.filter(order=OuterRef('pk'), status=Payment.Status.PAID)
         rows = self.orders().order_by().values_list(
-            'created_at', 'quantity', 'unit_price', 'order_type', 'menu_item__category', Exists(paid),
+            'created_at', 'quantity', 'total', 'tax', 'order_type', 'menu_item__category', Exists(paid),
         )
         return [Sale(timezone.localtime(placed_at), *row) for placed_at, *row in rows]
 

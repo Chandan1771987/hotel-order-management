@@ -70,9 +70,9 @@ def earnings_csv(request):
     response['Content-Disposition'] = f'attachment; filename="earnings-{report.start}-to-{report.end}.csv"'
     hotel = Hotel.current()
     writer = csv.writer(response)
-    writer.writerow(['Date', 'Orders', 'Items sold', 'Sales', 'Collected', 'Outstanding'])
+    writer.writerow(['Date', 'Orders', 'Items sold', 'Sales', 'Tax', 'Collected', 'Outstanding'])
     for date, day in report.daily():
-        amounts = [hotel.round(amount) for amount in (day.sales, day.collected, day.outstanding)]
+        amounts = [hotel.round(amount) for amount in (day.sales, day.tax, day.collected, day.outstanding)]
         writer.writerow([date, day.orders, day.items, *amounts])
     return response
 

@@ -1,5 +1,9 @@
+from decimal import Decimal
+
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
+
+from hotels.models import Hotel
 
 MAX_QUANTITY = 100_000
 
@@ -80,6 +84,10 @@ class Order(models.Model):
     customer = models.ForeignKey(Customer, models.PROTECT, related_name='orders')
     quantity = models.IntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(MAX_QUANTITY)])
     unit_price = models.DecimalField(max_digits=12, decimal_places=3, default=0, editable=False)
+    tax_rate = models.DecimalField(max_digits=6, decimal_places=3, default=0, editable=False)
+    prices_include_tax = models.BooleanField(default=True, editable=False)
+    tax = models.DecimalField(max_digits=20, decimal_places=3, default=0, editable=False)
+    total = models.DecimalField(max_digits=20, decimal_places=3, default=0, editable=False)
     order_type = models.CharField(max_length=255, choices=Type.choices, default=Type.IN_PERSON)
     status = models.CharField(
         max_length=255, choices=Status.choices, default=Status.RECEIVED, editable=False, db_index=True,
@@ -99,13 +107,24 @@ class Order(models.Model):
 
     def save(self, *args, **kwargs):
         if self.menu_item_id != self._priced_item_id:
+            hotel = Hotel.current()
             self.unit_price = self.menu_item.price
+            self.tax_rate = hotel.tax_rate
+            self.prices_include_tax = hotel.prices_include_tax
+        self.work_out_total()
         super().save(*args, **kwargs)
         self._priced_item_id = self.menu_item_id
 
+    def work_out_total(self):
+        price = Decimal(self.unit_price) * self.quantity
+        rate = Decimal(self.tax_rate)
+        taxed_at = 100 + rate if self.prices_include_tax else 100
+        self.tax = Hotel.current().round(price * rate / taxed_at)
+        self.total = price if self.prices_include_tax else price + self.tax
+
     @property
-    def total(self):
-        return self.unit_price * self.quantity
+    def subtotal(self):
+        return self.total - self.tax
 
     @property
     def payment(self):

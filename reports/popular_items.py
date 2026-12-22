@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from functools import cached_property
 
-from django.db.models import Count, DecimalField, F, Sum
+from django.db.models import Count, Sum
 from django.utils import timezone
 
 from orders.models import MenuItem
@@ -82,8 +82,7 @@ class PopularItemsReport:
 
     @staticmethod
     def _totals(report):
-        amount = Sum(F('quantity') * F('unit_price'), output_field=DecimalField(max_digits=20, decimal_places=2))
         rows = report.orders().order_by().values_list('menu_item').annotate(
-            order_count=Count('pk'), sold=Sum('quantity'), amount=amount,
+            order_count=Count('pk'), sold=Sum('quantity'), amount=Sum('total'),
         )
         return {item_id: totals for item_id, *totals in rows}

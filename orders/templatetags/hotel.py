@@ -1,5 +1,6 @@
 from decimal import ROUND_HALF_UP, Decimal
 
+from babel.numbers import format_percent
 from django import template
 
 from hotels.models import Hotel
@@ -10,6 +11,11 @@ register = template.Library()
 @register.filter
 def money(amount):
     return Hotel.current().money(amount)
+
+
+@register.filter
+def percent(rate):
+    return format_percent(Decimal(rate) / 100, '#,##0.###%', locale=Hotel.current().locale)
 
 
 @register.filter
