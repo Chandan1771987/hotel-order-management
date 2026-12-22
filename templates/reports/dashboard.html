@@ -1,0 +1,63 @@
+{% extends 'reports/base.html' %}
+{% load hotel %}
+{% block report %}
+  {% if waiting_users %}
+    <div class="ui info message">
+      <a href="{% url 'staff' %}">{{ waiting_users }} new account{{ waiting_users|pluralize }} waiting for approval</a>
+    </div>
+  {% endif %}
+
+  <h1 class="ui header">Today<div class="sub header">{{ date|date:'l, j F Y' }}</div></h1>
+  <div class="ui four column stackable grid">
+    {% change_label today.sales yesterday.sales 'yesterday' as sales_note %}
+    {% change_label today.orders yesterday.orders 'yesterday' as orders_note %}
+    {% with outstanding=today.outstanding|rupees %}
+      {% tile 'Sales' today.sales|rupees sales_note %}
+      {% tile 'Collected' today.collected|rupees outstanding|add:' still to collect' %}
+    {% endwith %}
+    {% tile 'Orders' today.orders orders_note %}
+    {% with items=today.items|stringformat:'d' %}
+      {% tile 'Average order' today.average_order|rupees items|add:' items sold' %}
+    {% endwith %}
+  </div>
+
+  <h2 class="ui header">Open orders</h2>
+  <p>
+    {% for status, label, count in open_counts %}
+      <a class="ui label" href="{% url 'order_list' %}?status={{ status }}">{{ label }}: {{ count }}</a>
+    {% endfor %}
+  </p>
+  {% if open_orders %}
+    <table class="ui celled table">
+      <thead><tr><th>Order</th><th>Placed</th><th>Item</th><th>Quantity</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for order in open_orders %}
+          <tr>
+            <td><a href="{% url 'order_detail' order.pk %}">{{ order.pk }}</a></td>
+            <td>{{ order.created_at|timesince }} ago</td>
+            <td>{{ order.menu_item|default_if_none:'' }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.customer|default_if_none:'' }}</td>
+            <td>{{ order.total|rupees }}</td>
+            <td>{% include 'orders/_status.html' %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No orders are waiting.</p>
+  {% endif %}
+
+  <h2 class="ui header">Manage</h2>
+  <a class="ui button" href="{% url 'order_new' %}">New order</a>
+  <a class="ui button" href="{% url 'order_list' %}">Orders</a>
+  <a class="ui button" href="{% url 'menu_list' %}">Menu</a>
+  <a class="ui button" href="{% url 'customer_list' %}">Customers</a>
+  <a class="ui button" href="{% url 'payment_list' %}">Payments</a>
+  <a class="ui button" href="{% url 'delivery_list' %}">Deliveries</a>
+
+  {% if unavailable_items %}
+    <h2 class="ui header">Off the menu</h2>
+    <p>{% for item in unavailable_items %}<a class="ui label" href="{% url 'menu_edit' item.pk %}">{{ item.name }}</a>{% endfor %}</p>
+  {% endif %}
+{% endblock %}

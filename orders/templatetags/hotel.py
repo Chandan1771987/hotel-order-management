@@ -18,3 +18,28 @@ def humanize_value(value):
 @register.filter
 def page_numbers(paginator, number):
     return paginator.get_elided_page_range(number, on_each_side=2, on_ends=1)
+
+
+def round_half_up(number):
+    return int(Decimal(number).quantize(Decimal(1), ROUND_HALF_UP))
+
+
+def percent_change(current, previous):
+    if not previous:
+        return None
+    return round_half_up(Decimal(current - previous) * 100 / Decimal(previous))
+
+
+@register.simple_tag
+def change_label(current, previous, period):
+    change = percent_change(current, previous)
+    if change is None:
+        return f'Nothing to compare with {period}'
+    if change == 0:
+        return f'Same as {period}'
+    return f'{"▲" if change > 0 else "▼"} {abs(change)}% vs {period}'
+
+
+@register.inclusion_tag('reports/_tile.html')
+def tile(label, value, note):
+    return {'label': label, 'value': value, 'note': note}

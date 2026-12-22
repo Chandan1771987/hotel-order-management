@@ -1,0 +1,40 @@
+{% extends 'reports/base.html' %}
+{% block report %}
+  <h1 class="ui header">Staff
+    <div class="sub header">Admins can see earnings and manage staff. New accounts need approval before they can log in.</div>
+  </h1>
+  <table class="ui celled table">
+    <thead><tr><th>Email</th><th>Role</th><th>Account</th><th>Joined</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for member in page %}
+        <tr>
+          <td>{{ member.email }}</td>
+          <td>{{ member.get_role_display }}</td>
+          <td>{% if not member.is_active %}Deactivated{% elif member.is_approved %}Active{% else %}Waiting for approval{% endif %}</td>
+          <td>{{ member.created_at|date:'j M Y' }}</td>
+          <td>
+            {% if member == user %}
+              This is you
+            {% else %}
+              <form method="post" action="{% url 'staff_update' member.pk %}">
+                {% csrf_token %}
+                {% if not member.is_approved %}<button class="ui mini primary button" name="action" value="approve">Approve</button>{% endif %}
+                {% if member.is_admin %}
+                  <button class="ui mini button" name="action" value="make_staff">Make staff</button>
+                {% else %}
+                  <button class="ui mini button" name="action" value="make_admin">Make admin</button>
+                {% endif %}
+                {% if member.is_active %}
+                  <button class="ui mini button" name="action" value="deactivate">Deactivate</button>
+                {% else %}
+                  <button class="ui mini button" name="action" value="activate">Activate</button>
+                {% endif %}
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% include '_pagination.html' %}
+{% endblock %}

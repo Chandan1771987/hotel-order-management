@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'accounts',
     'orders',
+    'reports',
 ]
 
 MIDDLEWARE = [

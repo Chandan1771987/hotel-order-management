@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="ui container">
+    <div class="ui secondary pointing stackable menu">
+      {% with current=request.resolver_match.url_name %}
+        <a class="item{% if current == 'dashboard' %} active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+        <a class="item{% if current == 'staff' %} active{% endif %}" href="{% url 'staff' %}">Staff</a>
+      {% endwith %}
+    </div>
+    {% block report %}{% endblock %}
+  </div>
+{% endblock %}
