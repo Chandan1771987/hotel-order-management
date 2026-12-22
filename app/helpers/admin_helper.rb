@@ -23,6 +23,14 @@ module AdminHelper
     end
   end
 
+  def item_change_label(row)
+    return 'New sales' if row.previous_quantity.zero? && row.quantity.positive?
+    return '–' if row.change.nil?
+    return 'Same' if row.change.zero?
+
+    "#{row.change.positive? ? '▲' : '▼'} #{row.change.abs}%"
+  end
+
   def hour_label(hour)
     Time.utc(2000, 1, 1, hour).strftime('%-l %p')
   end

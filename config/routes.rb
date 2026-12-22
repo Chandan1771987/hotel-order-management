@@ -16,6 +16,7 @@ Rails.application.routes.draw do
     root to: "dashboard#show"
     resource :earnings, only: :show
     resource :analytics, only: :show
+    resources :popular_items, only: :index
   end
 
   root to: "orders#index"

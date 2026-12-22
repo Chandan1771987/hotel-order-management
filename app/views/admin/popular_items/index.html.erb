@@ -1,0 +1,56 @@
+<h1 class="ui header">
+  Popular items
+  <div class="sub header">Change compares with the <%= pluralize(@report.days, 'day') %> before. Cancelled orders are left out.</div>
+</h1>
+
+<%= render 'admin/date_range' %>
+
+<% sold = @popular.sold %>
+<% if sold.empty? %>
+  <div class="ui message">No orders in these dates.</div>
+<% else %>
+  <% top = sold.first(10) %>
+  <h2 class="ui header">Best sellers by quantity</h2>
+  <%= chart title: 'Best sellers by quantity', type: 'bar', horizontal: true, label: 'Sold', height: 60 + top.size * 36,
+            labels: top.map { |row| row.item.name }, values: top.map(&:quantity) %>
+
+  <h2 class="ui header">What to work on</h2>
+  <div class="ui three column stackable grid">
+    <%= render 'suggestion', title: 'Growing', advice: 'Promote these and try variations.', rows: @popular.growing %>
+    <%= render 'suggestion', title: 'Slipping', advice: 'Check the recipe and price.', rows: @popular.slipping %>
+    <%= render 'suggestion', title: 'Not selling', advice: 'Rework these or take them off the menu.', rows: @popular.not_selling %>
+  </div>
+  <% if @popular.growing_but_unavailable.any? %>
+    <div class="ui warning message">
+      Growing but not available to order: <%= @popular.growing_but_unavailable.map { |row| row.item.name }.to_sentence %>.
+    </div>
+  <% end %>
+
+  <h2 class="ui header">All items sold</h2>
+  <table class="ui celled table">
+    <thead>
+      <tr>
+        <th>Rank</th><th>Item</th><th>Category</th>
+        <th class="right aligned">Sold</th><th class="right aligned">Change</th>
+        <th class="right aligned">Orders</th><th class="right aligned">Sales</th><th class="right aligned">Share of sales</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% total = sold.sum(&:sales) %>
+      <% sold.each.with_index(1) do |row, rank| %>
+        <tr>
+          <td><%= rank %></td>
+          <td><%= link_to row.item.name, menu_item_path(row.item) %></td>
+          <td><%= row.item.category %></td>
+          <td class="right aligned"><%= row.quantity %></td>
+          <td class="right aligned"><%= item_change_label(row) %></td>
+          <td class="right aligned"><%= row.orders %></td>
+          <td class="right aligned"><%= number_to_currency(row.sales) %></td>
+          <td class="right aligned"><%= total.zero? ? '–' : number_to_percentage(row.sales * 100 / total, precision: 0) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= render 'admin/charts_script' %>
+<% end %>
