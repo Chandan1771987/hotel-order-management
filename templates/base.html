@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>{% block title %}Hotel Order Management{% endblock %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css">
+    <style>
+      main { padding: 1em; }
+      form.inline-action { display: inline-block; margin: 0; }
+      button.link, button.item { background: none; border: 0; padding: 0; color: #4183c4; cursor: pointer; font: inherit; }
+      .ui.menu button.item { color: inherit; padding: .92857143em 1.14285714em; }
+    </style>
+  </head>
+  <body>
+    <div class="ui secondary menu">
+      <div class="right menu">
+        {% if user.is_authenticated %}
+          <a class="item" href="{% url 'account' %}">My account</a>
+          <form class="inline-action" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}<button class="item">Log out</button>
+          </form>
+        {% else %}
+          <a class="item" href="{% url 'sign_up' %}">Register</a>
+          <a class="item" href="{% url 'login' %}">Log in</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% block navigation %}{% endblock %}
+
+    <main>
+      {% for message in messages %}
+        <div class="ui {% if message.level_tag == 'error' %}negative{% else %}positive{% endif %} message">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
