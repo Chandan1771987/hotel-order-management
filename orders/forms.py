@@ -7,7 +7,7 @@ from .models import Customer, Delivery, MenuItem, Order, Payment
 class MenuItemForm(forms.ModelForm):
     class Meta:
         model = MenuItem
-        fields = ['name', 'description', 'price', 'category', 'available']
+        fields = ['name', 'description', 'price', 'category', 'available', 'photo']
         widgets = {'category': forms.TextInput(attrs={'list': 'categories'})}
 
 

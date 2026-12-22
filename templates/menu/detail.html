@@ -3,6 +3,7 @@
 {% block content %}
   <div class="ui text container">
     <h1>{{ item.name }}</h1>
+    {% if item.photo %}<img class="ui large image" src="{{ item.photo.url }}" alt="{{ item.name }}">{% endif %}
     <table class="ui definition table">
       <tr><td>Description</td><td>{{ item.description }}</td></tr>
       <tr><td>Price</td><td>{{ item.price|rupees }}</td></tr>

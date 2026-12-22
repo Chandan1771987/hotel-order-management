@@ -12,6 +12,7 @@ class MenuItem(models.Model):
     category = models.CharField(max_length=255, blank=True, default=UNCATEGORISED)
     price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
     available = models.BooleanField(default=True, help_text='Can be ordered')
+    photo = models.ImageField(blank=True, default='', max_length=255, upload_to='menu')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

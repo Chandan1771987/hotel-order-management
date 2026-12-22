@@ -15,7 +15,7 @@
     </div>
   </form>
   <table class="ui celled table">
-    <thead><tr><th>Name</th><th>Category</th><th>Description</th><th>Price</th><th>Available</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>Category</th><th>Description</th><th>Price</th><th>Available</th><th>Photo</th><th></th></tr></thead>
     <tbody>
       {% for item in page %}
         <tr>
@@ -24,10 +24,11 @@
           <td>{{ item.description }}</td>
           <td>{{ item.price|rupees }}</td>
           <td>{{ item.available|yesno:'Yes,No' }}</td>
+          <td>{% if item.photo %}<img class="ui small image" src="{{ item.photo.url }}" alt="{{ item.name }}">{% endif %}</td>
           <td>{% url 'menu_edit' item.pk as edit_url %}{% url 'menu_delete' item.pk as delete_url %}{% include '_actions.html' %}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="6">No menu items match.</td></tr>
+        <tr><td colspan="7">No menu items match.</td></tr>
       {% endfor %}
     </tbody>
   </table>
