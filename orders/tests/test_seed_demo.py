@@ -1,4 +1,6 @@
 import io
+import os
+from unittest import mock
 
 from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
@@ -10,7 +12,10 @@ from orders.models import Order
 class SeedDemoTests(TestCase):
     def seed(self):
         output = io.StringIO()
-        call_command('seed_demo', stdout=output)
+        with mock.patch.dict(os.environ):
+            os.environ.pop('ADMIN_EMAIL', None)
+            os.environ.pop('ADMIN_PASSWORD', None)
+            call_command('seed_demo', stdout=output)
         return output.getvalue()
 
     def test_adds_data_once(self):
