@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     resource :earnings, only: :show
     resource :analytics, only: :show
     resources :popular_items, only: :index
+    resources :users, only: [:index, :update]
   end
 
   root to: "orders#index"

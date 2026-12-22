@@ -10,8 +10,6 @@ class User < ApplicationRecord
 
   validates :role, inclusion: { in: ROLES }
 
-  scope :active_admins, -> { where(role: ADMIN, active: true) }
-
   def admin?
     role == ADMIN
   end
