@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>HotelOrderManagement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -76,15 +77,18 @@
   </div>
 
 
-  <div class="ui celled three item menu">
+  <div class="ui celled <%= current_user&.admin? ? 'four' : 'three' %> item menu">
     <%= link_to 'Orders', orders_path, :class => "item"%>
     <%= link_to 'Menu Items', menu_items_path, :class => "item"%>
     <%= link_to 'Customer Details', customer_infos_path, :class => "item"%>
+    <% if current_user&.admin? %>
+      <%= link_to 'Admin', admin_root_path, :class => "item"%>
+    <% end %>
   </div>
 
     <% if notice.present? %><div class="ui positive message"><%= notice %></div><% end %>
     <% if alert.present? %><div class="ui negative message"><%= alert %></div><% end %>
 
-    <%= yield %>
+    <%= content_for?(:page) ? yield(:page) : yield %>
   </body>
 </html>

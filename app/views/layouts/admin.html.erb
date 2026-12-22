@@ -1,0 +1,9 @@
+<% content_for :page do %>
+  <div class="ui container">
+    <div class="ui secondary pointing menu">
+      <%= admin_nav_link 'Dashboard', admin_root_path %>
+    </div>
+    <%= yield %>
+  </div>
+<% end %>
+<%= render template: 'layouts/application' %>

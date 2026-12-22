@@ -12,6 +12,10 @@ Rails.application.routes.draw do
   resources :menu_items, only: [:index, :create, :show, :update, :destroy, :edit, :new]
 
   resources :customer_infos, only: [:index, :create, :show, :update, :destroy, :edit, :new]
+  namespace :admin do
+    root to: "dashboard#show"
+  end
+
   root to: "orders#index"
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 end
