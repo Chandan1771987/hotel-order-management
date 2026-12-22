@@ -70,11 +70,11 @@ class SalesReport:
         return [(hour, Summary(by_hour.get(hour, []))) for hour in range(24)]
 
     def by_category(self):
-        return self._breakdown(lambda sale: sale.category or 'Removed items')
+        return self._breakdown(lambda sale: sale.category)
 
     def by_order_type(self):
         labels = dict(Order.Type.choices)
-        return self._breakdown(lambda sale: labels.get(sale.order_type, sale.order_type) or 'Not recorded')
+        return self._breakdown(lambda sale: labels[sale.order_type])
 
     @cached_property
     def _sales(self):

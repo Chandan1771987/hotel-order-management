@@ -35,9 +35,9 @@
           <tr>
             <td><a href="{% url 'order_detail' order.pk %}">{{ order.pk }}</a></td>
             <td>{{ order.created_at|timesince }} ago</td>
-            <td>{{ order.menu_item|default_if_none:'' }}</td>
+            <td>{{ order.menu_item }}</td>
             <td>{{ order.quantity }}</td>
-            <td>{{ order.customer|default_if_none:'' }}</td>
+            <td>{{ order.customer }}</td>
             <td>{{ order.total|rupees }}</td>
             <td>{% include 'orders/_status.html' %}</td>
           </tr>

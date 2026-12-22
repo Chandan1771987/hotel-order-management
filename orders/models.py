@@ -17,7 +17,6 @@ class MenuItem(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = 'menu_items'
         ordering = ['category', 'name', 'id']
 
     def __str__(self):
@@ -52,7 +51,6 @@ class Customer(models.Model):
     ]
 
     class Meta:
-        db_table = 'customer_infos'
         ordering = ['id']
 
     def __str__(self):
@@ -78,14 +76,11 @@ class Order(models.Model):
     }
     OPEN_STATUSES = list(NEXT_STATUS)
 
-    # The Rails database has no foreign key constraints and may hold orders whose item is gone.
-    menu_item = models.ForeignKey(MenuItem, models.PROTECT, null=True, related_name='orders', db_constraint=False)
-    customer = models.ForeignKey(Customer, models.PROTECT, null=True, related_name='orders', db_constraint=False)
+    menu_item = models.ForeignKey(MenuItem, models.PROTECT, related_name='orders')
+    customer = models.ForeignKey(Customer, models.PROTECT, related_name='orders')
     quantity = models.IntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(MAX_QUANTITY)])
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, default=0, editable=False)
-    order_type = models.CharField(
-        max_length=255, choices=Type.choices, default=Type.IN_PERSON, db_column='order_placed_type',
-    )
+    order_type = models.CharField(max_length=255, choices=Type.choices, default=Type.IN_PERSON)
     status = models.CharField(
         max_length=255, choices=Status.choices, default=Status.RECEIVED, editable=False, db_index=True,
     )
@@ -93,7 +88,6 @@ class Order(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = 'orders'
         ordering = ['-id']
 
     def __init__(self, *args, **kwargs):
@@ -153,7 +147,7 @@ class Payment(models.Model):
         PAID = 'paid', 'Paid'
         FAILED = 'failed', 'Failed'
 
-    order = models.ForeignKey(Order, models.CASCADE, related_name='payments', db_constraint=False)
+    order = models.ForeignKey(Order, models.CASCADE, related_name='payments')
     status = models.CharField(max_length=255, choices=Status.choices, default=Status.PENDING)
     payment_type = models.CharField(max_length=255, blank=True, default='')
     transaction_id = models.CharField('Transaction ID', max_length=255, blank=True, default='')
@@ -161,7 +155,6 @@ class Payment(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = 'order_payment_infos'
         ordering = ['id']
 
 
@@ -171,11 +164,10 @@ class Delivery(models.Model):
         DELIVERED = 'delivered', 'Delivered'
         FAILED = 'delivery_failed', 'Delivery failed'
 
-    order = models.ForeignKey(Order, models.CASCADE, related_name='deliveries', db_constraint=False)
+    order = models.ForeignKey(Order, models.CASCADE, related_name='deliveries')
     status = models.CharField(max_length=255, choices=Status.choices, default=Status.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = 'order_delivery_infos'
         ordering = ['id']

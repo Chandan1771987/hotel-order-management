@@ -14,10 +14,10 @@ def flag(name):
 
 DEBUG = flag('DJANGO_DEBUG')
 
-SECRET_KEY = os.environ.get('SECRET_KEY_BASE')
+SECRET_KEY = os.environ.get('SECRET_KEY')
 if not SECRET_KEY:
     if not (DEBUG or TESTING):
-        raise ImproperlyConfigured('Set SECRET_KEY_BASE, or DJANGO_DEBUG=1 for local development.')
+        raise ImproperlyConfigured('Set SECRET_KEY, or DJANGO_DEBUG=1 for local development.')
     SECRET_KEY = 'local-development-only'
 
 ALLOWED_HOSTS = [host.strip() for host in os.environ.get('ALLOWED_HOSTS', '').split(',') if host.strip()]
@@ -86,12 +86,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'accounts.User'
 AUTHENTICATION_BACKENDS = ['accounts.backends.ApprovedUserBackend']
-PASSWORD_HASHERS = [
-    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
-    'accounts.hashers.DeviseBCryptHasher',
-]
 if TESTING:
-    PASSWORD_HASHERS.insert(0, 'django.contrib.auth.hashers.MD5PasswordHasher')
+    PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', 'OPTIONS': {'min_length': 6}},
 ]
@@ -104,7 +100,7 @@ TIME_ZONE = os.environ.get('APP_TIME_ZONE', 'Asia/Kolkata')
 USE_TZ = True
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'storage'
+MEDIA_ROOT = BASE_DIR / 'media'
 if os.environ.get('AWS_BUCKET'):
     DEFAULT_STORAGE = {
         'BACKEND': 'storages.backends.s3.S3Storage',

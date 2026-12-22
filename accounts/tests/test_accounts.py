@@ -1,7 +1,6 @@
 import io
 import re
 
-import bcrypt
 from django.core import mail
 from django.core.management import CommandError, call_command
 from django.test import TestCase
@@ -66,20 +65,6 @@ class AccountTests(TestCase):
         self.client.logout()
         self.log_in('staff@example.com', remember_me='on')
         self.assertFalse(self.client.session.get_expire_at_browser_close())
-
-    def test_rails_passwords_work_and_are_upgraded(self):
-        user = make_user()
-        long_password = 'x' * 100
-        for password in (PASSWORD, long_password):
-            hashed = bcrypt.hashpw(password.encode()[:72], bcrypt.gensalt(4, prefix=b'2a')).decode()
-            User.objects.update(password=f'bcrypt${hashed}')
-            self.log_in(user.email, 'wrong')
-            self.assertFalse(self.is_logged_in())
-            self.log_in(user.email, password)
-            self.assertTrue(self.is_logged_in())
-            user.refresh_from_db()
-            self.assertFalse(user.password.startswith('bcrypt$'))
-            self.client.logout()
 
     def test_password_reset(self):
         make_user()

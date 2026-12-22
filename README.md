@@ -50,7 +50,7 @@ Settings come from environment variables. `.env.example` lists them; the app doe
 | Variable | Used for |
 | --- | --- |
 | `DJANGO_DEBUG` | Set to `1` for local development only |
-| `SECRET_KEY_BASE` | Signing sessions. Required in production |
+| `SECRET_KEY` | Signing sessions. Required in production |
 | `ALLOWED_HOSTS` | Domain names the site answers to, separated by commas. Required in production |
 | `BEHIND_HTTPS_PROXY` | Set to `1` when a load balancer handles HTTPS and sets `X-Forwarded-Proto` |
 | `APP_TIME_ZONE` | Where a day starts and ends (default `Asia/Kolkata`) |

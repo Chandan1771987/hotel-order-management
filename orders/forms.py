@@ -24,7 +24,6 @@ class OrderForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['menu_item'].required = True
         self.fields['menu_item'].queryset = MenuItem.objects.filter(
             Q(available=True) | Q(pk=self.instance.menu_item_id)
         )
