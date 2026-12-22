@@ -7,6 +7,7 @@
         <a class="item{% if current == 'earnings' %} active{% endif %}" href="{% url 'earnings' %}">Daily earnings</a>
         <a class="item{% if current == 'analytics' %} active{% endif %}" href="{% url 'analytics' %}">Analytics</a>
         <a class="item{% if current == 'popular_items' %} active{% endif %}" href="{% url 'popular_items' %}">Popular items</a>
+        <a class="item{% if current == 'planner' %} active{% endif %}" href="{% url 'planner' %}">Prep planner</a>
         <a class="item{% if current == 'staff' %} active{% endif %}" href="{% url 'staff' %}">Staff</a>
         <a class="item{% if current == 'hotel_settings' %} active{% endif %}" href="{% url 'hotel_settings' %}">Settings</a>
       {% endwith %}

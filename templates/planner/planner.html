@@ -1,0 +1,88 @@
+{% extends 'reports/base.html' %}
+{% load hotel i18n %}
+{% block report %}
+  <h1 class="ui header">{% translate 'Prep planner' %}
+    <div class="sub header">{% translate 'How much of each dish to prepare, learned from your own sales.' %}</div>
+  </h1>
+  <form class="ui form" method="get">
+    <div class="inline fields">
+      <div class="field">
+        <label for="date">{% translate 'Day' %}</label>
+        <select id="date" name="date">
+          {% for day in dates %}<option value="{{ day|date:'Y-m-d' }}"{% if day == date %} selected{% endif %}>{{ day|date:'l, j F' }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="aim">{% translate 'Aim' %}</label>
+        <select id="aim" name="aim">
+          {% for key, label in aims %}<option value="{{ key }}"{% if key == aim %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="ui button">{% translate 'Show' %}</button>
+    </div>
+  </form>
+
+  {% if holiday %}
+    <div class="ui info message">
+      {% blocktranslate %}Public holiday: {{ holiday }}.{% endblocktranslate %}
+      {% if uplift >= 0.01 %}
+        {% blocktranslate with change=uplift|share %}Your past holidays were busier, so this plan is {{ change }} higher.{% endblocktranslate %}
+      {% elif uplift <= -0.01 %}
+        {% blocktranslate with change=uplift|share %}Your past holidays were quieter, so this plan is {{ change }} lower.{% endblocktranslate %}
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if closed %}<div class="ui warning message">{% translate 'You are usually closed on this day. Use this plan only if you open.' %}</div>{% endif %}
+
+  {% if not rows %}
+    <div class="ui message">
+      {% blocktranslate count days=min_days %}The planner needs {{ days }} day of sales for a dish before it can plan it.{% plural %}The planner needs {{ days }} days of sales for a dish before it can plan it.{% endblocktranslate %}
+    </div>
+  {% else %}
+    <table class="ui celled table">
+      <thead>
+        <tr>
+          <th>{% translate 'Dish' %}</th><th>{% translate 'Category' %}</th><th class="right aligned">{% translate 'Prepare' %}</th>
+          <th class="right aligned">{% translate 'Expected sales' %}</th><th class="right aligned">{% translate 'Likely range' %}</th>
+          <th class="right aligned">{% translate 'Usually off by' %}</th><th>{% translate 'Best method for this dish' %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item, plan in rows %}
+          <tr>
+            <td><a href="{% url 'menu_detail' item.pk %}">{{ item.name }}</a></td>
+            <td>{{ item.category }}</td>
+            <td class="right aligned"><strong>{{ plan.prepare }}</strong></td>
+            <td class="right aligned">{{ plan.expected|floatformat:1 }}</td>
+            <td class="right aligned"><bdi dir="ltr">{{ plan.low }}–{{ plan.high }}</bdi></td>
+            <td class="right aligned">{{ plan.usual_miss|floatformat:1 }}</td>
+            <td>{{ plan.method }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><a class="ui button" href="{% url 'planner_csv' %}?date={{ date|date:'Y-m-d' }}&amp;aim={{ aim }}">{% translate 'Download CSV' %}</a></p>
+    {% if too_new %}
+      <p>{% translate 'Too new to plan:' %} {% for item in too_new %}{{ item.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    {% endif %}
+
+    {% if review.days %}
+      <h2 class="ui header">{% translate 'How well this would have worked' %}
+        <div class="sub header">{% blocktranslate count days=review.days %}Tested on the last {{ days }} open day, predicting each day before looking at its sales.{% plural %}Tested on the last {{ days }} open days, predicting each day before looking at its sales.{% endblocktranslate %}</div>
+      </h2>
+      <div class="ui four column stackable grid">
+        {% translate 'Difference from what each dish sold' as plan_note %}
+        {% translate 'Making the same as that weekday last week' as copy_note %}
+        {% translate 'Share of times a dish sold more than prepared' as out_note %}
+        {% translate 'Portions left over per day, all dishes' as left_note %}
+        {% translate 'Plan was off by' as plan_label %}{% tile plan_label review.off_by|share plan_note %}
+        {% translate 'Copying last week was off by' as copy_label %}{% tile copy_label copy_off_by|share copy_note %}
+        {% translate 'Would have run out' as out_label %}{% tile out_label review.ran_out|share out_note %}
+        {% translate 'Left over' as left_label %}{% with left=review.left_over|floatformat:1 %}{% tile left_label left left_note %}{% endwith %}
+      </div>
+      <h3 class="ui header">{{ chart.title }}</h3>
+      {% include 'reports/_chart.html' %}
+    {% endif %}
+  {% endif %}
+{% endblock %}
+{% block scripts %}{% if chart %}{% include 'reports/_charts_script.html' %}{% endif %}{% endblock %}

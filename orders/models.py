@@ -107,13 +107,16 @@ class Order(models.Model):
 
     def save(self, *args, **kwargs):
         if self.menu_item_id != self._priced_item_id:
-            hotel = Hotel.current()
-            self.unit_price = self.menu_item.price
-            self.tax_rate = hotel.tax_rate
-            self.prices_include_tax = hotel.prices_include_tax
+            self.take_price()
         self.work_out_total()
         super().save(*args, **kwargs)
         self._priced_item_id = self.menu_item_id
+
+    def take_price(self):
+        hotel = Hotel.current()
+        self.unit_price = self.menu_item.price
+        self.tax_rate = hotel.tax_rate
+        self.prices_include_tax = hotel.prices_include_tax
 
     def work_out_total(self):
         price = Decimal(self.unit_price) * self.quantity

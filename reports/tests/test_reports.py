@@ -53,7 +53,7 @@ class ReportPageTests(TestCase):
         make_order(quantity=2, created_at=local(2026, 3, 10, 13))
         response = self.client.get('/admin/analytics?from=2026-03-09&to=2026-03-10')
         spec = json.loads(response.context['day_chart']['spec'])
-        self.assertEqual((spec['labels'], spec['values']), (['9 Mar', '10 Mar'], [0, 120]))
+        self.assertEqual((spec['labels'], spec['series'][0]['values']), (['9 Mar', '10 Mar'], [0, 120]))
         self.assertEqual(response.context['busiest_hour'][0], '1:00\u202fPM')
         self.assertContains(response, 'data-chart=', count=3)
 

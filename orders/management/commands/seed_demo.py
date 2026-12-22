@@ -6,11 +6,13 @@ from datetime import datetime, time, timedelta
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import Max
 from django.utils import timezone
 
 from accounts.models import User
 from hotels.models import Hotel
 from orders.models import Customer, Delivery, MenuItem, Order, Payment
+from planner.history import public_holidays
 
 MENU = [
     ('Masala Dosa', 70, 'Breakfast', 9), ('Idli Sambar', 40, 'Breakfast', 7), ('Poori Bhaji', 60, 'Breakfast', 3),
@@ -20,18 +22,20 @@ MENU = [
 ]
 HOURS = {'Breakfast': (7, 11), 'Lunch': (12, 15), 'Dinner': (19, 22), 'Drinks': (8, 21)}
 NAMES = ['Asha', 'Ravi', 'Meena', 'Kiran', 'Divya', 'Arjun']
-DAYS = 60
+DAYS = 120
+BUSY = [0.7, 0.8, 0.9, 1.0, 1.2, 1.5, 1.4]
+HOLIDAY_BUSY = 1.4
 
 
 class Command(BaseCommand):
-    help = 'Add a demo admin, menu and 60 days of orders (development only)'
+    help = 'Add a demo admin, menu and four months of orders (development only)'
 
     @transaction.atomic
     def handle(self, *args, **options):
         if not (settings.DEBUG or settings.TESTING):
             raise CommandError('Demo data is only for development. Set DJANGO_DEBUG=1.')
         self.add_admin()
-        with timezone.override(self.add_hotel().zone):
+        with self.add_hotel().in_use():
             self.add_sales()
 
     def add_sales(self):
@@ -60,31 +64,51 @@ class Command(BaseCommand):
 
     def add_orders(self, rng):
         now = timezone.now()
+        today = timezone.localdate()
+        holidays = public_holidays(Hotel.current().country, (today.year - 1, today.year))
         menu = [(MenuItem.objects.create(name=name, price=price, category=category), weight) for name, price, category, weight in MENU]
-        MenuItem.objects.update(created_at=now - timedelta(days=90))
+        MenuItem.objects.update(created_at=now - timedelta(days=DAYS + 30))
+
+        placed = []
         for days_ago in reversed(range(DAYS)):
-            date = timezone.localdate() - timedelta(days=days_ago)
+            date = today - timedelta(days=days_ago)
+            chance = 0.17 * BUSY[date.weekday()] * (HOLIDAY_BUSY if date in holidays else 1)
             for item, weight in menu:
-                if days_ago < DAYS // 2:
-                    weight = {'Chicken Biryani': weight * 2, 'Poori Bhaji': weight // 3}.get(item.name, weight)
-                for _ in range((rng.randint(0, weight) + 1) // 2):
+                if days_ago < 30:
+                    weight = {'Chicken Biryani': weight * 2, 'Poori Bhaji': 1}.get(item.name, weight)
+                for _ in range(sum(rng.random() < chance for _ in range(weight * 2))):
                     placed_at = timezone.make_aware(
                         datetime.combine(date, time(rng.randint(*HOURS[item.category]), rng.randrange(60)))
                     )
                     if placed_at <= now:
-                        self.add_order(rng, item, placed_at, now)
+                        placed.append((placed_at, item))
+        self.save_orders(rng, sorted(placed, key=lambda row: row[0]), now)
 
-    def add_order(self, rng, item, placed_at, now):
-        order = Order.place(
-            Order(menu_item=item, quantity=rng.randint(1, 3), order_type=rng.choice(Order.Type.values)),
-            Customer(name=rng.choice(NAMES)),
-        )
-        if now - placed_at < timedelta(hours=2):
-            status = rng.choice(Order.OPEN_STATUSES)
-        else:
-            status = Order.Status.CANCELLED if rng.random() < 0.04 else Order.Status.COMPLETED
-        Order.objects.filter(pk=order.pk).update(created_at=placed_at, status=status)
-        if status == Order.Status.COMPLETED:
-            order.deliveries.update(status=Delivery.Status.DELIVERED)
-            if rng.random() < 0.93:
-                order.payments.update(status=Payment.Status.PAID)
+    def save_orders(self, rng, placed, now):
+        first_customer = (Customer.objects.aggregate(last=Max('pk'))['last'] or 0) + 1
+        customers, orders, payments, deliveries = [], [], [], []
+        for number, (placed_at, item) in enumerate(placed):
+            customers.append(Customer(pk=first_customer + number, name=rng.choice(NAMES)))
+            order = Order(
+                pk=number + 1, menu_item=item, customer=customers[-1], quantity=rng.randint(1, 3),
+                order_type=rng.choice(Order.Type.values),
+            )
+            order.take_price()
+            order.work_out_total()
+            if now - placed_at < timedelta(hours=2):
+                order.status = rng.choice(Order.OPEN_STATUSES)
+            else:
+                order.status = Order.Status.CANCELLED if rng.random() < 0.04 else Order.Status.COMPLETED
+            done = order.status == Order.Status.COMPLETED
+            paid = done and rng.random() < 0.93
+            orders.append(order)
+            payments.append(Payment(
+                order=order, payment_type=order.order_type, status=Payment.Status.PAID if paid else Payment.Status.PENDING,
+            ))
+            deliveries.append(Delivery(order=order, status=Delivery.Status.DELIVERED if done else Delivery.Status.PENDING))
+
+        for records in (customers, orders, payments, deliveries):
+            type(records[0]).objects.bulk_create(records, batch_size=500)
+        for order, (placed_at, _item) in zip(orders, placed, strict=True):
+            order.created_at = placed_at
+        Order.objects.bulk_update(orders, ['created_at'], batch_size=300)

@@ -1,7 +1,7 @@
 from django.conf import settings
-from django.utils import timezone, translation
+from django.utils import translation
 
-from .models import Hotel, active_hotel
+from .models import Hotel
 
 
 def language_for(request, hotel):
@@ -19,14 +19,10 @@ class HotelMiddleware:
 
     def __call__(self, request):
         request.hotel = Hotel.load()
-        token = active_hotel.set(request.hotel)
-        try:
-            with timezone.override(request.hotel.zone), translation.override(language_for(request, request.hotel)):
-                response = self.get_response(request)
-                response.headers.setdefault('Content-Language', translation.get_language())
-                return response
-        finally:
-            active_hotel.reset(token)
+        with request.hotel.in_use(), translation.override(language_for(request, request.hotel)):
+            response = self.get_response(request)
+            response.headers.setdefault('Content-Language', translation.get_language())
+            return response
 
 
 def hotel(request):

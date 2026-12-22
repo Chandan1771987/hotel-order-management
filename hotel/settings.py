@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'hotels',
     'orders',
     'reports',
+    'planner',
 ]
 
 MIDDLEWARE = [

@@ -19,6 +19,12 @@ def percent(rate):
 
 
 @register.filter
+def share(fraction):
+    """The size of a fraction as a whole percentage, without its sign."""
+    return '–' if fraction is None else format_percent(abs(fraction), '#,##0%', locale=Hotel.current().locale)
+
+
+@register.filter
 def humanize_value(value):
     return str(value or '').replace('_', ' ').capitalize()
 

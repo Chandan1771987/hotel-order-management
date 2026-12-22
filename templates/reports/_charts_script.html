@@ -5,6 +5,8 @@
     var spec = JSON.parse(canvas.dataset.chart);
     var line = spec.type === 'line';
     var horizontal = !!spec.horizontal;
+    var single = spec.series.length === 1;
+    var colors = ['#257de0', '#f47230'];
     var options = { numberingSystem: 'latn' };
     if (spec.currency) Object.assign(options, { style: 'currency', currency: spec.currency, minimumFractionDigits: 0 });
     var number = new Intl.NumberFormat(spec.locale, options);
@@ -21,26 +23,29 @@
       type: spec.type,
       data: {
         labels: spec.labels,
-        datasets: [{
-          label: spec.label,
-          data: spec.values,
-          borderColor: '#257de0',
-          backgroundColor: line ? 'rgba(37, 125, 224, 0.1)' : '#257de0',
-          borderWidth: line ? 2 : 0,
-          borderRadius: 4,
-          maxBarThickness: 24,
-          fill: line,
-          pointRadius: spec.values.length > 1 ? 0 : 4,
-          pointHoverRadius: 5
-        }]
+        datasets: spec.series.map(function (series, index) {
+          return {
+            label: series.label,
+            data: series.values,
+            borderColor: colors[index],
+            backgroundColor: line && single ? 'rgba(37, 125, 224, 0.1)' : colors[index],
+            borderWidth: line ? 2 : 0,
+            borderDash: index ? [6, 4] : [],
+            borderRadius: 4,
+            maxBarThickness: 24,
+            fill: line && single,
+            pointRadius: series.values.length > 1 ? 0 : 4,
+            pointHoverRadius: 5
+          };
+        })
       },
       options: {
         indexAxis: horizontal ? 'y' : 'x',
         maintainAspectRatio: false,
         interaction: { mode: 'index', axis: horizontal ? 'y' : 'x', intersect: false },
         plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: function (item) { return spec.label + ': ' + format(item.raw); } } }
+          legend: { display: !single, align: 'start', labels: { usePointStyle: true, pointStyle: 'line', color: '#666666' } },
+          tooltip: { callbacks: { label: function (item) { return item.dataset.label + ': ' + format(item.raw); } } }
         },
         scales: horizontal ? { x: valueAxis, y: labelAxis } : { x: labelAxis, y: valueAxis }
       }

@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from contextvars import ContextVar
 from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
@@ -5,6 +6,7 @@ from zoneinfo import ZoneInfo
 from babel.numbers import format_currency, get_currency_precision
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
@@ -46,6 +48,16 @@ class Hotel(models.Model):
     @classmethod
     def current(cls):
         return active_hotel.get() or cls.load()
+
+    @contextmanager
+    def in_use(self):
+        """Runs a block of code with this hotel's currency and time zone."""
+        token = active_hotel.set(self)
+        try:
+            with timezone.override(self.zone):
+                yield self
+        finally:
+            active_hotel.reset(token)
 
     @property
     def zone(self):

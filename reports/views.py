@@ -47,12 +47,13 @@ def render_report(request, template, report, **context):
     })
 
 
-def chart(title, labels, values, kind='bar', label='Sales', currency=False, horizontal=False):
+def chart(title, labels, values=(), kind='bar', label='Sales', currency=False, horizontal=False, series=None):
     hotel = Hotel.current()
+    series = series or [(label, [float(value) for value in values])]
     spec = {
-        'type': kind, 'label': label, 'horizontal': horizontal,
+        'type': kind, 'horizontal': horizontal,
         'locale': str(hotel.locale).replace('_', '-'), 'currency': hotel.currency if currency else None,
-        'labels': labels, 'values': [float(value) for value in values],
+        'labels': labels, 'series': [{'label': name, 'values': data} for name, data in series],
     }
     return {'title': title, 'height': 60 + len(labels) * 36 if horizontal else 260, 'spec': json.dumps(spec)}
 
