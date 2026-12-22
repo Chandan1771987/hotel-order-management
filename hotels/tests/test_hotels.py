@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime, timezone as zones
 from decimal import Decimal
 from importlib import import_module
 from unittest import mock
@@ -114,8 +114,8 @@ class SettingsTests(TestCase):
         self.assertContains(self.client.get(f'/menu_items/{item.pk}/edit'), 'value="900"')
 
     def test_today_follows_the_hotel_time_zone(self):
-        make_order(make_item(), created_at=datetime(2026, 3, 10, 20, tzinfo=UTC))
-        now = datetime(2026, 3, 10, 21, tzinfo=UTC)
+        make_order(make_item(), created_at=datetime(2026, 3, 10, 20, tzinfo=zones.utc))
+        now = datetime(2026, 3, 10, 21, tzinfo=zones.utc)
         for zone, orders in (('UTC', 1), ('Asia/Tokyo', 1), ('Pacific/Kiritimati', 1), ('America/New_York', 1)):
             make_hotel(time_zone=zone)
             with mock.patch('django.utils.timezone.now', return_value=now):
