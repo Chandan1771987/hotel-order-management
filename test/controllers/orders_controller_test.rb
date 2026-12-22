@@ -26,4 +26,22 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     end
     assert_select '.negative.message', /Menu item must exist/
   end
+
+  test 'changes the status and filters by it' do
+    order = create_order
+    patch status_order_path(order), params: { status: Order::PREPARING }
+    assert_equal Order::PREPARING, order.reload.status
+    get orders_path(status: Order::PREPARING)
+    assert_select 'tr td:first-child', order.id.to_s
+    get orders_path(status: Order::READY)
+    assert_select 'tr td:first-child', 0
+  end
+
+  test 'refuses to skip a status' do
+    order = create_order
+    patch status_order_path(order), params: { status: Order::COMPLETED }
+    assert_equal Order::RECEIVED, order.reload.status
+    follow_redirect!
+    assert_select '.negative.message'
+  end
 end

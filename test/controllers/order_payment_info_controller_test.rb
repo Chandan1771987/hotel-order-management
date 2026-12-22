@@ -18,4 +18,11 @@ class OrderPaymentInfoControllerTest < ActionDispatch::IntegrationTest
     get orders_path
     assert_response :success
   end
+
+  test 'an order cannot have two payment records' do
+    assert_no_difference 'OrderPaymentInfo.count' do
+      post order_payment_info_index_path, params: { order_payment_info: { order_id: @payment.order_id, status: 'paid' } }
+    end
+    assert_select '.negative.message', /Order has already been taken/
+  end
 end

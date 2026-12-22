@@ -5,7 +5,9 @@ Rails.application.routes.draw do
 
   resources :order_payment_info, only: [:index, :create, :show, :update, :edit, :new, :destroy]
 
-  resources :orders, only: [:index, :create, :show, :update, :destroy, :edit, :new]
+  resources :orders, only: [:index, :create, :show, :update, :destroy, :edit, :new] do
+    patch :status, on: :member
+  end
 
   resources :menu_items, only: [:index, :create, :show, :update, :destroy, :edit, :new]
 

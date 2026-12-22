@@ -13,6 +13,19 @@ class Order < ApplicationRecord
   ONLINE = 'online'
   PLACED_TYPES = [IN_PERSON, ONLINE].freeze
 
+  RECEIVED = 'received'
+  PREPARING = 'preparing'
+  READY = 'ready'
+  COMPLETED = 'completed'
+  CANCELLED = 'cancelled'
+  NEXT_STATUS = { RECEIVED => PREPARING, PREPARING => READY, READY => COMPLETED }.freeze
+  OPEN_STATUSES = NEXT_STATUS.keys.freeze
+  STATUSES = [*OPEN_STATUSES, COMPLETED, CANCELLED].freeze
+
+  scope :open, -> { where(status: OPEN_STATUSES) }
+  scope :not_cancelled, -> { where.not(status: CANCELLED) }
+
+  validates :status, inclusion: { in: STATUSES }
   validates :quantity, numericality: { only_integer: true, greater_than: 0 }
   validates :order_placed_type, inclusion: { in: PLACED_TYPES }, if: :order_placed_type_changed?
 
@@ -22,6 +35,20 @@ class Order < ApplicationRecord
 
   def price
     unit_price * quantity.to_i
+  end
+
+  def open?
+    OPEN_STATUSES.include?(status)
+  end
+
+  def available_statuses
+    open? ? [NEXT_STATUS[status], CANCELLED] : []
+  end
+
+  def move_to(new_status)
+    with_lock do
+      available_statuses.include?(new_status) && update_columns(status: new_status, updated_at: Time.current)
+    end
   end
 
   def self.create_order(params: )
@@ -40,11 +67,11 @@ class Order < ApplicationRecord
   end
 
   def payment_info
-    @payment_info ||= OrderPaymentInfo.find_by_order_id self.id
+    order_payment_info
   end
 
   def delivery_info
-    @delivery_info ||= OrderDeliveryInfo.find_by_order_id self.id
+    order_delivery_info
   end
 
   private

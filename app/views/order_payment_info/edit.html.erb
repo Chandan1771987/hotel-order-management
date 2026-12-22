@@ -1,5 +1,7 @@
 <h1>Edit Payment Info</h1>
 
+<%= render 'shared/errors', record: @item %>
+
 <%= form_with(model: @item, class: "ui form page center grid", local: true) do |form| %>
 
 
@@ -10,7 +12,7 @@
 
   <p>
     <%= form.label :status %><br>
-    <%= form.text_field :status %>
+    <%= form.select :status, OrderPaymentInfo::STATUSES.map { |status| [status.humanize, status] } %>
   </p>
 
   <p>

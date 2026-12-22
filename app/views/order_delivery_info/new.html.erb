@@ -1,6 +1,8 @@
 <h1>New Order Delivery Info</h1>
 
-<%= form_with scope: :order_delivery_info, class: "ui form", url: order_delivery_info_index_path, local: true do |form| %>
+<%= render 'shared/errors', record: @item %>
+
+<%= form_with model: @item, class: "ui form", url: order_delivery_info_index_path, local: true do |form| %>
   <p>
     <%= form.label :order_id %><br>
     <%= form.text_field :order_id %>
@@ -8,7 +10,7 @@
 
   <p>
     <%= form.label :status %><br>
-    <%= form.text_field :status %>
+    <%= form.select :status, OrderDeliveryInfo::STATUSES.map { |status| [status.humanize, status] } %>
   </p>
 
   <p>

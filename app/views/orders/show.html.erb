@@ -8,6 +8,11 @@
   </tr>
 
   <tr>
+    <td>Status</td>
+    <td><%= render 'orders/status', order: @order %></td>
+  </tr>
+
+  <tr>
     <td>Name</td>
     <td><%= @order.menu_item&.name %></td>
   </tr>

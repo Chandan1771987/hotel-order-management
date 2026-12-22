@@ -6,6 +6,11 @@ class OrderPaymentInfo < ApplicationRecord
   PAID = 'paid'
   FAILED = 'failed'
 
+  STATUSES = [PENDING, PAID, FAILED].freeze
+
+  validates :status, inclusion: { in: STATUSES }, allow_blank: true, if: :status_changed?
+  validates :order_id, uniqueness: true, on: :create
+
   def set_status
     self.status = PENDING if self.status.blank?
   end

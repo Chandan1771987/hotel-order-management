@@ -2,6 +2,13 @@
 
 <%= link_to 'New Order', new_order_path %>
 
+<div class="ui secondary menu">
+  <%= link_to 'All', orders_path, class: "item #{'active' if params[:status].blank?}" %>
+  <% Order::STATUSES.each do |status| %>
+    <%= link_to status.humanize, orders_path(status: status), class: "item #{'active' if params[:status] == status}" %>
+  <% end %>
+</div>
+
 <table class="ui celled aligned table">
   <tr>
     <th>ID</th>
@@ -12,6 +19,7 @@
     <th>Customer ID</th>
     <th></th>
     <th>Date</th>
+    <th>Status</th>
     <th>Payment</th>
     <th>Delivery</th>
   </tr>
@@ -33,8 +41,9 @@
                         data: { confirm: 'Are you sure?' } %>
       </div></td>
       <td><%= order.created_at.strftime('%d-%m-%Y') %></td>
-      <td><%= link_to 'Payment', order_payment_info_path(order.payment_info) if order.payment_info %></td>
-      <td><%= link_to 'Delivery', order_delivery_info_path(order.delivery_info) if order.delivery_info %></td>
+      <td><%= render 'orders/status', order: order %></td>
+      <td><%= link_to order.payment_info.status.humanize, order_payment_info_path(order.payment_info) if order.payment_info %></td>
+      <td><%= link_to order.delivery_info.status.humanize, order_delivery_info_path(order.delivery_info) if order.delivery_info %></td>
     </tr>
   <% end %>
 </table>

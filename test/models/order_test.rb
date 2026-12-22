@@ -29,4 +29,12 @@ class OrderTest < ActiveSupport::TestCase
     assert order.reload.update(quantity: 5)
     assert_not Order.new(menu_item: order.menu_item, quantity: 1).valid?
   end
+
+  test 'moves through each status in order' do
+    order = create_order
+    assert_not order.move_to(Order::COMPLETED)
+    [Order::PREPARING, Order::READY, Order::COMPLETED].each { |status| assert order.move_to(status) }
+    assert_not order.move_to(Order::CANCELLED)
+    assert_equal Order::COMPLETED, order.reload.status
+  end
 end

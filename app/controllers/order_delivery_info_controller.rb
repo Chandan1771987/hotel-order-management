@@ -12,8 +12,12 @@ class OrderDeliveryInfoController < ApplicationController
   end
 
   def create
-    @item = OrderDeliveryInfo.create!(order_delivery_info_params)
-    redirect_to @item
+    @item = OrderDeliveryInfo.new(order_delivery_info_params)
+    if @item.save
+      redirect_to @item
+    else
+      render 'new'
+    end
   end
 
   def destroy
@@ -36,6 +40,7 @@ class OrderDeliveryInfoController < ApplicationController
   end
 
   def new
+    @item = OrderDeliveryInfo.new
   end
 
   private

@@ -1,0 +1,4 @@
+<%= order.status.humanize %>
+<% order.available_statuses.each do |status| %>
+  <%= button_to status == Order::CANCELLED ? 'Cancel' : "Mark #{status}", status_order_path(order), method: :patch, params: { status: status }, class: 'ui mini button' %>
+<% end %>

@@ -12,8 +12,12 @@ class OrderPaymentInfoController < ApplicationController
   end
 
   def create
-    @item = OrderPaymentInfo.create!(order_payment_info_params)
-    redirect_to @item
+    @item = OrderPaymentInfo.new(order_payment_info_params)
+    if @item.save
+      redirect_to @item
+    else
+      render 'new'
+    end
   end
 
   def destroy
@@ -36,6 +40,7 @@ class OrderPaymentInfoController < ApplicationController
   end
 
   def new
+    @item = OrderPaymentInfo.new
   end
 
   private

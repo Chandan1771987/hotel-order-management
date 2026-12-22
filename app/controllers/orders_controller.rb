@@ -4,7 +4,9 @@ class OrdersController < ApplicationController
     page = 1 if page <= 0
     per_page = params[:per_page].to_i
     per_page = 10 if per_page <= 0
-    @orders = Order.includes(:menu_item).order(id: :desc).paginate(page: page, per_page: per_page)
+    @orders = Order.includes(:menu_item, :order_payment_info, :order_delivery_info).order(id: :desc)
+    @orders = @orders.where(status: params[:status]) if params[:status].present?
+    @orders = @orders.paginate(page: page, per_page: per_page)
   end
 
   def show
@@ -42,6 +44,16 @@ class OrdersController < ApplicationController
   def new
     @order = Order.new(order_placed_type: Order::IN_PERSON)
   end
+
+  def status
+    @order = Order.find(params[:id])
+    if @order.move_to(params[:status])
+      redirect_back fallback_location: orders_path, notice: "Order #{@order.id} is now #{@order.status}."
+    else
+      redirect_back fallback_location: orders_path, alert: "Order #{@order.id} is #{@order.status} and can't be changed to that status."
+    end
+  end
+
   private
 
   def order_params
