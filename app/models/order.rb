@@ -16,8 +16,9 @@ class Order < ApplicationRecord
   validates :quantity, numericality: { only_integer: true, greater_than: 0 }
   validates :order_placed_type, inclusion: { in: PLACED_TYPES }, if: :order_placed_type_changed?
 
-  before_validation :set_unit_price, if: :menu_item_id_changed?
+  validate :menu_item_is_available, if: :menu_item_id_changed?
 
+  before_validation :set_unit_price, if: :menu_item_id_changed?
 
   def price
     unit_price * quantity.to_i
@@ -47,6 +48,10 @@ class Order < ApplicationRecord
   end
 
   private
+
+  def menu_item_is_available
+    errors.add(:menu_item, 'is not available') if menu_item && !menu_item.available?
+  end
 
   def set_unit_price
     self.unit_price = menu_item.price if menu_item

@@ -22,4 +22,11 @@ class OrderTest < ActiveSupport::TestCase
       assert order.errors.key?(:menu_item)
     end
   end
+
+  test 'only available items can be ordered, but existing orders stay editable' do
+    order = create_order
+    order.menu_item.update!(available: false)
+    assert order.reload.update(quantity: 5)
+    assert_not Order.new(menu_item: order.menu_item, quantity: 1).valid?
+  end
 end

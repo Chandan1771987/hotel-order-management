@@ -20,6 +20,21 @@
   </p>
 
   <p>
+    <%= form.label :category %><br>
+    <%= form.text_field :category, list: 'categories' %>
+    <datalist id="categories">
+      <% MenuItem.categories.each do |category| %>
+        <option value="<%= category %>"></option>
+      <% end %>
+    </datalist>
+  </p>
+
+  <p>
+    <%= form.check_box :available %>
+    <%= form.label :available, 'Available to order' %>
+  </p>
+
+  <p>
     <%= form.label :image %><br>
     <%= form.file_field :avatar %>
   </p>

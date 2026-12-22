@@ -23,4 +23,18 @@ class MenuItemsControllerTest < ActionDispatch::IntegrationTest
     get menu_items_path(format: :json, name: 'idl')
     assert_equal ['Idli'], JSON.parse(response.body)['items'].map { |item| item['text'] }
   end
+
+  test 'filters by category' do
+    create_menu_item(name: 'Idli', category: 'Breakfast')
+    create_menu_item(name: 'Thali', category: 'Lunch')
+    get menu_items_path(category: 'Lunch')
+    assert_select 'td', 'Thali'
+    assert_select 'td', { text: 'Idli', count: 0 }
+  end
+
+  test 'order search leaves out unavailable items' do
+    create_menu_item(name: 'Idli', available: false)
+    get menu_items_path(format: :json)
+    assert_empty JSON.parse(response.body)['items']
+  end
 end

@@ -2,11 +2,21 @@
 
 <%= link_to 'New Menu Item', new_menu_item_path %>
 
+<%= form_with url: menu_items_path, method: :get, local: true, class: 'ui form' do %>
+  <div class="inline fields">
+    <div class="field"><%= text_field_tag :name, params[:name], placeholder: 'Search by name', 'aria-label': 'Search by name' %></div>
+    <div class="field"><%= select_tag :category, options_for_select(MenuItem.categories, params[:category]), include_blank: 'All categories', 'aria-label': 'Category' %></div>
+    <%= submit_tag 'Filter', name: nil, class: 'ui button' %>
+  </div>
+<% end %>
+
 <table class="ui celled aligned table">
   <tr>
     <th>Name</th>
+    <th>Category</th>
     <th>Description</th>
     <th>Price</th>
+    <th>Available</th>
     <th>Image</th>
     <th></th>
     <th></th>
@@ -16,8 +26,10 @@
   <% @items.each do |item| %>
     <tr>
       <td><%= item.name %></td>
+      <td><%= item.category %></td>
       <td><%= item.description %></td>
       <td><%= number_to_currency(item.price) %></td>
+      <td><%= item.available? ? 'Yes' : 'No' %></td>
       <td>
         <% if item.avatar.attached? %>
           <img class="ui centered small image" src="<%=(url_for(item.avatar)) %>">

@@ -6,7 +6,9 @@ class MenuItemsController < ApplicationController
     per_page = 10 if per_page <= 0
     @items = MenuItem
     @items = @items.where("name like ?", "%#{params[:name]}%") if params[:name].present?
-    @items = @items.paginate(page: page, per_page: per_page)
+    @items = @items.where(category: params[:category]) if params[:category].present?
+    @items = @items.available if request.format.json?
+    @items = @items.order(:category, :name).paginate(page: page, per_page: per_page)
     count = @items.size
     more = page * per_page < count
     respond_to do |format|
@@ -54,6 +56,6 @@ class MenuItemsController < ApplicationController
   private
 
   def menu_item_params
-    params.require(:menu_item).permit(:name, :description, :price, :avatar)
+    params.require(:menu_item).permit(:name, :description, :price, :avatar, :category, :available)
   end
 end
