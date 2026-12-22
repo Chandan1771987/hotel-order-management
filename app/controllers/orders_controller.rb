@@ -4,7 +4,7 @@ class OrdersController < ApplicationController
     page = 1 if page <= 0
     per_page = params[:per_page].to_i
     per_page = 10 if per_page <= 0
-    @orders = Order.includes(:order_delivery_info, :order_payment_info).paginate(page: page, per_page: per_page)
+    @orders = Order.includes(:menu_item).order(id: :desc).paginate(page: page, per_page: per_page)
   end
 
   def show
@@ -13,7 +13,11 @@ class OrdersController < ApplicationController
 
   def create
     @order = Order.create_order(params: {menu_item_id: params[:menu_item_id]}.merge(order_params).with_indifferent_access)
-    redirect_to @order
+    if @order.persisted?
+      redirect_to @order
+    else
+      render 'new'
+    end
   end
 
   def destroy
@@ -36,6 +40,7 @@ class OrdersController < ApplicationController
   end
 
   def new
+    @order = Order.new(order_placed_type: Order::IN_PERSON)
   end
   private
 

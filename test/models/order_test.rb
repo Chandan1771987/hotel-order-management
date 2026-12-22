@@ -1,0 +1,25 @@
+require 'test_helper'
+
+class OrderTest < ActiveSupport::TestCase
+  test 'keeps the price it was sold at when the menu price changes' do
+    item = create_menu_item(price: '60.50')
+    order = create_order(menu_item: item, quantity: 2)
+    item.update!(price: 80)
+    order.update!(quantity: 3)
+    assert_equal BigDecimal('181.5'), Order.find(order.id).price
+  end
+
+  test 'takes the new price when the item is swapped' do
+    order = create_order
+    order.update!(menu_item: create_menu_item(name: 'Thali', price: 150))
+    assert_equal 150, order.reload.price
+  end
+
+  test 'an invalid order leaves no customer behind' do
+    assert_no_difference ['Order.count', 'CustomerInfo.count'] do
+      order = Order.create_order(params: { quantity: 0, name: 'Asha' }.with_indifferent_access)
+      assert order.errors.key?(:quantity)
+      assert order.errors.key?(:menu_item)
+    end
+  end
+end

@@ -19,4 +19,11 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
       delete order_path(order)
     end
   end
+
+  test 'shows errors for an invalid order' do
+    assert_no_difference 'Order.count' do
+      post orders_path, params: { menu_item_id: '', order: { quantity: 1, order_placed_type: 'online', name: 'Asha' } }
+    end
+    assert_select '.negative.message', /Menu item must exist/
+  end
 end

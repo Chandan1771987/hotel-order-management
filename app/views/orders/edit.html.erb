@@ -1,5 +1,7 @@
 <h1>Edit Order</h1>
 
+<%= render 'shared/errors', record: @order %>
+
 
 <%= form_with(model: @order, class: "ui form page center", local: true) do |form| %>
   <p>
@@ -9,12 +11,12 @@
 
   <p>
     <%= form.label :quantity %><br>
-    <%= form.text_field :quantity %>
+    <%= form.number_field :quantity, min: 1 %>
   </p>
 
   <p>
     <%= form.label :order_placed_type %><br>
-    <%= form.text_field :order_placed_type %>
+    <%= form.select :order_placed_type, Order::PLACED_TYPES.map { |type| [type.humanize, type] } %>
   </p>
 
   <p>

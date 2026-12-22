@@ -20,14 +20,18 @@ class MenuItemsController < ApplicationController
   end
 
   def create
-    @item = MenuItem.create!(menu_item_params)
-    redirect_to @item
+    @item = MenuItem.new(menu_item_params)
+    if @item.save
+      redirect_to @item
+    else
+      render 'new'
+    end
   end
 
   def destroy
     @item = MenuItem.find(params[:id])
     @item.destroy
-    redirect_to menu_items_path
+    redirect_to menu_items_path, alert: @item.errors.full_messages.to_sentence.presence
   end
 
   def update
@@ -44,6 +48,7 @@ class MenuItemsController < ApplicationController
   end
 
   def new
+    @item = MenuItem.new
   end
 
   private

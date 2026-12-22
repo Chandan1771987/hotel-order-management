@@ -19,7 +19,7 @@ class CustomerInfosController < ApplicationController
   def destroy
     @item = CustomerInfo.find(params[:id])
     @item.destroy
-    redirect_to customer_infos_path
+    redirect_to customer_infos_path, alert: @item.errors.full_messages.to_sentence.presence
   end
 
   def update

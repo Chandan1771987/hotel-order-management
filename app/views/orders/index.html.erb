@@ -21,9 +21,9 @@
     <tr>
       <td><%= order.id %></td>
       <td><%= order.menu_item&.name %></td>
-      <td><%= order.menu_item&.price %></td>
+      <td><%= number_to_currency(order.unit_price) %></td>
       <td><%= order.quantity %></td>
-      <td><%= order.price %></td>
+      <td><%= number_to_currency(order.price) %></td>
       <td><%= order.customer_id %></td>
       <td><div class = "three items vertical menu">
         <%= link_to 'Show', order_path(order) %>

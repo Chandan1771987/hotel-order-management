@@ -82,6 +82,9 @@
     <%= link_to 'Customer Details', customer_infos_path, :class => "item"%>
   </div>
 
+    <% if notice.present? %><div class="ui positive message"><%= notice %></div><% end %>
+    <% if alert.present? %><div class="ui negative message"><%= alert %></div><% end %>
+
     <%= yield %>
   </body>
 </html>

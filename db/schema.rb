@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_05_10_102405) do
+ActiveRecord::Schema.define(version: 2026_12_22_100000) do
 
   create_table "active_storage_attachments", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "name", null: false
@@ -51,7 +51,7 @@ ActiveRecord::Schema.define(version: 2020_05_10_102405) do
 
   create_table "menu_items", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "name"
-    t.string "price"
+    t.decimal "price", precision: 10, scale: 2, default: "0.0", null: false
     t.string "description"
     t.string "image"
     t.datetime "created_at", precision: 6, null: false
@@ -81,6 +81,9 @@ ActiveRecord::Schema.define(version: 2020_05_10_102405) do
     t.integer "customer_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.decimal "unit_price", precision: 10, scale: 2, default: "0.0", null: false
+    t.index ["created_at"], name: "index_orders_on_created_at"
+    t.index ["menu_item_id"], name: "index_orders_on_menu_item_id"
   end
 
   create_table "users", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|

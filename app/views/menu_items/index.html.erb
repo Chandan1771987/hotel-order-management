@@ -17,7 +17,7 @@
     <tr>
       <td><%= item.name %></td>
       <td><%= item.description %></td>
-      <td><%= item.price %></td>
+      <td><%= number_to_currency(item.price) %></td>
       <td>
         <% if item.avatar.attached? %>
           <img class="ui centered small image" src="<%=(url_for(item.avatar)) %>">

@@ -15,7 +15,7 @@
 
   <tr>
     <td>Price</td>
-    <td><%= @order.menu_item&.price %></td>
+    <td><%= number_to_currency(@order.unit_price) %></td>
   </tr>
 
   <tr>
@@ -25,7 +25,7 @@
 
   <tr>
     <td>Payable Amount</td>
-    <td><%= @order.price %></td>
+    <td><%= number_to_currency(@order.price) %></td>
   </tr>
 
   <tr>

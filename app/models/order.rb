@@ -11,20 +11,23 @@ class Order < ApplicationRecord
 
   IN_PERSON = 'in_person'
   ONLINE = 'online'
+  PLACED_TYPES = [IN_PERSON, ONLINE].freeze
+
+  validates :quantity, numericality: { only_integer: true, greater_than: 0 }
+  validates :order_placed_type, inclusion: { in: PLACED_TYPES }, if: :order_placed_type_changed?
+
+  before_validation :set_unit_price, if: :menu_item_id_changed?
 
 
   def price
-    @price ||= (menu_item.price).to_i * quantity
+    unit_price * quantity.to_i
   end
 
   def self.create_order(params: )
-    customer = CustomerInfo.create_customer(params: params)
-    create_params = HashWithIndifferentAccess.new
-    KEYS.each do |key|
-      create_params[key] = params[key]
-    end
-    create_params = create_params.merge(menu_item_id: params[:menu_item_id], customer_id: customer.id)
-    @order = Order.create!(create_params)
+    order = new(params.slice(:menu_item_id, *KEYS))
+    order.customer_info = CustomerInfo.new(params.slice(*CustomerInfo::KEYS))
+    order.save
+    order
   end
 
   def create_order_payment_info
@@ -41,5 +44,11 @@ class Order < ApplicationRecord
 
   def delivery_info
     @delivery_info ||= OrderDeliveryInfo.find_by_order_id self.id
+  end
+
+  private
+
+  def set_unit_price
+    self.unit_price = menu_item.price if menu_item
   end
 end

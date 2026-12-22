@@ -1,80 +1,34 @@
+<h1>New Order</h1>
+
+<%= render 'shared/errors', record: @order %>
 
 <%= form_with scope: :order, class: "ui form center aligned", url: orders_path, local: true do |form| %>
   <p>
     <%= form.label :menu_item %><br>
-    <%= select_tag(:menu_item_id, options_for_select([],:selected =>params[:menu_item_id]), include_blank: true  )%>
+    <%= select_tag(:menu_item_id, options_for_select([@order.menu_item].compact.map { |item| [item.name, item.id] }, @order.menu_item_id), include_blank: true) %>
   </p>
 
   <p>
-    <%= form.label :Quantity %><br>
-    <%= form.text_field :quantity %>
+    <%= form.label :quantity %><br>
+    <%= form.number_field :quantity, min: 1, value: @order.quantity || 1 %>
   </p>
 
   <p>
-    <%= form.label :OrderType %><br>
-    <%= form.text_field :order_placed_type %>
+    <%= form.label :order_placed_type, 'Order type' %><br>
+    <%= form.select :order_placed_type, options_for_select(Order::PLACED_TYPES.map { |type| [type.humanize, type] }, @order.order_placed_type) %>
   </p>
 
   <h3>Enter the Customer Details:</h3>
 
-  <p>
-    <%= form.label :name %><br>
-    <%= form.text_field :name %>
-  </p>
+  <% CustomerInfo::KEYS.each do |key| %>
+    <p>
+      <%= form.label key %><br>
+      <%= form.text_field key, value: @order.customer_info&.public_send(key) %>
+    </p>
+  <% end %>
 
   <p>
-    <%= form.label :last_name %><br>
-    <%= form.text_field :last_name %>
-  </p>
-
-  <p>
-    <%= form.label :house_no %><br>
-    <%= form.text_field :house_no %>
-  </p>
-
-  <p>
-    <%= form.label :street %><br>
-    <%= form.text_field :street %>
-  </p>
-
-  <p>
-    <%= form.label :area %><br>
-    <%= form.text_field :area %>
-  </p>
-
-  <p>
-    <%= form.label :city %><br>
-    <%= form.text_field :city %>
-  </p>
-
-  <p>
-    <%= form.label :state %><br>
-    <%= form.text_field :state %>
-  </p>
-
-  <p>
-    <%= form.label :pincode %><br>
-    <%= form.text_field :pincode %>
-  </p>
-
-  <p>
-    <%= form.label :landmark %><br>
-    <%= form.text_field :landmark %>
-  </p>
-
-  <p>
-    <%= form.label :email %><br>
-    <%= form.text_field :email %>
-  </p>
-
-  <p>
-    <%= form.label :phone_no %><br>
-    <%= form.text_field :phone_no %>
-  </p>
-
-
-  <p>
-    <%= form.submit %>
+    <%= form.submit 'Create Order' %>
   </p>
 <% end %>
 
