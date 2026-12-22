@@ -75,9 +75,27 @@ The translations have not been checked by native speakers yet, so corrections ar
 - Collected means the order's payment is marked paid. Outstanding is everything else.
 - Growing and slipping compare with the same number of days just before. An item needs at least 5 sales in one of the two periods and a change of 25% or more.
 
-## Run it without Docker
+## Run it on Linux without Docker or internet
 
-You need Python 3.10 or newer.
+The app needs Python 3.10 or newer. It has no GPU code, and its pages load nothing from other sites.
+
+```bash
+./run.sh
+```
+
+This installs the packages into `.venv`, starts the app on <http://localhost:8000>, and keeps the data in `data/`. The setup code is printed in the same terminal. To let other devices on your network in, start it with `HOST=0.0.0.0` and add the computer's address to `ALLOWED_HOSTS`.
+
+For a machine with no internet, first run this once on any computer that has it:
+
+```bash
+./get_packages.sh
+```
+
+It saves the packages in `vendor/wheels`, for Python 3.10 to 3.14 on Intel, AMD and ARM machines. Copy the whole project folder across, and `run.sh` installs from there without going online. They work on Linux systems with glibc 2.28 or newer, such as Debian 10, Ubuntu 20.04 and later. Alpine is not covered.
+
+Password reset emails need a mail server the machine can reach. Without one, the reset link is printed in the terminal.
+
+## Develop it
 
 ```bash
 python3 -m venv .venv
@@ -114,7 +132,7 @@ Settings come from environment variables. `.env.example` lists them; Docker Comp
 | `BEHIND_HTTPS_PROXY` | Set to `1` when a load balancer handles HTTPS and sets `X-Forwarded-Proto` |
 | `RDS_DB_NAME`, `RDS_DB_USERNAME`, `RDS_DB_PASSWORD`, `RDS_HOSTNAME`, `RDS_PORT` | MySQL database |
 | `DB_SOCKET` | MySQL socket path, instead of a hostname |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_BUCKET` | Keeping menu photos in S3 instead of on the server |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_BUCKET` | Keeping menu photos in S3 instead of on the server. Install `requirements-s3.txt` as well |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | Password reset emails. Without `SMTP_HOST` they are printed to the log |
 
 To open the site to the internet, put it behind a web server or load balancer that handles HTTPS, set `ALLOWED_HOSTS` to your domain and `BEHIND_HTTPS_PROXY=1`. `Procfile` starts the app with gunicorn on hosts that use one.
@@ -127,8 +145,8 @@ Every approved account can see orders and customers, so only approve people you 
 python manage.py test
 ```
 
-GitHub runs them on SQLite and MySQL for every push, and also builds the Docker image, goes through the setup page, and checks the data survives a restart.
+GitHub runs them on SQLite and MySQL for every push, and also builds the Docker image, goes through the setup page, and checks the data survives a restart. Another check cuts the network on Linux, then installs, tests and runs the app.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The libraries in `static/` keep their own licenses, which are next to them: MIT for Semantic UI, Select2, Chart.js and jQuery, and the SIL Open Font License for the Lato font.
