@@ -1,0 +1,54 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}, ${{ matrix.database }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+        database: [SQLite, MySQL]
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 3s
+          --health-retries 30
+    env:
+      RDS_DB_NAME: ${{ matrix.database == 'MySQL' && 'hotel' || '' }}
+      RDS_HOSTNAME: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py test
+      - name: Check that no migration is missing
+        if: matrix.database == 'SQLite'
+        run: DJANGO_DEBUG=1 python manage.py makemigrations --check --dry-run
+
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --wait --wait-timeout 180
+      - name: Set up a hotel, restart, and check it is still there
+        run: python3 .github/check_docker.py
+      - if: failure()
+        run: docker compose logs

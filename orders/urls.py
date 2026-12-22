@@ -17,6 +17,7 @@ urlpatterns = [
     path('', views.order_list, name='home'),
     *pages('orders', 'order'),
     path('orders/<int:pk>/status', views.order_status, name='order_status'),
+    path('media/<path:path>', views.photo, name='photo'),
     path('menu_items.json', views.menu_json, name='menu_json'),
     *pages('menu_items', 'menu'),
     *pages('customer_infos', 'customer'),

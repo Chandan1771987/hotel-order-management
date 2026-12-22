@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import ProtectedError
@@ -8,6 +9,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.text import capfirst
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
+from django.views.static import serve
 
 from .forms import CustomerForm, DeliveryForm, MenuItemForm, OrderEditForm, OrderForm, PaymentForm
 from .models import Customer, Delivery, MenuItem, Order, Payment
@@ -190,3 +192,8 @@ def delivery_edit(request, pk):
 @require_POST
 def delivery_delete(request, pk):
     return delete_and_return(request, get_object_or_404(Delivery, pk=pk), 'delivery_list')
+
+
+def photo(request, path):
+    """Menu photos kept on this server. Photos kept in S3 have their own address and never come here."""
+    return serve(request, path, document_root=settings.MEDIA_ROOT)

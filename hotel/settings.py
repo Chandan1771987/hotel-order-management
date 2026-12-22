@@ -4,8 +4,11 @@ from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 
+from .secret import saved_secret_key
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 TESTING = 'test' in sys.argv[1:2]
+DATA_DIR = Path(os.environ.get('DATA_DIR') or BASE_DIR)
 
 
 def flag(name):
@@ -16,9 +19,12 @@ DEBUG = flag('DJANGO_DEBUG')
 
 SECRET_KEY = os.environ.get('SECRET_KEY')
 if not SECRET_KEY:
-    if not (DEBUG or TESTING):
-        raise ImproperlyConfigured('Set SECRET_KEY, or DJANGO_DEBUG=1 for local development.')
-    SECRET_KEY = 'local-development-only'
+    if DEBUG or TESTING:
+        SECRET_KEY = 'local-development-only'
+    elif os.environ.get('DATA_DIR'):
+        SECRET_KEY = saved_secret_key(DATA_DIR / 'secret_key')
+    else:
+        raise ImproperlyConfigured('Set SECRET_KEY or DATA_DIR, or DJANGO_DEBUG=1 for local development.')
 
 ALLOWED_HOSTS = [host.strip() for host in os.environ.get('ALLOWED_HOSTS', '').split(',') if host.strip()]
 
@@ -84,7 +90,13 @@ if os.environ.get('RDS_DB_NAME'):
         }
     }
 else:
-    DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': DATA_DIR / 'db.sqlite3',
+            'OPTIONS': {'timeout': 20, 'transaction_mode': 'IMMEDIATE', 'init_command': 'PRAGMA journal_mode=WAL'},
+        }
+    }
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -106,8 +118,9 @@ TIME_ZONE = 'UTC'
 USE_TZ = True
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
-if os.environ.get('AWS_BUCKET'):
+MEDIA_ROOT = DATA_DIR / 'media'
+PHOTOS_IN_S3 = bool(os.environ.get('AWS_BUCKET'))
+if PHOTOS_IN_S3:
     DEFAULT_STORAGE = {
         'BACKEND': 'storages.backends.s3.S3Storage',
         'OPTIONS': {

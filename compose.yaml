@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - hotel-data:/data
+    restart: unless-stopped
+
+volumes:
+  hotel-data:
