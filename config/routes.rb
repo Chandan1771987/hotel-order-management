@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   resources :customer_infos, only: [:index, :create, :show, :update, :destroy, :edit, :new]
   namespace :admin do
     root to: "dashboard#show"
+    resource :earnings, only: :show
   end
 
   root to: "orders#index"

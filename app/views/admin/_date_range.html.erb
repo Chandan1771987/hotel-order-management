@@ -1,0 +1,20 @@
+<%= form_with url: request.path, method: :get, local: true, class: 'ui form' do %>
+  <div class="inline fields">
+    <div class="field">
+      <%= label_tag :from, 'From' %>
+      <%= date_field_tag :from, @report.from %>
+    </div>
+    <div class="field">
+      <%= label_tag :to, 'To' %>
+      <%= date_field_tag :to, @report.to %>
+    </div>
+    <%= submit_tag 'Show', name: nil, class: 'ui button' %>
+  </div>
+<% end %>
+<p>
+  <% today = Time.zone.today %>
+  <%= link_to 'Last 7 days', { from: today - 6, to: today }, class: 'ui label' %>
+  <%= link_to 'Last 30 days', { from: today - 29, to: today }, class: 'ui label' %>
+  <%= link_to 'This month', { from: today.beginning_of_month, to: today }, class: 'ui label' %>
+  <%= link_to 'Last month', { from: today.prev_month.beginning_of_month, to: today.prev_month.end_of_month }, class: 'ui label' %>
+</p>

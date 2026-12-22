@@ -47,6 +47,11 @@ class SalesReport
     @summary ||= summarise(sales)
   end
 
+  def daily
+    by_date = sales.group_by { |sale| sale.created_at.to_date }
+    (from..to).map { |date| [date, summarise(by_date.fetch(date, []))] }
+  end
+
   private
 
   def sales
