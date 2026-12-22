@@ -47,6 +47,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'hotels.middleware.HotelMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -116,6 +117,11 @@ LANGUAGES = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('hi', 
 LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'UTC'
 USE_TZ = True
+
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_MAX_AGE = 7 * 24 * 60 * 60
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = DATA_DIR / 'media'

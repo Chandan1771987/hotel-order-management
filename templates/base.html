@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-{% load i18n %}{% get_current_language as language %}{% get_current_language_bidi as rtl %}
+{% load i18n static %}{% get_current_language as language %}{% get_current_language_bidi as rtl %}
 <html lang="{{ language }}"{% if rtl %} dir="rtl"{% endif %}>
   <head>
     <title>{% block title %}{{ hotel.name }}{% endblock %}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css">
+    <link rel="stylesheet" href="{% static 'lato-5.1.1/lato.css' %}">
+    <link rel="stylesheet" href="{% static 'semantic-ui-2.4.1/semantic.min.css' %}">
+    <link rel="stylesheet" href="{% static 'select2-4.0.13/select2.min.css' %}">
     <style>
       main { padding: 1em; }
       .scrolling { overflow-x: auto; margin-bottom: 1em; }
@@ -65,9 +66,8 @@
       {% endfor %}
       {% block content %}{% endblock %}
     </main>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"
-            integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+    <script src="{% static 'jquery-3.7.1/jquery.min.js' %}"></script>
+    <script src="{% static 'select2-4.0.13/select2.min.js' %}"></script>
     <script>
       $('#id_menu_item').select2({ placeholder: '{% translate "Search for a menu item" as search_label %}{{ search_label|escapejs }}', width: '100%' });
       $('select.searchable').select2({ width: '100%' });

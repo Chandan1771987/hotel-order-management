@@ -1,3 +1,6 @@
 * text=auto
 *.py text diff=python
 *.png binary
+*.jpg binary
+*.woff2 binary
+static/** linguist-vendored
