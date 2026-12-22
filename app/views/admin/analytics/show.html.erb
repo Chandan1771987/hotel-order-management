@@ -1,0 +1,44 @@
+<h1 class="ui header">
+  Sales analytics
+  <div class="sub header">Cancelled orders are left out.</div>
+</h1>
+
+<%= render 'admin/date_range' %>
+
+<% total = @report.summary %>
+<% previous = @report.previous.summary %>
+<% period = "previous #{pluralize(@report.days, 'day')}" %>
+
+<% if total.orders.zero? %>
+  <div class="ui message">No orders in these dates.</div>
+<% else %>
+  <div class="ui four column stackable grid">
+    <%= render 'admin/tile', label: 'Sales', value: number_to_currency(total.sales), note: change_label(total.sales, previous.sales, period) %>
+    <%= render 'admin/tile', label: 'Orders', value: total.orders, note: change_label(total.orders, previous.orders, period) %>
+    <%= render 'admin/tile', label: 'Best day', value: @best_day[0].strftime('%-d %b'), note: number_to_currency(@best_day[1].sales) %>
+    <%= render 'admin/tile', label: 'Busiest hour', value: hour_label(@busiest_hour[0]), note: pluralize(@busiest_hour[1].orders, 'order') %>
+  </div>
+
+  <h2 class="ui header">Sales by day</h2>
+  <%= chart title: 'Sales by day', type: 'line', label: 'Sales', currency: true,
+            labels: @days.map { |date, _row| date.strftime('%-d %b') }, values: @days.map { |_date, row| row.sales.to_f } %>
+  <p><%= link_to 'See the daily figures', admin_earnings_path(from: @report.from, to: @report.to) %></p>
+
+  <h2 class="ui header">Orders by hour of day</h2>
+  <%= chart title: 'Orders by hour of day', type: 'bar', label: 'Orders',
+            labels: @hours.map { |hour, _row| hour_label(hour) }, values: @hours.map { |_hour, row| row.orders } %>
+  <details>
+    <summary>Show as a table</summary>
+    <%= render 'breakdown', heading: 'Hour', total: total.sales, rows: @hours.reject { |_hour, row| row.orders.zero? }.map { |hour, row| [hour_label(hour), row] } %>
+  </details>
+
+  <h2 class="ui header">Sales by category</h2>
+  <%= chart title: 'Sales by category', type: 'bar', horizontal: true, label: 'Sales', currency: true, height: 60 + @categories.size * 36,
+            labels: @categories.map(&:first), values: @categories.map { |_name, row| row.sales.to_f } %>
+  <%= render 'breakdown', heading: 'Category', total: total.sales, rows: @categories %>
+
+  <h2 class="ui header">In person or online</h2>
+  <%= render 'breakdown', heading: 'Order type', total: total.sales, rows: @order_types %>
+
+  <%= render 'admin/charts_script' %>
+<% end %>

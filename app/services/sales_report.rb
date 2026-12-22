@@ -52,7 +52,24 @@ class SalesReport
     (from..to).map { |date| [date, summarise(by_date.fetch(date, []))] }
   end
 
+  def by_hour
+    by_hour = sales.group_by { |sale| sale.created_at.hour }
+    (0..23).map { |hour| [hour, summarise(by_hour.fetch(hour, []))] }
+  end
+
+  def by_category
+    breakdown { |sale| sale.category || 'Removed items' }
+  end
+
+  def by_order_type
+    breakdown { |sale| sale.order_type.presence&.humanize || 'Not recorded' }
+  end
+
   private
+
+  def breakdown(&key)
+    sales.group_by(&key).map { |name, rows| [name, summarise(rows)] }.sort_by { |name, row| [-row.sales, name] }
+  end
 
   def sales
     @sales ||= orders.left_joins(:menu_item).pluck(

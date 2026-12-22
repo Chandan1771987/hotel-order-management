@@ -16,4 +16,14 @@ module AdminHelper
 
     "#{change.positive? ? '▲' : '▼'} #{change.abs}% vs #{period}"
   end
+
+  def chart(title:, height: 260, **spec)
+    tag.div(style: "position: relative; height: #{height}px") do
+      tag.canvas(title, role: 'img', 'aria-label': title, data: { chart: spec.to_json })
+    end
+  end
+
+  def hour_label(hour)
+    Time.utc(2000, 1, 1, hour).strftime('%-l %p')
+  end
 end

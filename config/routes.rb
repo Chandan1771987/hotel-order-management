@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root to: "dashboard#show"
     resource :earnings, only: :show
+    resource :analytics, only: :show
   end
 
   root to: "orders#index"

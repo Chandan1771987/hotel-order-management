@@ -44,4 +44,16 @@ class SalesReportTest < ActiveSupport::TestCase
   test 'a day without orders is all zeros' do
     assert_equal [0, 0, 0, 0], SalesReport.for_day(@day).summary.to_a
   end
+
+  test 'breaks sales down by hour, category and order type' do
+    thali = create_menu_item(name: 'Thali', price: 150, category: 'Lunch')
+    create_order(menu_item: thali, order_placed_type: 'online', created_at: at(13))
+    create_order(menu_item: thali, created_at: at(13))
+    create_order(menu_item: @item, created_at: at(9))
+
+    report = SalesReport.for_day(@day)
+    assert_equal({ 9 => 1, 13 => 2 }, report.by_hour.to_h.transform_values(&:orders).reject { |_hour, count| count.zero? })
+    assert_equal [['Lunch', 300], ['Uncategorised', BigDecimal('60.5')]], report.by_category.map { |name, row| [name, row.sales] }
+    assert_equal [['In person', BigDecimal('210.5')], ['Online', 150]], report.by_order_type.map { |name, row| [name, row.sales] }
+  end
 end
