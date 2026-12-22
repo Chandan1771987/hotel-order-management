@@ -5,7 +5,7 @@ password = ENV['ADMIN_PASSWORD'].presence
 email = ENV.fetch('ADMIN_EMAIL', 'admin@example.com')
 unless User.exists?(email: email)
   password ||= SecureRandom.alphanumeric(16).tap { |generated| puts "Password for #{email}: #{generated}" }
-  User.create!(email: email, password: password, role: User::ADMIN)
+  User.create!(email: email, password: password, role: User::ADMIN, approved_at: Time.current)
 end
 
 return puts('Orders already exist, so no demo orders were added.') if Order.exists?

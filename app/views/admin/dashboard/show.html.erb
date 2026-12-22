@@ -1,3 +1,9 @@
+<% if @waiting_users.positive? %>
+  <div class="ui info message">
+    <%= link_to "#{pluralize(@waiting_users, 'new account')} waiting for approval", admin_users_path %>
+  </div>
+<% end %>
+
 <h1 class="ui header">
   Today
   <div class="sub header"><%= Time.zone.today.strftime('%A, %-d %B %Y') %></div>

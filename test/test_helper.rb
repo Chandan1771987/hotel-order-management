@@ -5,7 +5,7 @@ require 'rails/test_help'
 class ActiveSupport::TestCase
   def create_user(attributes = {})
     @user_sequence = @user_sequence.to_i + 1
-    User.create!({ email: "user#{@user_sequence}@example.com", password: 'example-pass' }.merge(attributes))
+    User.create!({ email: "user#{@user_sequence}@example.com", password: 'example-pass', approved_at: Time.current }.merge(attributes))
   end
 
   def create_menu_item(attributes = {})

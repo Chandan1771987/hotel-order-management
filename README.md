@@ -11,7 +11,7 @@ An open source Rails app that helps small hotels and restaurants take orders, tr
 - **Daily earnings:** sales, collected and outstanding per day for any dates, with CSV download.
 - **Sales analytics:** sales by day, hour, category and order type.
 - **Popular items:** best sellers, and which dishes are growing, slipping or not selling.
-- **Staff:** choose who is an admin and deactivate accounts.
+- **Staff:** approve new accounts, choose who is an admin, and deactivate accounts.
 
 ## How the numbers work
 
@@ -33,7 +33,7 @@ rails server
 
 Development connects to MySQL as `root` with no password through `/tmp/mysql.sock`. Set `DB_SOCKET` to use another socket.
 
-To make an existing user an admin:
+New accounts can't log in until an admin approves them. For the first admin, sign up on the site and then run:
 
 ```bash
 rails "admin:grant[user@example.com]"
@@ -50,7 +50,7 @@ Settings come from environment variables. `.env.example` lists them; the app doe
 | `RDS_DB_NAME`, `RDS_DB_USERNAME`, `RDS_DB_PASSWORD`, `RDS_HOSTNAME`, `RDS_PORT` | Production database |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_BUCKET` | Menu photos in production |
 
-Anyone who can reach the site can sign up as staff and see orders and customers, so restrict access if you put it on the internet.
+Every approved account can see orders and customers, so only approve people you know.
 
 ## Tests
 

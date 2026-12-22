@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
 
-  devise_for :users
+  devise_for :users, controllers: { registrations: 'users/registrations' }
   resources :order_delivery_info, only: [:index, :create, :show, :update, :edit, :new, :destroy]
 
   resources :order_payment_info, only: [:index, :create, :show, :update, :edit, :new, :destroy]
@@ -17,7 +17,9 @@ Rails.application.routes.draw do
     resource :earnings, only: :show
     resource :analytics, only: :show
     resources :popular_items, only: :index
-    resources :users, only: [:index, :update]
+    resources :users, only: [:index, :update] do
+      patch :approve, on: :member
+    end
   end
 
   root to: "orders#index"

@@ -1,6 +1,6 @@
 class Admin::UsersController < Admin::BaseController
   def index
-    @users = User.order(:email).paginate(page: [params[:page].to_i, 1].max, per_page: 25)
+    @users = User.order(Arel.sql('approved_at IS NOT NULL'), :email).paginate(page: [params[:page].to_i, 1].max, per_page: 25)
   end
 
   def update
@@ -12,6 +12,12 @@ class Admin::UsersController < Admin::BaseController
     else
       redirect_to admin_users_path, alert: user.errors.full_messages.to_sentence
     end
+  end
+
+  def approve
+    user = User.find(params[:id])
+    user.approve!
+    redirect_to admin_users_path, notice: "#{user.email} can now log in."
   end
 
   private
