@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load hotel %}
+{% block content %}
+  <div class="ui text container">
+    <h1>Payment</h1>
+    <table class="ui definition table">
+      <tr><td>Order</td><td><a href="{% url 'order_detail' payment.order_id %}">{{ payment.order_id }}</a></td></tr>
+      <tr><td>Status</td><td>{{ payment.get_status_display }}</td></tr>
+      <tr><td>Payment type</td><td>{{ payment.payment_type|humanize_value }}</td></tr>
+      <tr><td>Transaction ID</td><td>{{ payment.transaction_id }}</td></tr>
+    </table>
+    {% url 'payment_edit' payment.pk as edit_url %}{% url 'payment_delete' payment.pk as delete_url %}{% include '_actions.html' %}
+    <a href="{% url 'payment_list' %}">Back</a>
+  </div>
+{% endblock %}

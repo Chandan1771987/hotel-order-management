@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <a class="ui primary button" href="{% url 'customer_new' %}">New customer</a>
+  <table class="ui celled table">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Last name</th><th>House no</th><th>Street</th><th>Area</th><th>City</th><th>State</th>
+        <th>Pincode</th><th>Landmark</th><th>Email</th><th>Phone no</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for customer in page %}
+        <tr>
+          <td><a href="{% url 'customer_detail' customer.pk %}">{{ customer.pk }}</a></td>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.last_name }}</td>
+          <td>{{ customer.house_no }}</td>
+          <td>{{ customer.street }}</td>
+          <td>{{ customer.area }}</td>
+          <td>{{ customer.city }}</td>
+          <td>{{ customer.state }}</td>
+          <td>{{ customer.pincode }}</td>
+          <td>{{ customer.landmark }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.phone_no }}</td>
+          <td>{% url 'customer_edit' customer.pk as edit_url %}{% url 'customer_delete' customer.pk as delete_url %}{% include '_actions.html' %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% include '_pagination.html' %}
+{% endblock %}

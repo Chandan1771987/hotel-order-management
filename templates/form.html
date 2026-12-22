@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="ui text container">
+    <h1>{{ title }}</h1>
+    <form class="ui form" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include '_fields.html' %}
+      <datalist id="categories">
+        {% for category in categories %}<option value="{{ category }}"></option>{% endfor %}
+      </datalist>
+      <button class="ui primary button">Save</button>
+    </form>
+  </div>
+{% endblock %}

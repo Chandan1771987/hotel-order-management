@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load hotel %}
+{% block content %}
+  <div class="ui text container">
+    <h1>Order {{ order.pk }}</h1>
+    <table class="ui definition table">
+      <tr><td>Status</td><td>{% include 'orders/_status.html' %}</td></tr>
+      <tr><td>Item</td><td>{{ order.menu_item|default_if_none:'' }}</td></tr>
+      <tr><td>Price</td><td>{{ order.unit_price|rupees }}</td></tr>
+      <tr><td>Quantity</td><td>{{ order.quantity }}</td></tr>
+      <tr><td>Payable amount</td><td>{{ order.total|rupees }}</td></tr>
+      <tr><td>Order type</td><td>{{ order.get_order_type_display }}</td></tr>
+      <tr><td>Customer</td><td>{% if order.customer %}<a href="{% url 'customer_detail' order.customer_id %}">{{ order.customer }}</a>{% endif %}</td></tr>
+      <tr><td>Placed</td><td>{{ order.created_at|date:'j M Y, g:i A' }}</td></tr>
+    </table>
+    {% url 'order_edit' order.pk as edit_url %}{% url 'order_delete' order.pk as delete_url %}{% include '_actions.html' %}
+    <a href="{% url 'order_list' %}">Back</a>
+  </div>
+{% endblock %}

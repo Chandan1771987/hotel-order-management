@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="ui text container">
+    <h1>New order</h1>
+    <form class="ui form" method="post">
+      {% csrf_token %}
+      {% include '_fields.html' with form=order_form %}
+      <h3>Customer details</h3>
+      {% include '_fields.html' with form=customer_form %}
+      <button class="ui primary button">Create order</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{{ order.get_status_display }}
+{% for status in order.available_statuses %}
+  <form class="inline-action" method="post" action="{% url 'order_status' order.pk %}">
+    {% csrf_token %}<input type="hidden" name="status" value="{{ status }}">
+    <button class="ui mini button">{% if status == 'cancelled' %}Cancel{% else %}Mark {{ status }}{% endif %}</button>
+  </form>
+{% endfor %}

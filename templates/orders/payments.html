@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load hotel %}
+{% block content %}
+  <a class="ui primary button" href="{% url 'payment_new' %}">New payment</a>
+  <table class="ui celled table">
+    <thead><tr><th>Order ID</th><th>Status</th><th>Payment type</th><th>Transaction ID</th><th></th></tr></thead>
+    <tbody>
+      {% for payment in page %}
+        <tr>
+          <td><a href="{% url 'payment_detail' payment.pk %}">{{ payment.order_id }}</a></td>
+          <td>{{ payment.get_status_display }}</td>
+          <td>{{ payment.payment_type|humanize_value }}</td>
+          <td>{{ payment.transaction_id }}</td>
+          <td>{% url 'payment_edit' payment.pk as edit_url %}{% url 'payment_delete' payment.pk as delete_url %}{% include '_actions.html' %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% include '_pagination.html' %}
+{% endblock %}
