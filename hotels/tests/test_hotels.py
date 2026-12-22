@@ -108,6 +108,7 @@ class SettingsTests(TestCase):
     def test_prices_follow_the_currency(self):
         make_hotel(currency='JPY', country='JP')
         self.assertContains(self.client.post('/menu_items/new', {'name': 'Ramen', 'price': '900.5'}), 'at most 0 decimal places')
+        self.assertContains(self.client.get('/menu_items/new'), 'step="1" min="0"')
         self.client.post('/menu_items/new', {'name': 'Ramen', 'price': '900'})
         item = MenuItem.objects.get()
         self.assertContains(self.client.get(f'/menu_items/{item.pk}'), '¥900<')

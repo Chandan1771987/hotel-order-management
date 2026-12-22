@@ -1,6 +1,6 @@
 from decimal import ROUND_HALF_UP, Decimal
 
-from babel.numbers import format_percent
+from babel.numbers import format_decimal, format_percent
 from django import template
 from django.utils.translation import gettext as _
 
@@ -12,6 +12,11 @@ register = template.Library()
 @register.filter
 def money(amount):
     return Hotel.current().money(amount)
+
+
+@register.filter
+def one_decimal(value):
+    return format_decimal(round(value, 1), '#,##0.0', locale=Hotel.current().locale)
 
 
 @register.filter

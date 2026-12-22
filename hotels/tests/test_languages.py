@@ -67,7 +67,6 @@ class LanguageTests(TestCase):
         self.client.post('/i18n/setlang/', {'language': 'ar'}, headers={'referer': 'http://testserver/orders'})
         response = self.client.get('/orders')
         self.assertContains(response, '<html lang="ar" dir="rtl">')
-        self.assertContains(response, 'semantic.rtl.min.css')
         self.assertContains(response, 'طلب جديد')
 
     def test_every_page_opens_in_every_language(self):

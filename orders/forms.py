@@ -20,7 +20,7 @@ class MenuItemForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.hotel = Hotel.current()
         self.fields['price'].label = _('Price (%(currency)s)') % {'currency': self.hotel.currency}
-        self.fields['price'].widget.attrs['step'] = str(Decimal(1).scaleb(-self.hotel.precision))
+        self.fields['price'].widget.attrs.update(min=0, step=str(Decimal(1).scaleb(-self.hotel.precision)))
         if self.instance.pk:
             self.initial['price'] = self.hotel.round(self.instance.price)
 

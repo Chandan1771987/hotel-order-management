@@ -5,13 +5,25 @@
     <title>{% block title %}{{ hotel.name }}{% endblock %}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic{% if rtl %}.rtl{% endif %}.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css">
     <style>
       main { padding: 1em; }
+      .scrolling { overflow-x: auto; margin-bottom: 1em; }
       form.inline-action { display: inline-block; margin: 0; }
       button.link, button.item { background: none; border: 0; padding: 0; color: #4183c4; cursor: pointer; font: inherit; }
+      .right.menu, .right.menu form { display: flex; align-items: center; }
+      .right.menu select { padding: .3em; border: 1px solid #ccc; border-radius: 4px; background: #fff; font: inherit; }
       .ui.menu button.item { color: inherit; padding: .92857143em 1.14285714em; }
+      [dir=rtl] .ui.table, [dir=rtl] .ui.table thead th, [dir=rtl] .ui.table td, [dir=rtl] .ui.header, [dir=rtl] .ui.message { text-align: right; }
+      [dir=rtl] .ui.table .right.aligned { text-align: left; }
+      [dir=rtl] .ui.menu .right.menu { margin-left: 0 !important; margin-right: auto !important; }
+      [dir=rtl] .ui.table tr th:first-child, [dir=rtl] .ui.table tr td:first-child { border-left: 0; }
+      [dir=rtl] .ui.celled.table tr th:not(:first-child), [dir=rtl] .ui.celled.table tr td:not(:first-child) { border-left: 0; border-right: 1px solid rgba(34, 36, 38, .1); }
+      [dir=rtl] .ui.form .inline.fields .field { padding: 0 0 0 1em; }
+      [dir=rtl] .ui.form .inline.fields .field > label { margin: 0 0 0 .85714286em; }
+      [dir=rtl] .ui.item.menu .item::before, [dir=rtl] .ui.pagination.menu .item::before { right: auto; left: 0; }
+      [dir=rtl] .ui.button { margin: 0 0 0 .25em; }
     </style>
   </head>
   <body>
